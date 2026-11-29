@@ -545,7 +545,7 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
   },
   "melmake": {
     monthlyShort: "月2回 17,300円〜（税込・50分プライベート）",
-    checkedAt: "2026年10月28日",
+    checkedAt: "2026年11月29日",
     source: "https://mermake.co.jp/menu-pilates/",
   },
   "brest": {
@@ -627,7 +627,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
-    checkedAt: "2026年10月26日", source: "https://mermake.co.jp/menu-pilates/" },
+    checkedAt: "2026年11月29日", source: "https://mermake.co.jp/menu-pilates/" },
 ];
 
 /**
@@ -681,7 +681,7 @@ export const TRIAL_FEES: TrialFee[] = [
   { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年11月11日", source: "https://brest-gym.jp/studio/daikanyama/" },
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
-  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年11月27日", source: "https://mermake.co.jp/menu-pilates/" },
+  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年11月29日", source: "https://mermake.co.jp/menu-pilates/" },
   // グループの体験料金：トップ・FAQ・初めての方へ・グループレッスン・全8スタジオのページに記載なし（2026年10月30日確認）。
   // プライベート体験：/private_lessons「プライベート体験レッスン(60分)：10,000円(税込 11,000円)」、
   //   恵比寿・二子玉川「プライベートレッスンは10,000円 (税込11,000円)で体験いただけます」、大宮「9,000円 (税込9,900円)」。
