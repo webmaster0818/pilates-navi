@@ -4,6 +4,8 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import { MONTHLY4_LOWEST, ZENPLACE_PRICES as ZP, fmtYen } from "@/data-brand-facts";
 
+const ZP_FELMAT = '<a href="https://t.felmat.net/fmcl?ak=T98993.1.K142573W.P1361727" target="_blank" rel="nofollow noopener">zen place pilates</a><img src="https://t.felmat.net/fmimp/T98993.K142573W.P1361727" width="1" height="1" alt="" style="border:none;" />';
+
 export const metadata: Metadata = {
   title: "zen place pilatesの口コミ・評判｜料金・体験レッスンの解説【2026年】",
   description:
@@ -353,6 +355,12 @@ export default function ZenPlaceReview() {
           <a href="https://www.zenplace.co.jp/" target="_blank" rel="noopener noreferrer nofollow" className="inline-block bg-[#7C3AED] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#6D28D9] transition-colors">
             公式サイトはこちら
           </a>
+          {/* felmat 9899（2026-12-02 支給テキストリンクそのまま・改変禁止） */}
+          <p className="mt-4 text-sm text-gray-700">
+            体験予約の申し込みページ：<span className="font-semibold text-violet-700 underline" dangerouslySetInnerHTML={{ __html: ZP_FELMAT }} />
+            <span className="ml-2 text-[10px] text-gray-400 border border-gray-300 rounded px-1">PR</span>
+          </p>
+          <p className="mt-1 text-[10px] text-gray-400">※本リンクはプロモーション（PR）です。</p>
           <div className="mt-10">
             <h3 className="text-sm font-semibold text-gray-700 mb-3">他のスタジオも比較する</h3>
             <div className="flex flex-wrap justify-center gap-3">
