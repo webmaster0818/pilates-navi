@@ -25,7 +25,7 @@ const CHIBA_BRANDS = [
     name: "CLUB PILATES 千葉店",
     review: "/review/club-pilates/",
     access: "JR総武線「千葉駅」から徒歩2分",
-    target: "マシンを使用したグループレッスン（最大12名）・プライベートレッスン",
+    target: `マシンを使用したグループレッスン（最大${CP.maxGroup}名）・プライベートレッスン`,
     trial: CP.storeTrial,
     monthly: `${clubPilatesPlanText(CP.stores.chiba)}、入会金 ${fmtYen(CP.joinFee)}（店舗ページに税込・税別の記載なし）`,
     m4: CP.stores.chiba.m4,

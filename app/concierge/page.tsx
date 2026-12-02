@@ -50,7 +50,7 @@ const studios: Studio[] = [
     tags: ['体験レッスンあり', '駅近', '少人数制'],
     price: monthlyShortOf('club-pilates'),
     priceCategory: '10k-20k',
-    description: `世界最大級のピラティスブランドです。${CP.levels}段階のレベル分けと${CP.classTypes}種類のクラス形式により、段階的にレベルアップできます。インストラクターは全員が有資格者です。`,
+    description: `${CP.scaleLabel}のピラティスブランドです。${CP.levels}段階のレベル分けと${CP.classTypes}種類のクラス形式により、段階的にレベルアップできます。インストラクターは全員が有資格者です。`,
     reviewPath: '/review/club-pilates/',
     url: 'https://www.clubpilates.co.jp/',
   },

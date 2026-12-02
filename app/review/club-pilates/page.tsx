@@ -7,7 +7,7 @@ import { CLUBPILATES_PRICES as CP, fmtYen } from "@/data-brand-facts";
 export const metadata: Metadata = {
   title: "CLUB PILATESの口コミ・評判は？料金・体験レッスンを解説【2026年】",
   description:
-    `CLUB PILATES（クラブピラティス）の口コミ・評判、料金プラン、体験レッスンの流れ・予約方法を解説します。世界最大級のブランドで、${CP.levels}段階のレベル分けを特徴とするマシンピラティススタジオを中立的な立場で紹介しています（料金・店舗は公式サイトでご確認ください）。`,
+    `CLUB PILATES（クラブピラティス）の口コミ・評判、料金プラン、体験レッスンの流れ・予約方法を解説します。${CP.scaleLabel}のブランドで、${CP.levels}段階のレベル分けを特徴とするマシンピラティススタジオを中立的な立場で紹介しています（料金・店舗は公式サイトでご確認ください）。`,
 };
 
 const faqs = [
@@ -65,7 +65,7 @@ export default function ClubPilatesReview() {
       <section className="bg-[#F5F3FF] py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">CLUB PILATES（クラブピラティス）の口コミ・料金・体験レッスンを解説</h1>
-          <p className="mt-3 text-gray-600">世界最大級のピラティスブランドで、{CP.levels}段階のレベル分けにより段階的に上達できるマシンピラティススタジオです。当ページではその評判をまとめています。</p>
+          <p className="mt-3 text-gray-600">{CP.scaleLabel}のピラティスブランドで、{CP.levels}段階のレベル分けにより段階的に上達できるマシンピラティススタジオです。当ページではその評判をまとめています。</p>
         </div>
       </section>
 
@@ -85,7 +85,7 @@ export default function ClubPilatesReview() {
           <div className="bg-violet-50 border-l-4 border-[#7C3AED] rounded-r-xl p-6">
             <h2 className="text-lg font-bold text-gray-900 mb-3">CLUB PILATESの概要と向いている方</h2>
             <p className="text-sm text-gray-700 leading-relaxed">
-              CLUB PILATESは、<strong>世界規模で展開するブランド</strong>としての実績と<strong>明確なレベル分け</strong>を特徴とする<strong>男女利用可</strong>のマシンピラティススタジオです。料金は店舗ごとに設定されており、<strong>{`月4回${fmtYen(CP.m4.min)}〜${fmtYen(CP.m4.max)}・月8回${fmtYen(CP.m8.min)}〜${fmtYen(CP.m8.max)}`}</strong>です（{CP.checkedAt}、各店舗ページで確認。店舗ページに税込・税別の記載はありません）。体系的なカリキュラムで着実に上達したい方や、指導品質の安定したスタジオを選びたい方に向いています。一方で、料金はやや高めで、都市部中心の展開のため通えるエリアが限られる場合があります。通える範囲に店舗がある場合は、まず体験レッスンでレッスンの質と雰囲気をご確認いただくことをおすすめします。
+              CLUB PILATESは、<strong>世界規模で展開するブランド</strong>としての実績と<strong>明確なレベル分け</strong>を特徴とする<strong>男女利用可</strong>のマシンピラティススタジオです。料金は店舗ごとに設定されており、<strong>{`月4回${fmtYen(CP.m4.min)}〜${fmtYen(CP.m4.max)}・月8回${fmtYen(CP.m8.min)}〜${fmtYen(CP.m8.max)}`}</strong>です（{CP.checkedAt}、各店舗ページ{CP.checkedCount}で確認。店舗ページに税込・税別の記載はありません）。体系的なカリキュラムで着実に上達したい方や、指導品質の安定したスタジオを選びたい方に向いています。一方で、料金はやや高めで、都市部中心の展開のため通えるエリアが限られる場合があります。通える範囲に店舗がある場合は、まず体験レッスンでレッスンの質と雰囲気をご確認いただくことをおすすめします。
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-gray-700">
               <li className="flex items-start gap-2"><span className="text-[#7C3AED] font-bold">◎</span>段階を踏んで体系的に上達したい方／指導品質を重視する方</li>
@@ -140,7 +140,7 @@ export default function ClubPilatesReview() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="text-xl font-bold text-gray-900 mb-3">CLUB PILATESの料金プラン</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-5">
-            CLUB PILATESの料金は月額制（回数制）が中心です。料金は店舗ごとに設定されており、公式サイトの各店舗ページの「料金プラン」欄に記載されています。下表は、{CP.checkedAt}に店舗ページ{CP.checkedCount}（残る{CP.pagesTotal - CP.pagesWithPrice}件は料金プランの掲載なし）で確認した金額の範囲です。月会費は、店舗ページに税込・税別の記載がありません。入会金・事務手数料は税込と記載されています。キャンペーンの内容は店舗により異なるため、申し込み前に希望店舗のページでご確認ください。
+            CLUB PILATESの料金は月額制（回数制）が中心です。料金は店舗ごとに設定されており、公式サイトの各店舗ページの「料金プラン」欄に記載されています。下表は、{CP.checkedAt}に店舗ページ{CP.checkedCount}（残る{CP.pagesTotal - CP.pagesWithPrice}件は月会費プランの掲載なし）で確認した金額の範囲です。月会費は、店舗ページに税込・税別の記載がありません。入会金・事務手数料は税込と記載されています。キャンペーンの内容は店舗により異なるため、申し込み前に希望店舗のページでご確認ください。
           </p>
           <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
             <table className="w-full text-sm">

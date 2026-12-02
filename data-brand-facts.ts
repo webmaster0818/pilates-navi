@@ -199,11 +199,17 @@ const ZP = ZENPLACE_PRICES;
  *   2026年11月13日からサイト表示の確認日・件数はこの日の値（checkedAt・checkedCount）。月会費は「税込」と書かず「店舗ページに税込・税別の記載なし」とする。
  *   月4回 13,090円は44店舗、月4回13,090円・月8回24,090円・通い放題37,290円の組み合わせは39店舗。
  *   事務手数料2,200円（税込）の記載は88件中59件。月会費の欄に税込・税別の表記がある店舗ページは無い（入会金はキャンペーン欄に「5,500（税込）」）。
+ * - 2026年12月2日：公式スタジオ一覧（https://clubpilates.co.jp/studio/）の88店舗ページを全件照合。月会費プランの掲載は86件
+ *   （江の島は料金プラン欄なし、赤坂薬院は体験・入会金のみで月会費プランの掲載なし）。範囲（月4回 10,890〜17,050円／月8回 14,190〜26,290円／
+ *   通い放題 17,490〜40,590円）・最多額（13,090円 44店舗／24,090円 39店舗／37,290円 39店舗）・入会金5,500円（87件）・
+ *   「30分の体験レッスン 無料」（87件）・下記13店舗の額はすべて11/12と同額。3プランとも最多額の組み合わせは39→38店舗、
+ *   事務手数料2,200円（税込）の記載は86件中56件。月会費の欄に税込・税別の表記がある店舗ページは引き続き無い。
+ *   公式トップ・/about/・/classes/ で「30分間の無料体験クラス」「4段階のレベル」「8種類のクラス」「最大12名」「全員が認定資格」「世界最大級」を確認（一致）。
  */
-/** 2026年11月12日に照合した店舗ページの件数（pagesWithPrice＝料金プラン欄があった件数） */
-const CP_PAGES = { total: 90, withPrice: 88 };
+/** 2026年12月2日に照合した店舗ページの件数（pagesWithPrice＝月会費プランの掲載があった件数） */
+const CP_PAGES = { total: 88, withPrice: 86 };
 export const CLUBPILATES_PRICES = {
-  checkedAt: "2026年11月12日",
+  checkedAt: "2026年12月2日",
   /** checkedAt に照合した店舗ページの件数（料金プラン欄があった件数） */
   checkedCount: `${CP_PAGES.total}件中${CP_PAGES.withPrice}件`,
   pagesTotal: CP_PAGES.total,
@@ -216,7 +222,7 @@ export const CLUBPILATES_PRICES = {
   joinFee: 5500,
   adminFee: 2200,
   /** 最も多い3プランの組み合わせ（月4回・月8回・通い放題がいずれも mode の額）の店舗数と例（2026年11月12日確認） */
-  modeCombo: { count: 39, example: "吉祥寺店" },
+  modeCombo: { count: 38, example: "吉祥寺店" },
   /** 店舗ページ「はじめての方」欄の体験（2026年11月12日・13日確認。11/19 に吉祥寺・西院・千葉・久屋大通で同表記） */
   storeTrial: "30分の体験レッスン 無料",
   /** 公式トップの体験の案内（2026年10月26日確認。11/19 トップに「30分間の無料体験クラス」） */
@@ -225,10 +231,12 @@ export const CLUBPILATES_PRICES = {
   trialMinutes: 30,
   /** officialTrial を公式トップで確認した日（レビューFAQの表示）と、体験料金一覧（TRIAL_FEES）の確認日 */
   // 2026-11-27: 公式トップ「30分間の無料体験クラスを開催しております」を再確認（一致）
-  officialTrialCheckedAt: "2026年11月27日",
-  trialFeesCheckedAt: "2026年11月27日",
+  // 2026-12-02: 公式トップ・/about/・/classes/ で同表記を再確認（一致）
+  officialTrialCheckedAt: "2026年12月2日",
+  trialFeesCheckedAt: "2026年12月2日",
   /** storeTrial を店舗ページ（西院・烏丸御池）で確認した日（BRAND_FACTS の体験欄の表示） */
-  storeTrialCheckedAt: "2026年11月13日",
+  // 2026-12-02: 店舗ページ88件中87件（江の島以外）で「30分の体験レッスン 無料」を確認
+  storeTrialCheckedAt: "2026年12月2日",
   /** 当日入会限定キャンペーンの掲載状況（2026年10月31日に公式のスタジオページ88件を確認し、35件に掲載） */
   sameDayCampaign: { checkedAt: "2026年10月31日", pages: 88, count: 35 },
   /**
@@ -238,6 +246,8 @@ export const CLUBPILATES_PRICES = {
   levels: 4,
   classTypes: 8,
   maxGroup: 12,
+  /** 公式トップ・各ページの見出しの表記（「世界最大級のマシンピラティススタジオ」。2026年12月2日確認） */
+  scaleLabel: "世界最大級",
   /** 個別店舗（エリアページで使用） */
   stores: {
     chiba: { m4: 11990, m8: 15290, unlimited: 18590 },
@@ -246,7 +256,7 @@ export const CLUBPILATES_PRICES = {
     mizonokuchi: { m4: 13090, m8: 24090, unlimited: 37290 },
     miyamaedaira: { m4: 13090, m8: 24090, unlimited: 37290 },
     hisayaodori: { m4: 13090, m8: 16390, unlimited: 26090 },
-    // 以下は各エリアページの店舗ページ確認値（2026年11月12日確認）
+    // 以下は各エリアページの店舗ページ確認値（2026年11月12日確認。上の6店舗を含め13店舗とも2026年12月2日に再確認し同額）
     kitayobancho: { m4: 13090, m8: 15290, unlimited: 18590 },
     sendainagamachi: { m4: 13090, m8: 16390, unlimited: 19690 },
     selvaterraceizumichuo: { m4: 13090, m8: 15290, unlimited: 18590 },
