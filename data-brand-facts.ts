@@ -13,7 +13,8 @@ export const FACTS_SURVEYED_AT = "2026年9月30日";
 // 2026-11-22: 料金ページ・店舗一覧・FAQ の下部「体験受付中！30分 3,000円」「無料体験ご予約はこちら！」、/lp/trial01/ のメイン画像
 // （4d59f492…-715x1024.webp）「体験無料！」「新店舗OPEN オープン記念キャンペーン実施中！」、本文「無料体験レッスンまでの流れ」を再確認（変更なし・期間の記載なし）。
 export const CELESTIA_TRIAL_SOURCES = {
-  checkedAt: "2026年11月22日",
+  // 2026-12-04: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像「体験無料！」「新店舗OPEN オープン記念キャンペーン実施中！」（期間の記載なし）、全16店舗ページの「無料体験」を再照合（一致）
+  checkedAt: "2026年12月4日",
   price: "https://celes-pilates.jp/price/",
   lp: "https://celes-pilates.jp/lp/trial01/",
 };
@@ -519,13 +520,13 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
   "pilates-mirror": {
     style: "マシンピラティス（天井の鏡・30分レッスン）", format: "グループ＋パーソナル", gender: "女性専用（18歳以上）",
     // 2026-11-12: 公式トップ・店舗ページ（四条烏丸・山科・別府・茅ヶ崎ほか）で「18歳以上の女性が対象」「月会費 12,100円（税込）」「体験レッスン お一人様1回限り無料」を確認
-    monthly: "12,100円（税込・月6回まで、7回目以降は1回1,100円）。2026年11月度に11,000円から改定（公式・2026年11月27日確認）",
+    monthly: "12,100円（税込・月6回まで、7回目以降は1回1,100円）。2026年11月度に11,000円から改定（公式・2026年12月4日確認）",
     joinFee: "11,000円",
     monthlyExtra: "公式に記載なし",
-    trial: "無料（お一人様1回限り。2026年11月27日に公式サイトで確認。10月30日時点は1回2,200円）",
+    trial: "無料（お一人様1回限り。2026年12月4日に公式サイトで確認。10月30日時点は1回2,200円）",
     source: "https://www.konami.com/sportsclub/pilatesmirror/",
-    // 2026-11-13: 公式トップで月会費12,100円・7回目以降1,100円・体験1回限り無料・18歳以上の女性を再確認（一致）。11-27 にも同じ項目と入会金11,000円を再照合（一致）
-    checkedAt: "2026年11月27日",
+    // 2026-11-13: 公式トップで月会費12,100円・7回目以降1,100円・体験1回限り無料・18歳以上の女性を再確認（一致）。11-27・12-04 にも同じ項目と入会金11,000円を再照合（一致）
+    checkedAt: "2026年12月4日",
   },
   "celestia": {
     style: "マシンピラティス", format: `セミパーソナル（${CELESTIA_INFO.capacity}）`, gender: "男女可",
@@ -671,7 +672,7 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年11月27日・BREST は11月11日・BDC は11月28日・Celestia は11月22日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
+export const TRIAL_FEES_CHECKED_AT = `2026年11月27日・ピラティスミラー・BREST・Celestia は12月4日・BDC は11月28日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
@@ -691,13 +692,16 @@ export const TRIAL_FEES: TrialFee[] = [
   // 2026-11-12: 公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ「体験（お一人様１回まで）0円」（10/30 時点は 1回 2,200円）
   // 2026-11-20: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・青葉台／阿佐ヶ谷の店舗ページ「体験（お１人様１回まで）0 円」（一致。2,200円の記載は店舗ページのコメントアウト内のみ）
   // 2026-11-27: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お１人様１回まで）0 円」（一致。2,200円は店舗ページのコメントアウト内のみ）
-  { slug: "pilates-mirror", name: "ピラティスミラー", minYen: 0, text: "無料（お一人様1回限り）", checkedAt: "2026年11月27日", source: "https://www.konami.com/sportsclub/pilatesmirror/" },
+  // 2026-12-04: 週1再確認。公式トップ料金欄「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お一人様１回まで）0 円」（一致。四条烏丸ほか125件の2,200円はコメントアウト内のみで表示なし）
+  { slug: "pilates-mirror", name: "ピラティスミラー", minYen: 0, text: "無料（お一人様1回限り）", checkedAt: "2026年12月4日", source: "https://www.konami.com/sportsclub/pilatesmirror/" },
   // 料金ページ「体験料金 マットグループ1回 グレード01 3,300円／グレード02 2,200円、マシングループ1回 5,000円」
   { slug: "zenplace", name: "zen place pilates", minYen: ZP.trial.mat.g2, text: `マットグループ${fmtYen(ZP.trial.mat.g2)}〜${fmtYen(ZP.trial.mat.g1)}・マシングループ${fmtYen(ZP.trial.machine)}`, checkedAt: ZP.checkedAt, source: ZP.source },
   // 料金ページ「体験受付中！30分 3,000円」、体験案内ページ（/lp/trial01/）の画像は「体験無料！」「オープン記念キャンペーン実施中！」（期間の記載なし・2026-11-13確認）
   { slug: "celestia", name: "Celestia", minYen: CEL.trial, text: `30分${fmtYen(CEL.trial)}`, campaign: "体験案内ページでは「体験無料」の案内あり", checkedAt: CELESTIA_TRIAL_SOURCES.checkedAt, source: CELESTIA_TRIAL_SOURCES.price },
   // 店舗ページのキャンペーン画像「体験料 4,800円（税込5,280円）→ 455円（税込500円）」先着20名（2026-11-11 全16店舗ページで確認。10/30 時点は税込980円）
-  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年11月11日", source: "https://brest-gym.jp/studio/daikanyama/" },
+  // 2026-12-04: 公式の店舗ページ16件を再照合。営業中の店舗のキャンペーン画像（モニター会員募集・先行入会キャンペーン、先着20名）は「体験料 4,800円（税込5,280円）→ 455円（税込500円）」で一致。
+  //   市川（オープン前先行入会キャンペーン・先着100名）は体験料 税込980円、南茨木はキャンペーン画像なし（この行は通常料金と先着20名のキャンペーン額のまま）
+  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月4日", source: "https://brest-gym.jp/studio/daikanyama/" },
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年11月29日", source: "https://mermake.co.jp/menu-pilates/" },
