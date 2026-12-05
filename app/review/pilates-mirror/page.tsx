@@ -82,6 +82,12 @@ export default function PilatesMirrorReview() {
               <li className="flex items-start gap-2"><span className="text-gray-400 font-bold">△</span>男性／クレジットカードを利用しない方／無料で試したい方</li>
             </ul>
             <p className="mt-4 text-xs text-gray-500">※料金・店舗の最新情報は変動するため、申し込み前に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">公式サイト</a>でご確認ください({SURVEY_DATE}確認)。</p>
+            {/* 2026-12-05 施主 mi26rock「のせて」(③ msg 1578671429895856138)。公式トップの告知帯の文言どおり。特典・対象スタジオ・終了日は公式未発表のため書かない。12/9 以降に公式の条件で更新し、終了したら削除する */}
+            <div className="mt-4 rounded-lg border border-[#7C3AED]/40 bg-white p-4 text-sm text-gray-700">
+              <p className="font-bold text-gray-900">新春入会キャンペーン：12月9日から開催予定</p>
+              <p className="mt-1 leading-relaxed">ピラティスミラーの公式サイトのトップに「新春入会キャンペーン 開催予定！ 12/9～」と告知されています。特典の内容・対象のスタジオ・終了日は、2026年12月5日の確認時点では公式に掲載されていません。ご入会を検討中の方は、12月9日以降に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-900">公式サイト</a>で条件をご確認ください。</p>
+              <p className="mt-1 text-xs text-gray-500">出典：ピラティスミラー公式サイト（コナミスポーツ）トップページ（2026年12月5日確認）</p>
+            </div>
           </div>
         </div>
       </section>
