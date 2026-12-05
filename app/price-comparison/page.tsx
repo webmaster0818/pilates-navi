@@ -20,7 +20,7 @@ const studios: Studio[] = [
   { slug: "club-pilates", name: "CLUB PILATES", price: `月4回 ${fmtYen(CP.m4.min)}〜${fmtYen(CP.m4.max)}（店舗ごとに設定。最も多いのは${fmtYen(CP.m4.mode)}。店舗ページに税込・税別の記載なし）`, type: "マシンピラティス（米国発）", note: `世界展開ブランド。レベル別レッスン体系。月額は各店舗ページの料金プラン欄（${CP.checkedAt}に${CP.checkedCount}で確認）` },
   { slug: "bdc", name: "BDC PILATES", price: "月4回 16,280円（税込）", type: "マシンピラティス", note: "都心中心。本格的に取り組みたい方向け" },
   { slug: "celestia", name: "Celestia（セレスティア）", price: `月4回 税込み${fmtYen(CEL.m4)}（1回${fmtYen(CEL.perLesson.m4)}）／月2回 ${fmtYen(CEL.m2)}〜通い放題 ${fmtYen(CEL.unlimited)}`, type: `セミパーソナル（${CELESTIA_INFO.capacity}）`, note: `ほぼマンツーマン。手厚い指導を求める方向け。公式料金ページの料金画像（${CEL.checkedAt}確認）` },
-  { slug: "brest", name: "BREST PILATES & BODYMAKE", price: "パーソナル月4回 税込22,880円（東京3店は25,080円）／都度払い 税込6,380円", type: "マシンピラティス×ウェイトのパーソナル（30分）", note: "月額は各店舗ページの料金表（2026年10月25日確認）。URBAN CLASSIC PILATESも全店追加料金なしで利用可能" },
+  { slug: "brest", name: "BREST PILATES & BODYMAKE", price: "パーソナル月4回 税込22,880円（東京3店は25,080円）／都度払い 税込6,380円", type: "マシンピラティス×ウェイトのパーソナル（30分）", note: "月額は各店舗ページの料金表（2026年12月5日確認）。URBAN CLASSIC PILATESも全店追加料金なしで利用可能" },
   { slug: "urban-classic", name: "URBAN CLASSIC PILATES", price: `月4回 税込8,580円／月8回 税込10,780円／通い放題 税込12,980円（全店共通）＋入会時 税込2,200円・${UC_ADMIN_FEE_TEXT}`, type: "マシンピラティス×サーキット（予約不要・30分）", note: "月額は各店舗ページの料金表（2026年10月25日に全102店舗ページで確認、11月21日に再確認）。全店舗相互利用可能" },
   { slug: "melmake", name: "メルメイク", price: "50分×月2回 17,300円〜（月4回33,000円）", type: "完全個室のパーソナルピラティス", note: "名古屋2店・福岡西新のみ。体験5,500円は当日入会で0円（2026年10月14日公式サイトで確認）" },
 ];
