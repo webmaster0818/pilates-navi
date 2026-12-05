@@ -506,16 +506,17 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
   },
   "bdc": {
     style: "マシンピラティス", format: "グループ＋プライベート", gender: "男女可",
-    monthly: "グループ 月4回16,280円／月6回23,100円／月8回29,260円、プライベート 月1回11,000円／月2回20,900円（税込・全店共通。一部店舗は月3回12,375円もあり・2026年11月27日確認）",
-    joinFee: "入会金11,000円・事務手数料2,200円（税込・2026年11月27日確認）",
-    monthlyExtra: "施設維持費 770円／月（税込・2026年11月27日確認）",
+    monthly: "グループ 月4回16,280円／月6回23,100円／月8回29,260円、プライベート 月1回11,000円／月2回20,900円（税込・全店共通。一部店舗は月3回12,375円もあり・2026年12月5日確認）",
+    joinFee: "入会金11,000円・事務手数料2,200円（税込・2026年12月5日確認）",
+    monthlyExtra: "施設維持費 770円／月（税込・2026年12月5日確認）",
     trial: `グループレッスンの体験は${BDC_TRIAL.groupMinutes}分 通常${BDC_TRIAL.groupFee}（公式トップ・各スタジオページの記載）。${isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン期間中は${BDC_TRIAL_CAMPAIGN.fee}（${BDC_TRIAL_CAMPAIGN.conditionText}）。` : ""}プライベートレッスンの体験は${BDC_TRIAL.privateMinutes}分 ${BDC_TRIAL.privateFee}（公式「プライベートレッスン」ページ・恵比寿・二子玉川スタジオのページの記載。大宮スタジオのページは${BDC_TRIAL.privateFeeOmiya}）（${BDC_TRIAL.checkedAt}確認）`,
     source: "https://bdcpilates.com/#pilates_plan",
     // 公式料金プラン欄 2026年10月28日確認
     monthlyShort: "グループ月4回 16,280円・プライベート月1回 11,000円（税込）",
     // 2026-11-27: 公式トップの料金プラン欄で月額・入会金・事務手数料・施設維持費を再照合（一致）。
     // 2026-11-28: 体験欄を訂正（グループ体験の通常料金 3,700円（税込4,070円）が公式トップ・各スタジオページのキャンペーン画像 alt に記載）
-    checkedAt: `月額 2026年11月27日・体験 ${BDC_TRIAL.checkedAt}`,
+    // 2026-12-05: 公式トップの料金プラン欄でグループ月4/6/8回・プライベート月1/2回・追加レッスン・入会金・事務手数料・施設維持費を再照合（一致）
+    checkedAt: `月額 2026年12月5日・体験 ${BDC_TRIAL.checkedAt}`,
   },
   "pilates-mirror": {
     style: "マシンピラティス（天井の鏡・30分レッスン）", format: "グループ＋パーソナル", gender: "女性専用（18歳以上）",
@@ -573,13 +574,15 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     monthlyShort: "月4回 20,680円〜（税込・東京のデイタイム。東京以外は22,880円〜）",
     // 店舗ページの FAQ「1レッスンあたり税込6,380円」
     perVisit: "1回 税込6,380円",
-    checkedAt: "2026年10月28日",
+    // 2026-12-05: 全16店舗ページの料金表 alt（東京3店 20,680/25,080/41,580/47,080円・他13店 22,880円・南茨木は料金表なし）と FAQ 6,380円を再照合（一致）
+    checkedAt: "2026年12月5日",
     source: "https://brest-gym.jp/studio/daikanyama/",
   },
   "urban-classic": {
     // 店舗ページの料金表画像の alt「マンスリー4 7,800円（税込8,580円）」（川崎店）
     monthlyShort: "月4回 8,580円〜（税込）",
-    checkedAt: "2026年10月28日",
+    // 2026-12-05: 川崎店ページの料金表 alt 8,580/10,780/12,980円・施設利用料2,200円・4ヶ月目から運営管理費480円を再照合（一致）
+    checkedAt: "2026年12月5日",
     source: "https://urbanclassic.jp/pilates-studio/kawasaki/",
   },
 };
@@ -617,7 +620,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   // 川崎店ページの料金表画像の alt「7,800円（税込8,580円）」・本文「入会時のみ、施設利用料として…税込2,200円」。運営管理費は UC_ADMIN_FEE（11/21 に「4ヶ月目の月会費より」へ変更を確認）
   { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 8580, plan: "マンスリー4", style: "マシンのサーキット形式・予約不要", note: "全店共通", kind: "group",
     monthlyExtraYen: UC_ADMIN_FEE.yen, monthlyExtraNote: `運営管理費 月${fmtYen(UC_ADMIN_FEE.yen)}（${UC_ADMIN_FEE.startMonth}か月目の月会費から）`, joinNote: "入会時の施設利用料 2,200円",
-    checkedAt: "2026年10月29日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+    checkedAt: "2026年12月5日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「マンスリー4・フルタイム 月会費 8,800円(税込)~10,800円(税込) 店舗によって料金が異なります」「運営管理費として毎月680円」「施設使用料2,500円」
   { slug: "rintosull", name: "Rintosull", yen: RIN.m4.min, plan: "マンスリー4・フルタイム", style: "マシンのグループ", note: `店舗により${fmtYen(RIN.m4.max)}まで`, kind: "group",
     monthlyExtraYen: RIN.adminFee, monthlyExtraNote: `運営管理費 月${fmtYen(RIN.adminFee)}`, joinNote: `入会時の施設使用料 ${fmtYen(RIN.facilityFee)}、入会金 ${fmtYen(RIN.joinFee)}・登録金 ${fmtYen(RIN.registrationFee)}（体験当日の入会やキャンペーンでの入会では入会金・登録金は不要・11/13確認）`,
@@ -641,9 +644,9 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
     checkedAt: THE_SILK_PRICES.checkedAt, source: THE_SILK_PRICES.source },
   { slug: "bdc", name: "BDC PILATES", yen: 16280, plan: "グループ 月4回", style: "マシンのグループ", kind: "group",
     monthlyExtraYen: 770, monthlyExtraNote: "施設維持費 月770円", joinNote: "入会金 11,000円＋事務手数料 2,200円",
-    checkedAt: "2026年10月28日", source: "https://bdcpilates.com/#pilates_plan" },
+    checkedAt: "2026年12月5日", source: "https://bdcpilates.com/#pilates_plan" },
   { slug: "brest", name: "BREST PILATES & BODYMAKE", yen: 20680, plan: "デイタイムM4", style: "パーソナル", note: "東京の店舗・平日12:30〜17:00", kind: "personal",
-    checkedAt: "2026年10月29日", source: "https://brest-gym.jp/studio/daikanyama/" },
+    checkedAt: "2026年12月5日", source: "https://brest-gym.jp/studio/daikanyama/" },
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
