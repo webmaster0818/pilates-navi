@@ -295,8 +295,12 @@ export const clubPilatesPlanText = (p: { m4: number; m8: number; unlimited: numb
  *   栄店を除く9店舗のキャンペーン欄）も再確認。すべて一致（値の変更なし）。直書きをこの定数の参照に置き換え（表示不変）。
  *   表示の確認日は従来の値のまま。
  */
+// 2026-12-06: 料金ページで3プランの月会費（8,800〜10,800／10,800〜15,800／16,800）・利用可能店舗（1店舗／2店舗／系列全店）・運営管理費680円・
+//   施設使用料2,500円・入会金/登録金 各5,000円（体験当日入会で0円）・1回券3,500〜3,700円・レンタル・水素水1,200円（バッグ1,270円）・安心サポート600円・
+//   無料体験会0円（約45分）を照合し一致。金沢増泉（8,800/13,800）・川崎（9,800/14,800）の店舗ページも一致。
+//   キャンペーンは「12月末まで」・通い放題［16,800円/月］→［2,980円/月］・3ヶ月目にまとめて8,940円に変わっていた（料金ページ・金沢増泉・京都四条烏丸・京都駅前の店舗ページで確認）。
 export const RINTOSULL_PRICES = {
-  checkedAt: "2026年11月13日",
+  checkedAt: "2026年12月6日",
   source: "https://rintosull.jp/price/",
   /** マンスリー4・フルタイム（店舗により異なる） */
   m4: { min: 8800, max: 10800 },
@@ -313,7 +317,7 @@ export const RINTOSULL_PRICES = {
    * months＝特別価格の月数（利用開始月を含む）、commitMonths＝特別価格終了後の継続条件の月数、
    * trialExcludeMonths＝「過去○ヶ月以内にRintosullの体験会を受講」した方は対象外、periodOfficial＝公式の期間表記
    */
-  campaign: { monthly: 1980, total: 5940, months: 3, commitMonths: 12, trialExcludeMonths: 5, periodOfficial: "11月末まで" },
+  campaign: { monthly: 2980, total: 8940, months: 3, commitMonths: 12, trialExcludeMonths: 5, periodOfficial: "12月末まで" },
   /** 無料体験会（料金ページ・店舗ページ「無料体験会 0円」・所要時間 約45分） */
   trial: 0,
   trialMinutes: 45,
@@ -386,11 +390,13 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
  *   「キャンペーン期間：11月末まで」・通い放題コース［16,800円/月］→特別価格［1,980円/月］・3ヶ月目にまとめて5,940円・
  *   運営管理費 毎月680円・特別価格終了後12ヶ月間の継続が条件。すべて同じ（開催中）。料金は RINTOSULL_PRICES を参照する。
  *   表示の確認日は従来の値のまま。
+ * 2026-12-06: 料金ページと金沢増泉・京都四条烏丸・京都駅前の店舗ページで「キャンペーン期間：12月末まで」・［16,800円/月］→特別価格［2,980円/月］・
+ *   3ヶ月目にまとめて8,940円・特別価格終了後12ヶ月間の継続・運営管理費680円を確認（11月の 1,980円／5,940円から変更）。期限を 12/31 に更新。
  */
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年11月12日",
-  periodText: "2026年11月30日まで",
-  endsAt: "2026-11-30T23:59:59+09:00",
+  checkedAt: "2026年12月6日",
+  periodText: "2026年12月31日まで",
+  endsAt: "2026-12-31T23:59:59+09:00",
   detail:
     `体験当日に店舗で登録した場合、利用開始月を含む3か月間、対象ブランド全店通い放題コース（通常 月${fmtYen(RINTOSULL_PRICES.premium)}）が月${fmtYen(RINTOSULL_PRICES.campaign.monthly)}（税込）になります（特別価格期間の月額は3か月目にまとめて${fmtYen(RINTOSULL_PRICES.campaign.total)}の請求）。過去5か月以内に Rintosull の体験会を受けた方や、系列ブランドでマンスリー登録をしている方などは対象外です。特別価格の終了後12か月間の継続が適用の条件で、別途 運営管理費 月${fmtYen(RINTOSULL_PRICES.adminFee)}がかかります`,
 };
@@ -634,7 +640,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   // 料金ページ「マンスリー4・フルタイム 月会費 8,800円(税込)~10,800円(税込) 店舗によって料金が異なります」「運営管理費として毎月680円」「施設使用料2,500円」
   { slug: "rintosull", name: "Rintosull", yen: RIN.m4.min, plan: "マンスリー4・フルタイム", style: "マシンのグループ", note: `店舗により${fmtYen(RIN.m4.max)}まで`, kind: "group",
     monthlyExtraYen: RIN.adminFee, monthlyExtraNote: `運営管理費 月${fmtYen(RIN.adminFee)}`, joinNote: `入会時の施設使用料 ${fmtYen(RIN.facilityFee)}、入会金 ${fmtYen(RIN.joinFee)}・登録金 ${fmtYen(RIN.registrationFee)}（体験当日の入会やキャンペーンでの入会では入会金・登録金は不要・11/13確認）`,
-    checkedAt: "2026年10月29日", source: "https://rintosull.jp/price/" },
+    checkedAt: RIN.checkedAt, source: "https://rintosull.jp/price/" },
   // 料金ページ「マットグループ月4回 グレード02 9,625円」「RG4 リフォーマーグループ 月4回 15,400円」「設備運営管理費 550円」「入会金 グレード02 22,000円」
   { slug: "zenplace", name: "zen place pilates", yen: ZP.mat4.g2, plan: "マットグループ 月4", style: "マットのグループ", note: `グレード02のスタジオ。グレード01のスタジオは${fmtYen(ZP.mat4.g1)}`, kind: "group",
     monthlyExtraYen: ZP.facilityFee, monthlyExtraNote: `設備運営管理費 月${fmtYen(ZP.facilityFee)}`, joinNote: `入会金 ${fmtYen(ZP.joinFee.g2)}（グレード02）`,
@@ -783,8 +789,8 @@ export type UnlimitedPlan = {
 };
 
 export const UNLIMITED_GROUP_LOWEST: UnlimitedPlan[] = [
-  // 料金ページ「ライト・フルタイム 10,800円(税込)~15,800円(税込) 店舗によって料金が異なります」「通い放題」「1日1回」（登録した1店舗）
-  { slug: "rintosull", name: "Rintosull", yen: RIN.light.min, plan: "ライト・フルタイム", note: `登録した1店舗・1日1回まで。店舗により${fmtYen(RIN.light.max)}まで`, checkedAt: "2026年11月2日", source: "https://rintosull.jp/price/" },
+  // 料金ページ「ライト・フルタイム 10,800円(税込)~15,800円(税込) 店舗によって料金が異なります」「通い放題」「1日1回」「ご利用可能店舗 Rintosull2店舗」（12/6 是正：旧表記「登録した1店舗」は誤り）
+  { slug: "rintosull", name: "Rintosull", yen: RIN.light.min, plan: "ライト・フルタイム", note: `Rintosull 2店舗・1日1回まで。店舗により${fmtYen(RIN.light.max)}まで`, checkedAt: RIN.checkedAt, source: "https://rintosull.jp/price/" },
   // 川崎店ページの料金表画像の alt「レギュラー 11,800円（税込12,980円） 通い放題 ※１日１回まで」
   { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年11月2日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「フリー マットグループ無制限 グレード01 16,940円／グレード02 14,960円（税込）」
