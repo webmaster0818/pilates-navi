@@ -433,15 +433,25 @@ const RIN = RINTOSULL_PRICES;
  * 2026年11月26日：料金ページで月4（¥11,220〜¥13,420）・月8（¥15,070〜¥16,170）・プレミアム（¥17,820〜¥18,920）・
  *   施設維持費 ¥825/月・初期費用 ¥13,530（入会金 ¥5,500）・「¥0から体験可能」を再照合し、すべて一致（値の訂正なし）。
  *   サイト表示のピラティスKの料金確認日はこの checkedAt から出す（BRAND_FACTS["pilates-k"] も参照）。
+ * 2026年12月6日：料金ページで月4・月8・プレミアム・施設維持費 ¥825・初期費用 ¥13,530（入会金 ¥5,500）を再照合（一致・値の訂正なし）。
+ *   新たに各プランの施設維持費欄に「※ただし2027年2月度会費より東京都23区内のみ¥1,210（税込）を別途頂戴しております。」の注記（銀座店ページにも同文）。
+ *   トップは「¥0から体験可能 ※一部店舗は除く」。スタジオ一覧（/studio/）は176スタジオ（うち pilates K_smart 3）で全カードが「体験 ¥0」。
+ *   料金ページの割引プランは画像8枚（alt：体験当日入会プラン・START VALUE PLAN・START VALUEずっ得PLAN・のりかえ割プラン・のりかえ割ずっ得プラン・初月半額プラン・いっしょ割プラン・定期購入トクトクプラン。期限の記載は画像内のため未掲載）。
  */
 export const PILATES_K_PRICES = {
-  checkedAt: "2026年11月26日",
+  checkedAt: "2026年12月6日",
   source: "https://pilates-k.jp/price",
   monthly4: "11,220円〜13,420円",
   monthly8: "15,070円〜16,170円",
   /** マンスリープレミアムメンバー（毎日2レッスンまで） */
   premium: "17,820円〜18,920円",
   maintenance: "825円",
+  /** 施設維持費の注記（公式料金ページの文言どおり） */
+  maintenance23ku: "2027年2月度会費より東京都23区内の店舗は1,210円（税込）",
+  /** 公式スタジオ一覧（https://pilates-k.jp/studio/）の掲載数 */
+  studios: 176,
+  studiosSmart: 3,
+  studiosSource: "https://pilates-k.jp/studio/",
 };
 
 export type BrandFacts = {
@@ -472,8 +482,8 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     style: "マシンピラティス", format: "グループ", gender: "女性専用",
     monthly: `マンスリー4メンバー（月4回）・マンスリー8メンバー（月8回）・マンスリープレミアムメンバー（毎日2レッスンまで）などのマンスリープラン（公式料金ページ・${PILATES_K_PRICES.checkedAt}確認）`,
     joinFee: "5,500円（初期費用は入会時13,530円）",
-    monthlyExtra: "施設維持費 825円／月",
-    trial: "0円から体験可能",
+    monthlyExtra: `施設維持費 825円／月（${PILATES_K_PRICES.maintenance23ku}）`,
+    trial: "0円から体験可能（一部店舗を除く）",
     source: "https://pilates-k.jp/price",
     // 2026-11-13: 公式料金ページでマンスリー4/8/プレミアム（毎日2レッスン）・「¥0から体験可能」を照合（一致）。11-26 にも同じ項目を再照合（一致）
     checkedAt: PILATES_K_PRICES.checkedAt,
@@ -636,8 +646,8 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   { slug: "club-pilates", name: "CLUB PILATES", yen: CP.m4.min, plan: "月4回", style: "マシンのグループ", note: "店舗ごとに設定。店舗ページに税込・税別の記載なし", kind: "group",
     joinNote: `入会金 ${fmtYen(CP.joinFee)}＋事務手数料 ${fmtYen(CP.adminFee)}`, checkedAt: CP.checkedAt, source: "https://clubpilates.co.jp/studio/" },
   { slug: "pilates-k", name: "ピラティスK", yen: 11220, plan: "マンスリー4メンバー", style: "マシンのグループ", note: "店舗により13,420円まで", kind: "group",
-    monthlyExtraYen: 825, monthlyExtraNote: "施設維持費 月825円", joinNote: "入会金 5,500円",
-    checkedAt: "2026年10月28日", source: "https://pilates-k.jp/price" },
+    monthlyExtraYen: 825, monthlyExtraNote: "施設維持費 月825円（2027年2月度会費より東京都23区内は1,210円）", joinNote: "入会金 5,500円",
+    checkedAt: PILATES_K_PRICES.checkedAt, source: "https://pilates-k.jp/price" },
   // 料金ページ「Standard 4 月4回 エリアA ¥15,280／エリアB ¥14,370（税込）」「施設利用料として毎月700円（税込）」
   { slug: "the-silk", name: "the SILK", yen: THE_SILK_PRICES.standard4.b, plan: "Standard 4", style: "マシンのグループ", note: `エリアBの店舗。エリアAは${fmtYen(THE_SILK_PRICES.standard4.a)}`, kind: "group",
     monthlyExtraYen: THE_SILK_PRICES.facilityFee, monthlyExtraNote: `施設利用料 月${fmtYen(THE_SILK_PRICES.facilityFee)}`,
@@ -680,7 +690,7 @@ export const TRIAL_FEES_CHECKED_AT = `2026年11月27日・ピラティスミラ�
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
   // 2026-11-27: 公式で再照合（一致）。料金ページ「¥ 0 から体験可能」
-  { slug: "pilates-k", name: "ピラティスK", minYen: 0, text: "0円から", checkedAt: "2026年11月27日", source: "https://pilates-k.jp/price" },
+  { slug: "pilates-k", name: "ピラティスK", minYen: 0, text: "0円から", checkedAt: "2026年12月6日", source: "https://pilates-k.jp/price" },
   // トップページの予約ボタン画像 alt「グループ：¥0体験」（パーソナル体験の料金は記載なし）
   // 2026-11-27: 公式で再照合（一致）。トップの予約ボタン画像 alt「グループ：¥0体験」
   { slug: "the-silk", name: "the SILK", minYen: 0, text: "グループレッスン0円", scope: "グループレッスン", checkedAt: "2026年11月27日", source: "https://the-silk.co.jp/" },
