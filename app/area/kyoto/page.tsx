@@ -253,7 +253,7 @@ export default function AreaPage() {
         {SHOW_RSC && (
           <p className="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-gray-700 leading-relaxed">
             <strong>Rintosull 京都四条烏丸店・京都駅前店のキャンペーン（{RSC.periodText}）</strong>：{RSC.detail}。
-            （各店舗の公式ページの「開催中のキャンペーン」欄・{CHAIN_CHECKED_AT}確認）
+            （各店舗の公式ページの「開催中のキャンペーン」欄・{RSC.checkedAt}確認）
           </p>
         )}
       </section>

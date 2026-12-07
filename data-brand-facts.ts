@@ -29,9 +29,12 @@ export const CELESTIA_TRIAL_SOURCES = {
  *   所在地は /lp/trial01/ の店舗一覧と町田・福岡赤坂・仙台・横浜・京都・名古屋栄・神戸三宮の店舗ページで確認
  * - 全店利用：公式トップ「会員様はご契約プランの回数内で、どの店舗でもお好きな日時にレッスンをご予約いただけます」
  * - 店舗ページ（仙台・横浜・京都・名古屋栄・神戸三宮）：料金の記載なし。予約ボタンは「無料体験ご予約はこちら！」
+ * - 2026-12-07：/stores/ の16店舗（店舗名が上記と同じ）、公式トップ「セミパーソナルレッスン（最大2名）」「どの店舗でもお好きな日時にレッスンをご予約いただけます」、
+ *   FAQ「男性のお客様も安心して気軽に通えます」、会社概要（/corporation/）「株式会社Belle Vie」・法人窓口 chicken-golf.com を再照合（一致）。
+ *   お知らせ一覧の新しい店舗の告知は 7/1 松戸店OPEN が最新（閉店・移転の告知なし）
  */
 export const CELESTIA_INFO = {
-  checkedAt: "2026年11月22日",
+  checkedAt: "2026年12月7日",
   storesSource: "https://celes-pilates.jp/stores/",
   capacity: "最大2名",
   operator: "株式会社Belle Vie（公式サイトの会社概要。店舗は ChickenGolf の店舗内に併設）",
@@ -178,9 +181,11 @@ export const UC_ADMIN_FEE_TEXT = `${UC_ADMIN_FEE.startMonth}か月目の月会�
  * - 設備運営管理費：グレード共通 550円／月。入会金：グレード01 33,000円／グレード02 22,000円
  * - 体験：マットグループ1回 3,300円／2,200円、マシングループ1回 グレード共通 5,000円、プライベート1回 9,900円／8,250円
  * - スタジオ利用料（グレード02会員がグレード01スタジオで受講）：プライベート（チケット利用）1,500円・その他 500円
+ * - 2026年12月7日：料金ページでマット月4・フリー・RG4・設備運営管理費550円・入会金・体験料金（マット1回／マシン1回／プライベート1回）・
+ *   スタジオ利用料を再照合し、すべて同額（値の訂正なし）。
  */
 export const ZENPLACE_PRICES = {
-  checkedAt: "2026年11月25日",
+  checkedAt: "2026年12月7日",
   source: "https://www.zenplace.co.jp/price",
   mat4: { g1: 10450, g2: 9625 },
   matFree: { g1: 16940, g2: 14960 },
@@ -416,9 +421,11 @@ export const RINTOSULL_START_CAMPAIGN = {
  *   料金ページ・FAQ・利用規約に記載がない。同じ体験ページの画像 b7b1e8c01a3036978fb527decc7331cf.webp に「OPEN特別キャンペーン 期間限定 2大特典」
  *   （特典1 初回体験レッスン無料／特典2 体験後に入会した方は全プラン10%OFF・期間の記載なし）が表示されている（11/13 の「本文に無い」は本文テキストの話で、画像には掲載）。
  *   10%OFF を月8回に当てると5,962円で6,000円に近いが、公式の説明がないため推測にとどまる。「6,000円～」と10%OFF はサイトに載せない。
+ * - 2026年12月7日：料金ページの料金画像5枚（同じファイル名・Last-Modified は2025年のまま）で月2回 20,000円・月4回 33,000円・月6回 47,000円・
+ *   月8回 53,000円・通い放題 66,000円（いずれも税込み）と1回あたりの額、本文「体験受付中！ 30分 3,000円」を再確認し一致（値の訂正なし）。
  */
 export const CELESTIA_PRICES = {
-  checkedAt: "2026年11月22日",
+  checkedAt: "2026年12月7日",
   source: "https://celes-pilates.jp/price/",
   m2: 20000,
   m4: 33000,
@@ -792,7 +799,8 @@ export const UNLIMITED_GROUP_LOWEST: UnlimitedPlan[] = [
   // 料金ページ「ライト・フルタイム 10,800円(税込)~15,800円(税込) 店舗によって料金が異なります」「通い放題」「1日1回」「ご利用可能店舗 Rintosull2店舗」（12/6 是正：旧表記「登録した1店舗」は誤り）
   { slug: "rintosull", name: "Rintosull", yen: RIN.light.min, plan: "ライト・フルタイム", note: `Rintosull 2店舗・1日1回まで。店舗により${fmtYen(RIN.light.max)}まで`, checkedAt: RIN.checkedAt, source: "https://rintosull.jp/price/" },
   // 川崎店ページの料金表画像の alt「レギュラー 11,800円（税込12,980円） 通い放題 ※１日１回まで」
-  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年11月2日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+  // 2026-12-07: 川崎店ページの料金表で再照合（一致）。画像 alt は「11,800円（税込12,980円）」、表の本文に「レギュラー 通い放題 ※１日１回まで」
+  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年12月7日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「フリー マットグループ無制限 グレード01 16,940円／グレード02 14,960円（税込）」
   { slug: "zenplace", name: "zen place pilates", yen: ZP.matFree.g2, plan: "マットグループ フリー", note: `マットのグループ。グレード01のスタジオは${fmtYen(ZP.matFree.g1)}`, checkedAt: ZP.checkedAt, source: ZP.source },
   // BRAND_FACTS club-pilates の店舗ページ確認値（通い放題 17,490円〜40,590円）
