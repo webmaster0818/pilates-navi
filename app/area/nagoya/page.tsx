@@ -58,7 +58,8 @@ const CHAINS: Chain[] = [
     checkedAt: CHAIN_CHECKED_AT,
     access: "地下鉄 栄駅 8番出口直結（ホットヨガスタジオLAVA 栄店内）",
     // 2026-11-14: 栄店の店舗ページ・店舗キャンペーンページは「無料体験会」「無料体験」と表記。公式料金ページには「LAVAコラボ店舗の体験レッスンの料金はキャンペーン期間により異なる」と注記
-    trial: "無料体験（栄店の店舗ページの表記。公式料金ページでは、LAVA店舗内のスタジオの体験料金はキャンペーン期間により異なると案内されています。2026年11月14日確認）",
+    // 2026-12-08: 栄店の店舗ページは「無料体験レッスン」「無料体験会」と表記。公式料金ページの LAVAコラボ店舗の体験料金に関する注記はなくなっていたため、但し書きを外す
+    trial: "無料体験（栄店の店舗ページの表記。2026年12月8日確認）",
     monthly: `${rintosullStoreText(RIN.stores.standard)}。運営管理費 月${fmtYen(RIN.adminFee)}（税込）。${RINTOSULL_JOIN_TEXT_LAVA_COLLAB}`,
     m4: RIN.stores.standard.m4,
     source: "https://rintosull.jp/shop/aichi/sakae/",

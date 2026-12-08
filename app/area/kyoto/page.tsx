@@ -32,7 +32,9 @@ const LISTED = loadArea("kyoto").listed.length;
 // zen place の月額は店舗ページに記載がないため、同社公式の料金ページ（京都・京都西院はいずれもグレード01）の額。
 // Celestia 京都店は店舗ページに料金の記載がなく、Pilates Mirror は月4回のプランがない（月6回まで 12,100円）ため、m4 を null にして集計から除く。
 // m4 は月4回プランの月額（冒頭の料金の目安に使う）。
-const CHAIN_CHECKED_AT = "2026年11月26日";
+// 2026-12-08: 12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・運営管理費・Rintosull 2店舗のキャンペーン欄（12月末まで・2,980円）を再照合。
+//   すべて一致（値の訂正なし）。確認日を12月8日に更新。
+const CHAIN_CHECKED_AT = "2026年12月8日";
 const ZEN_PRICE = "https://www.zenplace.co.jp/price";
 type Chain = { area: string; name: string; review?: string; access: string; trial: string; monthly: string; m4: number | null; source: string };
 const RINTOSULL_MONTHLY = `${rintosullStoreText(RIN.stores.standard)}。運営管理費 月${fmtYen(RIN.adminFee)}（税込）。${RINTOSULL_JOIN_TEXT}`;
