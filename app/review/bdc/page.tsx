@@ -294,7 +294,7 @@ export default function BdcPilatesReview() {
           <div className="bg-white rounded-lg p-4 border border-gray-200">
             <h3 className="text-sm font-bold text-gray-800 mb-2">予約・体験レッスン前の確認事項</h3>
             <ul className="space-y-1.5 text-xs text-gray-600">
-              <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>体験レッスンの料金・キャンペーンの有無と適用条件（{SHOW_BCP ? `${BCP.checkedAt}時点の公式トップページ・各スタジオページでは、グループコースの体験申込みで適用される人数限定（各スタジオ20名）のキャンペーンが11月30日まで案内されており、体験料は通常${BT.groupFee}のところ${BCP.fee}です。` : ""}内容は公式サイトでご確認ください）</li>
+              <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>体験レッスンの料金・キャンペーンの有無と適用条件（{SHOW_BCP ? `${BCP.checkedAt}時点の公式トップページ・各スタジオページでは、グループコースの体験申込みで適用される人数限定（各スタジオ15名）のキャンペーンが12月28日まで案内されており、体験料は通常${BT.groupFee}のところ${BCP.fee}です。` : ""}内容は公式サイトでご確認ください）</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>持ち物・ウェア／靴下のレンタルや購入の要否</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>予約のキャンセル可否・期限・ペナルティの有無</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>希望店舗・希望時間帯の空き状況</li>

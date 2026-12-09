@@ -74,9 +74,11 @@ export const CELESTIA_INFO = {
  *   「体験レッスン料 通常3,700円（税込4,070円）が今だけ1,000円（税込1,100円）」と記載されていることを確認
  *   （11/15 時点は「記載なし」としていたが、alt 内の通常料金を見落としていた）。テキスト本文・FAQ・グループレッスンのページには記載なし。
  * - 2026-11-28: プライベート（/private_lessons・恵比寿・大宮）の金額も再照合（一致）。
+ * - 2026-12-09: 公式トップ・恵比寿・大宮のキャンペーン画像 alt の通常3,700円（税込4,070円）、/private_lessons の10,000円（税込11,000円）、
+ *   恵比寿 10,000円（税込11,000円）・大宮 9,000円（税込9,900円）を再照合（一致）。
  */
 export const BDC_TRIAL = {
-  checkedAt: "2026年11月28日",
+  checkedAt: "2026年12月9日",
   /** グループ体験の通常料金（公式トップ・各スタジオページのキャンペーン画像 alt の「通常」の額） */
   groupFee: "3,700円（税込4,070円）",
   groupFeeYen: 4070,
@@ -96,13 +98,15 @@ export const BDC_TRIAL = {
  * 体験レッスン料 通常3,700円（税込4,070円）→ 1,000円（税込1,100円）。体験当日の入会で体験料をキャッシュバック（0円）・入会金0円などの特典あり。
  * endsAt を過ぎると isCampaignActive() が false になり、キャンペーンの記載が消える（判定はビルド時）。
  */
+// 2026-12-09: 公式トップの全8スタジオ欄が「スペシャルキャンペーン 12/28（月）まで 体験申込みで適用 グループコース」「限定15名」に更新。
+//   体験レッスン料 通常3,700円（税込4,070円）→1,000円（税込1,100円）は画像 alt で同額（恵比寿・大宮のページも同じ alt）。期限と人数を更新
 export const BDC_TRIAL_CAMPAIGN = {
-  checkedAt: "2026年11月28日",
+  checkedAt: "2026年12月9日",
   source: "https://bdcpilates.com/",
   fee: "1,000円（税込1,100円）",
   /** 一覧・本文に添える条件（括弧の入れ子を避けるため「・」で区切る） */
-  conditionText: "2026年11月30日までの体験申込み・グループコース・各スタジオ限定20名",
-  endsAt: "2026-11-30T23:59:59+09:00",
+  conditionText: "2026年12月28日までの体験申込み・グループコース・各スタジオ限定15名",
+  endsAt: "2026-12-28T23:59:59+09:00",
 };
 
 /**
@@ -239,11 +243,13 @@ export const CLUBPILATES_PRICES = {
   /** officialTrial を公式トップで確認した日（レビューFAQの表示）と、体験料金一覧（TRIAL_FEES）の確認日 */
   // 2026-11-27: 公式トップ「30分間の無料体験クラスを開催しております」を再確認（一致）
   // 2026-12-02: 公式トップ・/about/・/classes/ で同表記を再確認（一致）
-  officialTrialCheckedAt: "2026年12月2日",
-  trialFeesCheckedAt: "2026年12月2日",
+  // 2026-12-09: 公式トップ「30分間の無料体験クラスを開催しております」を再確認（一致）
+  officialTrialCheckedAt: "2026年12月9日",
+  trialFeesCheckedAt: "2026年12月9日",
   /** storeTrial を店舗ページ（西院・烏丸御池）で確認した日（BRAND_FACTS の体験欄の表示） */
   // 2026-12-02: 店舗ページ88件中87件（江の島以外）で「30分の体験レッスン 無料」を確認
-  storeTrialCheckedAt: "2026年12月2日",
+  // 2026-12-09: 西院・烏丸御池の店舗ページ「はじめての方 30分の体験レッスン 無料」を再確認（一致）
+  storeTrialCheckedAt: "2026年12月9日",
   /**
    * 当日入会限定キャンペーンの掲載状況（各店舗ページ「お得なキャンペーン開催中！」欄に当日入会の条件があるもの）。
    * - 2026年10月31日：公式のスタジオページ88件を確認し、35件に掲載
@@ -704,7 +710,7 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月8日・ピラティスKは12月6日・ピラティスミラー・BREST・Celestia は12月4日・CLUB PILATES は12月2日・BDC は11月28日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月9日（CLUB PILATES・BDC）・the SILK・Rintosull・URBAN CLASSIC・メルメイクは12月8日・ピラティスKは12月6日・ピラティスミラー・BREST・Celestia は12月4日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
@@ -747,7 +753,8 @@ export const TRIAL_FEES: TrialFee[] = [
   // 他ブランドの minYen は「そのブランドで最も安い体験」の額のため、グループの額が不明な BDC のプライベート体験は混ぜずに別記する。
   // 2026-11-28 訂正：公式トップ・全8スタジオページのキャンペーン画像 alt「体験レッスン料 通常3,700円（税込4,070円）が今だけ1,000円（税込1,100円）」
   //   （11/30まで・グループコース・各スタジオ限定20名）。通常料金の税込4,070円を minYen に入れ、キャンペーン価格は campaign に分けて書く。
-  { slug: "bdc", name: "BDC PILATES", minYen: BDC_TRIAL.groupFeeYen, text: `グループ${BDC_TRIAL.groupMinutes}分${fmtYen(BDC_TRIAL.groupFeeYen)}`, campaign: isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン時1,100円・${BDC_TRIAL_CAMPAIGN.conditionText}` : undefined, checkedAt: "2026年11月28日", source: BDC_TRIAL.groupFeeSource },
+  // 2026-12-09: 通常4,070円・キャンペーン1,100円を再照合（一致）。キャンペーンは 12/28まで・限定15名に更新（BDC_TRIAL_CAMPAIGN）
+  { slug: "bdc", name: "BDC PILATES", minYen: BDC_TRIAL.groupFeeYen, text: `グループ${BDC_TRIAL.groupMinutes}分${fmtYen(BDC_TRIAL.groupFeeYen)}`, campaign: isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン時1,100円・${BDC_TRIAL_CAMPAIGN.conditionText}` : undefined, checkedAt: BDC_TRIAL.checkedAt, source: BDC_TRIAL.groupFeeSource },
 ];
 
 /** 体験料の範囲（目安）と母数。金額を確認できたブランドだけで計算する。 */

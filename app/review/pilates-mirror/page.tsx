@@ -2,7 +2,18 @@ import type { Metadata } from "next";
 import BrandAreaLinks from "@/components/BrandAreaLinks";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
-import { RINTOSULL_SITE_STATS as RSS } from "@/data-brand-facts";
+import { RINTOSULL_SITE_STATS as RSS, isCampaignActive } from "@/data-brand-facts";
+
+/**
+ * ピラティスミラー新春入会キャンペーン（公式 https://www.konami.com/sportsclub/pilatesmirror/campaign/20261209/ ・2026年12月9日確認）。
+ * 期間は特設ページの「2026.12.9 WED～2027.1.24 SUN」「2027年1月24日(日)までにご入会手続きをお申し込みされた方が対象」。
+ * endsAt を過ぎると告知ボックスが消える（output: export のため判定はビルド時。期限後に再ビルドされるまで旧HTMLが残る点に注意）。
+ */
+const MIRROR_NEWYEAR_CAMPAIGN = {
+  checkedAt: "2026年12月9日",
+  source: "https://www.konami.com/sportsclub/pilatesmirror/campaign/20261209/",
+  endsAt: "2027-01-24T23:59:59+09:00",
+};
 
 const SURVEY_DATE = "2026年9月22日";
 const DB_DATE = "2026年9月2日";
@@ -82,12 +93,19 @@ export default function PilatesMirrorReview() {
               <li className="flex items-start gap-2"><span className="text-gray-400 font-bold">△</span>男性／クレジットカードを利用しない方／無料で試したい方</li>
             </ul>
             <p className="mt-4 text-xs text-gray-500">※料金・店舗の最新情報は変動するため、申し込み前に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">公式サイト</a>でご確認ください({SURVEY_DATE}確認)。</p>
-            {/* 2026-12-05 施主 mi26rock「のせて」(③ msg 1578671429895856138)。公式トップの告知帯の文言どおり。特典・対象スタジオ・終了日は公式未発表のため書かない。12/9 以降に公式の条件で更新し、終了したら削除する */}
+            {/* 2026-12-05 施主 mi26rock「のせて」(③ msg 1578671429895856138)。12/9 に公式特設ページ（campaign/20261209/）の特典・条件・期間で更新。endsAt（2027-01-24）を過ぎるとビルド時に非表示 */}
+            {isCampaignActive(MIRROR_NEWYEAR_CAMPAIGN) && (
             <div className="mt-4 rounded-lg border border-[#7C3AED]/40 bg-white p-4 text-sm text-gray-700">
-              <p className="font-bold text-gray-900">新春入会キャンペーン：12月9日から開催予定</p>
-              <p className="mt-1 leading-relaxed">ピラティスミラーの公式サイトのトップに「新春入会キャンペーン 開催予定！ 12/9～」と告知されています。特典の内容・対象のスタジオ・終了日は、2026年12月5日の確認時点では公式に掲載されていません。ご入会を検討中の方は、12月9日以降に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-900">公式サイト</a>で条件をご確認ください。</p>
-              <p className="mt-1 text-xs text-gray-500">出典：ピラティスミラー公式サイト（コナミスポーツ）トップページ（2026年12月5日確認）</p>
+              <p className="font-bold text-gray-900">新春入会キャンペーン：2026年12月9日〜2027年1月24日</p>
+              <ul className="mt-2 space-y-1 leading-relaxed list-disc pl-5">
+                <li>入会金 11,000円（税込）が0円</li>
+                <li>月会費の初月が無料（12,100円が0円）</li>
+                <li>期間中に入会した方にピラティス用ソックス1足（なくなり次第終了）</li>
+              </ul>
+              <p className="mt-2 leading-relaxed">対象は、ピラティスミラーの月会費プランに初めて登録する方で、2027年1月24日（日）までに入会手続きを申し込んだ方です。定員に達した場合は入会待ちになります。在籍条件があり、詳細はスタッフへの問い合わせとされています。一部対象外の店舗があるため、通う予定のスタジオの店舗ページでご確認ください。公式の特設ページでは「体験レッスン0円」とも案内されています。</p>
+              <p className="mt-1 text-xs text-gray-500">出典：<a href={MIRROR_NEWYEAR_CAMPAIGN.source} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">ピラティスミラー公式 新春入会キャンペーンページ</a>（コナミスポーツ・公式{MIRROR_NEWYEAR_CAMPAIGN.checkedAt}確認）</p>
             </div>
+            )}
           </div>
         </div>
       </section>
