@@ -100,8 +100,9 @@ export const BDC_TRIAL = {
  */
 // 2026-12-09: 公式トップの全8スタジオ欄が「スペシャルキャンペーン 12/28（月）まで 体験申込みで適用 グループコース」「限定15名」に更新。
 //   体験レッスン料 通常3,700円（税込4,070円）→1,000円（税込1,100円）は画像 alt で同額（恵比寿・大宮のページも同じ alt）。期限と人数を更新
+// 2026-12-11: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り8〜11名）・画像 alt の通常4,070円→1,100円を再確認（一致）
 export const BDC_TRIAL_CAMPAIGN = {
-  checkedAt: "2026年12月9日",
+  checkedAt: "2026年12月11日",
   source: "https://bdcpilates.com/",
   fee: "1,000円（税込1,100円）",
   /** 一覧・本文に添える条件（括弧の入れ子を避けるため「・」で区切る） */
@@ -710,7 +711,7 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月9日（CLUB PILATES・BDC）・the SILK・Rintosull・URBAN CLASSIC・メルメイクは12月8日・ピラティスKは12月6日・ピラティスミラー・BREST・Celestia は12月4日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月11日（ピラティスミラー）・CLUB PILATES・BDCは12月9日・the SILK・Rintosull・URBAN CLASSIC・メルメイクは12月8日・ピラティスKは12月6日・BREST・Celestia は12月4日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
@@ -734,7 +735,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 2026-11-20: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・青葉台／阿佐ヶ谷の店舗ページ「体験（お１人様１回まで）0 円」（一致。2,200円の記載は店舗ページのコメントアウト内のみ）
   // 2026-11-27: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お１人様１回まで）0 円」（一致。2,200円は店舗ページのコメントアウト内のみ）
   // 2026-12-04: 週1再確認。公式トップ料金欄「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お一人様１回まで）0 円」（一致。四条烏丸ほか125件の2,200円はコメントアウト内のみで表示なし）
-  { slug: "pilates-mirror", name: "ピラティスミラー", minYen: 0, text: "無料（お一人様1回限り）", checkedAt: "2026年12月4日", source: "https://www.konami.com/sportsclub/pilatesmirror/" },
+  { slug: "pilates-mirror", name: "ピラティスミラー", minYen: 0, text: "無料（お一人様1回限り）", checkedAt: "2026年12月11日", source: "https://www.konami.com/sportsclub/pilatesmirror/" },
   // 料金ページ「体験料金 マットグループ1回 グレード01 3,300円／グレード02 2,200円、マシングループ1回 5,000円」
   { slug: "zenplace", name: "zen place pilates", minYen: ZP.trial.mat.g2, text: `マットグループ${fmtYen(ZP.trial.mat.g2)}〜${fmtYen(ZP.trial.mat.g1)}・マシングループ${fmtYen(ZP.trial.machine)}`, checkedAt: ZP.checkedAt, source: ZP.source },
   // 料金ページ「体験受付中！30分 3,000円」、体験案内ページ（/lp/trial01/）の画像は「体験無料！」「オープン記念キャンペーン実施中！」（期間の記載なし・2026-11-13確認）

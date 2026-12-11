@@ -5,12 +5,13 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { RINTOSULL_SITE_STATS as RSS, isCampaignActive } from "@/data-brand-facts";
 
 /**
- * ピラティスミラー新春入会キャンペーン（公式 https://www.konami.com/sportsclub/pilatesmirror/campaign/20261209/ ・2026年12月9日確認）。
+ * ピラティスミラー新春入会キャンペーン（公式 https://www.konami.com/sportsclub/pilatesmirror/campaign/20261209/ ・2026年12月9日確認、12月11日に週1再確認）。
+ * 12/11: 特典3点・期間・対象は12/9と同じ。注記の「利用開始月から月会費プランを4カ月間継続・途中退会/休会は月会費割引相当額12,100円(税込)」を在籍条件として明記。
  * 期間は特設ページの「2026.12.9 WED～2027.1.24 SUN」「2027年1月24日(日)までにご入会手続きをお申し込みされた方が対象」。
  * endsAt を過ぎると告知ボックスが消える（output: export のため判定はビルド時。期限後に再ビルドされるまで旧HTMLが残る点に注意）。
  */
 const MIRROR_NEWYEAR_CAMPAIGN = {
-  checkedAt: "2026年12月9日",
+  checkedAt: "2026年12月11日",
   source: "https://www.konami.com/sportsclub/pilatesmirror/campaign/20261209/",
   endsAt: "2027-01-24T23:59:59+09:00",
 };
@@ -31,7 +32,7 @@ const faqs = [
   },
   {
     q: "体験レッスンは無料ですか？",
-    a: "2026年12月4日時点では無料です。公式サイトの料金欄に「体験レッスン お一人様1回限り無料」、各店舗ページに「体験（お一人様１回まで）0円」と記載されています。2026年10月30日の確認時点では1回2,200円(税込)だったため、ご予約の際に公式サイトで最新の料金をご確認ください。",
+    a: "2026年12月11日時点では無料です。公式サイトの料金欄に「体験レッスン お一人様1回限り無料」、各店舗ページに「体験（お一人様１回まで）0円」と記載されています。2026年10月30日の確認時点では1回2,200円(税込)だったため、ご予約の際に公式サイトで最新の料金をご確認ください。",
   },
   {
     q: "男性も通えますか？支払い方法は？",
@@ -85,12 +86,12 @@ export default function PilatesMirrorReview() {
               ピラティスミラーは、<strong>コナミスポーツが運営</strong>するマシンピラティススタジオです。
               スタジオの<strong>天井に鏡</strong>を設置し、自分の動きを確認しながら<strong>1レッスン30分</strong>・<strong>6〜15名の少人数制</strong>で行うのが特徴です。
               料金は<strong>入会金11,000円＋月会費12,100円(月6回まで)</strong>(2026年11月度に11,000円から改定)で、フルに通えば<strong>1回あたり約2,017円</strong>です。
-              ただし、<strong>18歳以上の女性限定</strong>・<strong>支払いはクレジットカードのみ</strong>という条件があります。体験レッスンは<strong>無料(お一人様1回限り・2026年12月4日確認)</strong>です。
+              ただし、<strong>18歳以上の女性限定</strong>・<strong>支払いはクレジットカードのみ</strong>という条件があります。体験レッスンは<strong>無料(お一人様1回限り・2026年12月11日確認)</strong>です。
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-gray-700">
               <li className="flex items-start gap-2"><span className="text-[#7C3AED] font-bold">◎</span>短時間(30分)で通いたい方／週1〜2回のペースが合う方</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED] font-bold">◎</span>上場企業グループによる運営の安心感を重視する方</li>
-              <li className="flex items-start gap-2"><span className="text-gray-400 font-bold">△</span>男性／クレジットカードを利用しない方／無料で試したい方</li>
+              <li className="flex items-start gap-2"><span className="text-gray-400 font-bold">△</span>男性／クレジットカードを利用しない方</li>
             </ul>
             <p className="mt-4 text-xs text-gray-500">※料金・店舗の最新情報は変動するため、申し込み前に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">公式サイト</a>でご確認ください({SURVEY_DATE}確認)。</p>
             {/* 2026-12-05 施主 mi26rock「のせて」(③ msg 1578671429895856138)。12/9 に公式特設ページ（campaign/20261209/）の特典・条件・期間で更新。endsAt（2027-01-24）を過ぎるとビルド時に非表示 */}
@@ -102,7 +103,7 @@ export default function PilatesMirrorReview() {
                 <li>月会費の初月が無料（12,100円が0円）</li>
                 <li>期間中に入会した方にピラティス用ソックス1足（なくなり次第終了）</li>
               </ul>
-              <p className="mt-2 leading-relaxed">対象は、ピラティスミラーの月会費プランに初めて登録する方で、2027年1月24日（日）までに入会手続きを申し込んだ方です。定員に達した場合は入会待ちになります。在籍条件があり、詳細はスタッフへの問い合わせとされています。一部対象外の店舗があるため、通う予定のスタジオの店舗ページでご確認ください。公式の特設ページでは「体験レッスン0円」とも案内されています。</p>
+              <p className="mt-2 leading-relaxed">対象は、ピラティスミラーの月会費プランに初めて登録する方で、2027年1月24日（日）までに入会手続きを申し込んだ方です。定員に達した場合は入会待ちになります。利用開始月から月会費プランを4か月間継続することが条件で、途中で退会・休会した場合は月会費割引相当額12,100円（税込）の支払いが必要です。一部対象外の店舗があるため、通う予定のスタジオの店舗ページでご確認ください。公式の特設ページでは「体験レッスン0円」とも案内されています。</p>
               <p className="mt-1 text-xs text-gray-500">出典：<a href={MIRROR_NEWYEAR_CAMPAIGN.source} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">ピラティスミラー公式 新春入会キャンペーンページ</a>（コナミスポーツ・公式{MIRROR_NEWYEAR_CAMPAIGN.checkedAt}確認）</p>
             </div>
             )}
@@ -142,7 +143,7 @@ export default function PilatesMirrorReview() {
                 <tr className="border-t border-gray-100 align-top">
                   <td className="px-3 py-2 font-medium">体験レッスン</td>
                   <td className="px-3 py-2 font-bold text-[#7C3AED]">無料</td>
-                  <td className="px-3 py-2">お一人様1回まで(2026年12月4日確認。10月30日時点は1回2,200円)</td>
+                  <td className="px-3 py-2">お一人様1回まで(2026年12月11日確認。10月30日時点は1回2,200円)</td>
                 </tr>
               </tbody>
             </table>

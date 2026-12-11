@@ -1,11 +1,12 @@
 // URBAN CLASSIC PILATES 公式店舗一覧（https://urbanclassic.jp/pilates-studio/）と各店舗ページの「アクセス」欄を転記（2026-10-15確認・2026-10-25に全102店舗を再確認し洛西を追加）。
 // station は「」内の駅名（バス停のみの店舗は null）。studio は当サイトの店舗詳細ページ（/studio/<slug>/）があるものだけ。
 export type UcStore = { pref: string; store: string; access: string; station: string | null; open: string; studio: string | null };
-export const UC_STORES_CHECKED = "2026年11月11日";
+// 2026-12-11: 店舗一覧の102店舗・店舗名・各店舗ページのアクセス欄（102件すべて一致）を再確認。OPEN表示は厚別 11月→12月OPEN・取手 1月→2月OPEN・両国/伊丹は表示なしに更新。
+export const UC_STORES_CHECKED = "2026年12月11日";
 export const UC_STORES: UcStore[] = [
   {"pref": "北海道", "store": "白石", "access": "札幌市営地下鉄東西線「白石」徒歩1分", "station": "白石駅", "open": "11月OPEN", "studio": null},
   {"pref": "北海道", "store": "美しが丘", "access": "北海道中央バス「美しが丘3条7丁目」より徒歩2分", "station": null, "open": "11月OPEN", "studio": null},
-  {"pref": "北海道", "store": "厚別", "access": "北海道中央バス「厚別西4条6丁目」徒歩1分", "station": null, "open": "11月OPEN", "studio": null},
+  {"pref": "北海道", "store": "厚別", "access": "北海道中央バス「厚別西4条6丁目」徒歩1分", "station": null, "open": "12月OPEN", "studio": null},
   {"pref": "東京都", "store": "月島", "access": "都営大江戸線・東京メトロ有楽町線「月島駅」2番出口から徒歩1分", "station": "月島駅", "open": "", "studio": null},
   {"pref": "東京都", "store": "水天宮", "access": "東京メトロ半蔵門線「水天宮前」出口6より徒歩1分", "station": "水天宮前駅", "open": "", "studio": null},
   {"pref": "東京都", "store": "飯田橋", "access": "JR・東京メトロ・都営大江戸線「飯田橋駅」徒歩1分", "station": "飯田橋駅", "open": "", "studio": null},
@@ -44,7 +45,7 @@ export const UC_STORES: UcStore[] = [
   {"pref": "東京都", "store": "国分寺", "access": "JR中央線「国分寺」より徒歩1分", "station": "国分寺駅", "open": "", "studio": null},
   {"pref": "東京都", "store": "多摩センター", "access": "多摩線「小田急多摩センター」より徒歩1分", "station": "小田急多摩センター駅", "open": "", "studio": null},
   {"pref": "東京都", "store": "葛西", "access": "東京メトロ東西線「葛西」徒歩1分", "station": "葛西駅", "open": "", "studio": null},
-  {"pref": "東京都", "store": "両国", "access": "JR総武線「両国」徒歩1分", "station": "両国駅", "open": "10月OPEN", "studio": null},
+  {"pref": "東京都", "store": "両国", "access": "JR総武線「両国」徒歩1分", "station": "両国駅", "open": "", "studio": null},
   {"pref": "神奈川県", "store": "鶴見", "access": "JR鶴見駅西口直結", "station": "鶴見駅", "open": "", "studio": null},
   {"pref": "神奈川県", "store": "関内", "access": "JR根岸線「関内」より徒歩1分", "station": "関内駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-関内-ada0"},
   {"pref": "神奈川県", "store": "二俣川", "access": "相鉄本線・相鉄いずみ野線「二俣川」より徒歩4分", "station": "二俣川駅", "open": "", "studio": null},
@@ -71,7 +72,7 @@ export const UC_STORES: UcStore[] = [
   {"pref": "埼玉県", "store": "志木", "access": "東武東上線「志木」より徒歩2分", "station": "志木駅", "open": "", "studio": null},
   {"pref": "埼玉県", "store": "三郷", "access": "JR武蔵野線「三郷」より徒歩3分", "station": "三郷駅", "open": "", "studio": null},
   {"pref": "埼玉県", "store": "春日部", "access": "東武スカイツリーライン「春日部」徒歩2分", "station": "春日部駅", "open": "", "studio": null},
-  {"pref": "茨城県", "store": "取手", "access": "取手市コミュニティバス「ヤオコー前」徒歩1分", "station": null, "open": "1月OPEN", "studio": null},
+  {"pref": "茨城県", "store": "取手", "access": "取手市コミュニティバス「ヤオコー前」徒歩1分", "station": null, "open": "2月OPEN", "studio": null},
   {"pref": "愛知県", "store": "瑞穂", "access": "名古屋市営バス「大喜新町三丁目」より徒歩1分", "station": null, "open": "", "studio": null},
   {"pref": "愛知県", "store": "藤が丘", "access": "地下鉄東山線「藤が丘」より徒歩2分", "station": "藤が丘駅", "open": "", "studio": null},
   {"pref": "愛知県", "store": "伏見", "access": "地下鉄東山線「伏見」より徒歩1分", "station": "伏見駅", "open": "", "studio": null},
@@ -99,7 +100,7 @@ export const UC_STORES: UcStore[] = [
   {"pref": "兵庫県", "store": "尼崎", "access": "JR東海道本線・東海道線・福知山線・東西線「尼崎」より徒歩2分", "station": "尼崎駅", "open": "", "studio": null},
   {"pref": "兵庫県", "store": "川西", "access": "阪急電鉄宝塚本線「川西能勢口」より徒歩2分", "station": "川西能勢口駅", "open": "", "studio": null},
   {"pref": "兵庫県", "store": "芦屋", "access": "JR神戸線「芦屋」徒歩3分", "station": "芦屋駅", "open": "", "studio": null},
-  {"pref": "兵庫県", "store": "伊丹", "access": "阪急伊丹線「伊丹」徒歩1分", "station": "伊丹駅", "open": "10月OPEN", "studio": null},
+  {"pref": "兵庫県", "store": "伊丹", "access": "阪急伊丹線「伊丹」徒歩1分", "station": "伊丹駅", "open": "", "studio": null},
   {"pref": "福岡県", "store": "福岡天神", "access": "西鉄天神大牟田線「西鉄福岡（天神）」より徒歩2分", "station": "西鉄福岡（天神）駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-福岡天神-85c4"},
   {"pref": "福岡県", "store": "大橋", "access": "西鉄天神大牟田線「大橋」より徒歩2分", "station": "大橋駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-大橋-a236"},
   {"pref": "福岡県", "store": "呉服町", "access": "福岡市地下鉄箱崎線「呉服町」より徒歩1分", "station": "呉服町駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-呉服町-7ac7"},
