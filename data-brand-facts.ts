@@ -406,8 +406,11 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
  * 2026-12-06: 料金ページと金沢増泉・京都四条烏丸・京都駅前の店舗ページで「キャンペーン期間：12月末まで」・［16,800円/月］→特別価格［2,980円/月］・
  *   3ヶ月目にまとめて8,940円・特別価格終了後12ヶ月間の継続・運営管理費680円を確認（11月の 1,980円／5,940円から変更）。期限を 12/31 に更新。
  */
+// 2026-12-12: 料金ページ・公式トップ・京都四条烏丸・京都駅前の店舗ページで「キャンペーン期間：12月末まで」・［16,800円/月］→［2,980円/月］・
+//   3ヶ月目にまとめて8,940円・運営管理費680円・施設使用料2,500円を再確認（一致）。確認日を12月12日に更新。
+//   エリアページ掲載のほか7店舗（千葉・フレスポ仙台東照宮・川崎・関内・三宮・金沢増泉・名古屋駅前）のキャンペーン欄も同表記・月会費も一致。栄店（LAVAコラボ）はキャンペーン欄なし（従来どおり）。
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年12月6日",
+  checkedAt: "2026年12月12日",
   periodText: "2026年12月31日まで",
   endsAt: "2026-12-31T23:59:59+09:00",
   detail:
@@ -533,7 +536,7 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     joinFee: `入会金 ${fmtYen(RIN.joinFee)}＋マンスリーメンバー登録金 ${fmtYen(RIN.registrationFee)}（税込・体験当日の入会やキャンペーンでの入会では0円）、入会時の施設使用料 ${fmtYen(RIN.facilityFee)}（過去にLAVA・Rintosullへの入会歴がある方は0円）（公式料金ページ・店舗ページ・2026年11月13日確認）`,
     monthlyExtra: `運営管理費 ${fmtYen(RIN.adminFee)}／月`,
     // 2026-12-08: 公式料金ページから「LAVAコラボ店舗の体験料金はキャンペーン期間により異なる」旨の注記がなくなり、LAVA栄店内の栄店の店舗ページも「無料体験レッスン」「無料体験会」と記載
-    trial: `${RINTOSULL_TRIAL_TEXT}（公式料金ページ・2026年12月8日確認）`,
+    trial: `${RINTOSULL_TRIAL_TEXT}（公式料金ページ・2026年12月12日確認）`,
     source: "https://rintosull.jp/price/",
     // 2026-11-13: 公式料金ページで 4・フルタイム 8,800〜10,800円／ライト 10,800〜15,800円／プレミアム 16,800円（税込）を照合（一致）。11-27 にも同じ月額と運営管理費680円・入会金5,000円・登録金5,000円・施設使用料2,500円・無料体験会0円を再照合（一致）
     checkedAt: "2026年11月27日",
@@ -601,7 +604,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
   "melmake": {
     monthlyShort: "月2回 17,300円〜（税込・50分プライベート）",
     // 2026-12-08: 公式「コース・料金【ピラティス】」で50分/75分の全6金額・回数券・体験5,500円・入会金等33,000円・指名料550円を再照合（一致）
-    checkedAt: "2026年12月8日",
+    // 2026-12-12: 同じ項目（17,300/33,000/47,100/22,800円・回数券9,050/11,800円・体験5,500円→当日入会0円・33,000円・550円）を再照合（一致）
+    checkedAt: "2026年12月12日",
     source: "https://mermake.co.jp/menu-pilates/",
   },
   "brest": {
@@ -618,7 +622,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     monthlyShort: "月4回 8,580円〜（税込）",
     // 2026-12-05: 川崎店ページの料金表 alt 8,580/10,780/12,980円・施設利用料2,200円・4ヶ月目から運営管理費480円を再照合（一致）
     // 2026-12-08: 同じ項目を再照合（一致）。料金表の見出しは「永久割引価格」、料金画像は取り消し線の通常価格（税込9,680円ほか）と併記
-    checkedAt: "2026年12月8日",
+    // 2026-12-12: 川崎・四条河原町・西院の店舗ページで料金表 alt 8,580/10,780/12,980円・施設利用料2,200円・4ヶ月目から運営管理費480円を再照合（一致）
+    checkedAt: "2026年12月12日",
     source: "https://urbanclassic.jp/pilates-studio/kawasaki/",
   },
 };
@@ -656,7 +661,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   // 川崎店ページの料金表画像の alt「7,800円（税込8,580円）」・本文「入会時のみ、施設利用料として…税込2,200円」。運営管理費は UC_ADMIN_FEE（11/21 に「4ヶ月目の月会費より」へ変更を確認）
   { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 8580, plan: "マンスリー4", style: "マシンのサーキット形式・予約不要", note: "全店共通", kind: "group",
     monthlyExtraYen: UC_ADMIN_FEE.yen, monthlyExtraNote: `運営管理費 月${fmtYen(UC_ADMIN_FEE.yen)}（${UC_ADMIN_FEE.startMonth}か月目の月会費から）`, joinNote: "入会時の施設利用料 2,200円",
-    checkedAt: "2026年12月8日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+    checkedAt: "2026年12月12日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「マンスリー4・フルタイム 月会費 8,800円(税込)~10,800円(税込) 店舗によって料金が異なります」「運営管理費として毎月680円」「施設使用料2,500円」
   { slug: "rintosull", name: "Rintosull", yen: RIN.m4.min, plan: "マンスリー4・フルタイム", style: "マシンのグループ", note: `店舗により${fmtYen(RIN.m4.max)}まで`, kind: "group",
     monthlyExtraYen: RIN.adminFee, monthlyExtraNote: `運営管理費 月${fmtYen(RIN.adminFee)}`, joinNote: `入会時の施設使用料 ${fmtYen(RIN.facilityFee)}、入会金 ${fmtYen(RIN.joinFee)}・登録金 ${fmtYen(RIN.registrationFee)}（体験当日の入会やキャンペーンでの入会では入会金・登録金は不要・11/13確認）`,
@@ -686,7 +691,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
-    checkedAt: "2026年12月8日", source: "https://mermake.co.jp/menu-pilates/" },
+    checkedAt: "2026年12月12日", source: "https://mermake.co.jp/menu-pilates/" },
 ];
 
 /**
@@ -711,7 +716,7 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月11日（ピラティスミラー）・CLUB PILATES・BDCは12月9日・the SILK・Rintosull・URBAN CLASSIC・メルメイクは12月8日・ピラティスKは12月6日・BREST・Celestia は12月4日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月12日（Rintosull・URBAN CLASSIC・メルメイク）・ピラティスミラーは12月11日・CLUB PILATES・BDCは12月9日・the SILKは12月8日・ピラティスKは12月6日・BREST・Celestia は12月4日・zen place は${ZP.checkedAt.replace(/^\d+年/, "")}`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
@@ -724,13 +729,15 @@ export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「無料体験会 0円」
   // 2026-11-27: 公式で再照合（一致）。料金ページ「無料体験会 0 円」
   // 2026-12-08: 料金ページ「無料体験会 0 円」は一致。LAVAコラボ店舗の体験料金が異なる旨の注記は料金ページになくなり、LAVA栄店内の栄店の店舗ページも「無料体験レッスン」のため、但し書きと scope を外す
-  { slug: "rintosull", name: "Rintosull", minYen: RIN.trial, text: `${RINTOSULL_TRIAL_LABEL}${fmtYen(RIN.trial)}`, checkedAt: "2026年12月8日", source: "https://rintosull.jp/price/" },
+  // 2026-12-12: 料金ページ・京都四条烏丸・京都駅前・西院の店舗ページ「無料体験会 0 円」（一致）
+  { slug: "rintosull", name: "Rintosull", minYen: RIN.trial, text: `${RINTOSULL_TRIAL_LABEL}${fmtYen(RIN.trial)}`, checkedAt: "2026年12月12日", source: "https://rintosull.jp/price/" },
   // トップページ「30分間の無料体験クラスを開催しております」
   { slug: "club-pilates", name: "CLUB PILATES", minYen: 0, text: CP.officialTrial, checkedAt: CP.trialFeesCheckedAt, source: "https://www.clubpilates.co.jp/" },
   // 店舗ページ「無料体験予約はこちら」
   // 2026-11-27: 公式で再照合（一致）。川崎店ページ「無料体験予約はこちら」
   // 2026-12-08: 川崎店ページ「無料体験予約はこちら」・体験会バナー「参加費¥0」（一致）
-  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", minYen: 0, text: "無料体験", checkedAt: "2026年12月8日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+  // 2026-12-12: 川崎・四条河原町・西院の店舗ページ「無料体験予約はこちら」・体験会バナー（banner_trial_taiken_pc.png）「参加費¥0」（一致）
+  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", minYen: 0, text: "無料体験", checkedAt: "2026年12月12日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 2026-11-12: 公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ「体験（お一人様１回まで）0円」（10/30 時点は 1回 2,200円）
   // 2026-11-20: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・青葉台／阿佐ヶ谷の店舗ページ「体験（お１人様１回まで）0 円」（一致。2,200円の記載は店舗ページのコメントアウト内のみ）
   // 2026-11-27: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お１人様１回まで）0 円」（一致。2,200円は店舗ページのコメントアウト内のみ）
@@ -746,7 +753,8 @@ export const TRIAL_FEES: TrialFee[] = [
   { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月4日", source: "https://brest-gym.jp/studio/daikanyama/" },
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
-  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年12月8日", source: "https://mermake.co.jp/menu-pilates/" },
+  // 2026-12-12: 公式「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（一致）
+  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年12月12日", source: "https://mermake.co.jp/menu-pilates/" },
   // グループの体験料金：トップ・FAQ・初めての方へ・グループレッスン・全8スタジオのページに記載なし（2026年10月30日確認）。
   // プライベート体験：/private_lessons「プライベート体験レッスン(60分)：10,000円(税込 11,000円)」、
   //   恵比寿・二子玉川「プライベートレッスンは10,000円 (税込11,000円)で体験いただけます」、大宮「9,000円 (税込9,900円)」。
@@ -817,7 +825,7 @@ export const UNLIMITED_GROUP_LOWEST: UnlimitedPlan[] = [
   { slug: "rintosull", name: "Rintosull", yen: RIN.light.min, plan: "ライト・フルタイム", note: `Rintosull 2店舗・1日1回まで。店舗により${fmtYen(RIN.light.max)}まで`, checkedAt: RIN.checkedAt, source: "https://rintosull.jp/price/" },
   // 川崎店ページの料金表画像の alt「レギュラー 11,800円（税込12,980円） 通い放題 ※１日１回まで」
   // 2026-12-07: 川崎店ページの料金表で再照合（一致）。画像 alt は「11,800円（税込12,980円）」、表の本文に「レギュラー 通い放題 ※１日１回まで」
-  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年12月8日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年12月12日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「フリー マットグループ無制限 グレード01 16,940円／グレード02 14,960円（税込）」
   { slug: "zenplace", name: "zen place pilates", yen: ZP.matFree.g2, plan: "マットグループ フリー", note: `マットのグループ。グレード01のスタジオは${fmtYen(ZP.matFree.g1)}`, checkedAt: ZP.checkedAt, source: ZP.source },
   // BRAND_FACTS club-pilates の店舗ページ確認値（通い放題 17,490円〜40,590円）

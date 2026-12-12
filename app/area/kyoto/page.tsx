@@ -34,7 +34,10 @@ const LISTED = loadArea("kyoto").listed.length;
 // m4 は月4回プランの月額（冒頭の料金の目安に使う）。
 // 2026-12-08: 12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・運営管理費・Rintosull 2店舗のキャンペーン欄（12月末まで・2,980円）を再照合。
 //   すべて一致（値の訂正なし）。確認日を12月8日に更新。
-const CHAIN_CHECKED_AT = "2026年12月8日";
+// 2026-12-12: 12店舗の公式店舗ページ・zen place 料金ページ・ピラティスK 料金ページで、駅からの距離・体験・月額・入会金・運営管理費／施設維持費、
+//   Rintosull 2店舗のキャンペーン欄（12月末まで・2,980円・3ヶ月目に8,940円）を再照合。すべて一致（値の訂正なし）。確認日を12月12日に更新。
+//   Rintosull 西院店（2026/11/1 OPEN・阪急「西院駅」徒歩3分）が公式に掲載されているが、掲載店舗の追加は判断待ちのため未掲載。
+const CHAIN_CHECKED_AT = "2026年12月12日";
 const ZEN_PRICE = "https://www.zenplace.co.jp/price";
 type Chain = { area: string; name: string; review?: string; access: string; trial: string; monthly: string; m4: number | null; source: string };
 const RINTOSULL_MONTHLY = `${rintosullStoreText(RIN.stores.standard)}。運営管理費 月${fmtYen(RIN.adminFee)}（税込）。${RINTOSULL_JOIN_TEXT}`;

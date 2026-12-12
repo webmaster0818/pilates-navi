@@ -2,7 +2,8 @@
 // station は「」内の駅名（バス停のみの店舗は null）。studio は当サイトの店舗詳細ページ（/studio/<slug>/）があるものだけ。
 export type UcStore = { pref: string; store: string; access: string; station: string | null; open: string; studio: string | null };
 // 2026-12-11: 店舗一覧の102店舗・店舗名・各店舗ページのアクセス欄（102件すべて一致）を再確認。OPEN表示は厚別 11月→12月OPEN・取手 1月→2月OPEN・両国/伊丹は表示なしに更新。
-export const UC_STORES_CHECKED = "2026年12月11日";
+// 2026-12-12: 店舗一覧に福岡下原（2月OPEN・店舗ページに「2027.2.16 GRAND OPEN」）が追加され103店舗。アクセスは福岡下原店ページのアクセス欄（鉄道駅とバス停の2つの記載のうち鉄道駅を station に）。ほかの102店舗の店舗名・OPEN表示は12/11と同じ。
+export const UC_STORES_CHECKED = "2026年12月12日";
 export const UC_STORES: UcStore[] = [
   {"pref": "北海道", "store": "白石", "access": "札幌市営地下鉄東西線「白石」徒歩1分", "station": "白石駅", "open": "11月OPEN", "studio": null},
   {"pref": "北海道", "store": "美しが丘", "access": "北海道中央バス「美しが丘3条7丁目」より徒歩2分", "station": null, "open": "11月OPEN", "studio": null},
@@ -106,4 +107,5 @@ export const UC_STORES: UcStore[] = [
   {"pref": "福岡県", "store": "呉服町", "access": "福岡市地下鉄箱崎線「呉服町」より徒歩1分", "station": "呉服町駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-呉服町-7ac7"},
   {"pref": "福岡県", "store": "六本松", "access": "福岡市地下鉄七隈線「六本松」より徒歩2分", "station": "六本松駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-六本松-5894"},
   {"pref": "福岡県", "store": "西鉄二日市", "access": "西鉄天神大牟田線「西鉄二日市」徒歩3分", "station": "西鉄二日市駅", "open": "", "studio": null},
+  {"pref": "福岡県", "store": "福岡下原", "access": "ＪＲ鹿児島本線「九産大前駅」から徒歩14分／西鉄バス「下原中央（旧博多バイパス北）」バス停から徒歩4分", "station": "九産大前駅", "open": "2月OPEN", "studio": null},
 ];

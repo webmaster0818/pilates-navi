@@ -327,7 +327,7 @@ export default function BrestReview() {
                   <td className="px-3 py-2 text-gray-700">マシンのサーキット形式・予約不要・30分</td>
                   <td className="px-3 py-2 text-gray-700">8,580円（2,145円）<span className="block text-xs text-gray-500">BREST会員は全店追加料金なし</span></td>
                   <td className="px-3 py-2 text-gray-700">無料</td>
-                  <td className="px-3 py-2 text-gray-700">公式一覧に102店舗</td>
+                  <td className="px-3 py-2 text-gray-700">公式一覧に103店舗（2026年12月12日確認）</td>
                 </tr>
               </tbody>
             </table>
