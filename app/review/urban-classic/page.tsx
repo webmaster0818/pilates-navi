@@ -9,7 +9,7 @@ import { MONTHLY4_LOWEST, UC_ADMIN_FEE, UC_ADMIN_FEE_TEXT, fmtYen } from "@/data
 const AFFILIATE = "https://t.felmat.net/fmcl?ak=Z11337L.1.S1567449.P1361727";
 
 export const metadata: Metadata = {
-  title: "アーバンクラシックピラティスの口コミ・評判｜URBAN CLASSIC PILATESの料金・102店舗・他社比較【2026年11月】",
+  title: "アーバンクラシックピラティスの口コミ・評判｜URBAN CLASSIC PILATESの料金・他社比較【2026年11月】",
   description:
     "アーバンクラシックピラティス（URBAN CLASSIC PILATES）の口コミ・評判を、Googleマップ3,054件と公式の声83件の集計で整理しています。月4回 税込8,580円〜の料金、2ヶ月通い放題0円のキャンペーン、入会時の支払い、他社との月額比較、全国103店舗を解説します（12/12確認）。",
   alternates: { canonical: "/review/urban-classic/" },
