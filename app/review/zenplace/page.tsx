@@ -6,6 +6,9 @@ import { MONTHLY4_LOWEST, ZENPLACE_PRICES as ZP, fmtYen } from "@/data-brand-fac
 
 const ZP_FELMAT = '<a href="https://t.felmat.net/fmcl?ak=T98993.1.K142573W.P1361727" target="_blank" rel="nofollow noopener">zen place pilates</a><img src="https://t.felmat.net/fmimp/T98993.K142573W.P1361727" width="1" height="1" alt="" style="border:none;" />';
 
+// felmat 10144 zen place yoga（2026-12-14 支給テキストリンクそのまま・改変禁止）。姉妹ブランドの節に設置。
+const ZPY_FELMAT = '<a href="https://t.felmat.net/fmcl?ak=S101447.1.1145233L.P1361727" target="_blank" rel="nofollow noopener">zen place yoga</a><img src="https://t.felmat.net/fmimp/S101447.1145233L.P1361727" width="1" height="1" alt="" style="border:none;" />';
+
 export const metadata: Metadata = {
   title: "zen place pilatesの口コミ・評判｜料金・体験レッスンの解説【2026年】",
   description:
@@ -329,6 +332,43 @@ export default function ZenPlaceReview() {
             <p><span className="font-semibold text-rose-700">気になる声</span>：音楽などの演出を評価する声はほとんどなく、娯楽性よりも学習・改善を重視するスタジオです。ダンス感覚で楽しく体を動かしたい方には、the SILKやピラティスKが合う可能性があります。</p>
             <p className="text-xs text-gray-400">※Googleマップ（銀座・新宿・大阪ほか）の直近の口コミをPlaces APIで取得し、編集部が内容を確認して傾向を要約したものです（本文の転載は行っていません）。個々の体験は店舗・時期により異なります。</p>
           </div>
+        </div>
+      </section>
+
+      {/* 姉妹ブランド zen place yoga（2026-12-14 追記・公式 https://www.zenplace.co.jp/yoga を確認） */}
+      <section className="py-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="text-xl font-bold text-gray-900 mb-3">姉妹ブランド「zen place yoga」：ヨガのスタジオ</h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-5">
+            zen placeは、ピラティスのスタジオとあわせてヨガのスタジオも展開しています。公式サイトで全国150店舗と案内している店舗数には、ヨガのスタジオも含まれています。ピラティスと並行してヨガも試したい方や、近くのスタジオがヨガ中心の店舗だった方は、あわせて比較できます。公式サイトの「zen placeのヨガ」のページに掲載されている内容は以下のとおりです（2026年12月14日確認）。
+          </p>
+          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+            <table className="w-full text-sm">
+              <tbody>
+                {[
+                  ["ヨガの種類", "常温ヨガ・HOTヨガ（スタジオにより異なる）"],
+                  ["レッスン形式", "マットグループレッスン（部位・目的別を含む20種類以上）／プライベートレッスン／オンラインライブレッスン（ヨガは常温のみ）"],
+                  ["ピラティスとの関係", "ヨガのページで「姉妹スタジオではピラティスも受講可能」と案内。オンラインでは、全国のスタジオのマットグループレッスンを受講できると記載"],
+                  ["掲載スタジオ", "13スタジオ（zen place yoga mix：茗荷谷・人形町・五反田・吉祥寺・二子玉川・横浜・千里中央・梅田／zen place hot yoga：銀座／zen place pilates & yoga：学芸大学・自由が丘第1・西葛西・三宮）"],
+                  ["測定", "自律神経バランス（トータルパワー）分析の測定器を全スタジオに順次導入、身体動作AI解析は各スタジオで測定可能と記載"],
+                  ["体験", "WEB・電話で体験予約が可能"],
+                ].map(([label, value]) => (
+                  <tr key={label} className="border-b border-gray-100 last:border-0">
+                    <th className="bg-[#F5F3FF] text-left px-4 py-3 font-medium text-gray-700 w-1/3">{label}</th>
+                    <td className="px-4 py-3 text-gray-600">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+            出典：<a href="https://www.zenplace.co.jp/yoga" target="_blank" rel="nofollow noopener" className="underline">zen place「zen placeのヨガ」</a>（2026年12月14日確認）。当ページではヨガのレッスン料金・体験料金は掲載していません。最新の料金は公式サイトでご確認ください。
+          </p>
+          <p className="mt-4 text-sm text-gray-700 text-center">
+            ヨガの体験予約：<span className="font-semibold text-violet-700 underline" dangerouslySetInnerHTML={{ __html: ZPY_FELMAT }} />
+            <span className="ml-2 text-[10px] text-gray-400 border border-gray-300 rounded px-1">PR</span>
+          </p>
+          <p className="mt-1 text-[10px] text-gray-400 text-center">※本リンクはプロモーション（PR）です。</p>
         </div>
       </section>
 
