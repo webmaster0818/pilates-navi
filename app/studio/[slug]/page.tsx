@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { brandReview } from "@/components/brand-match";
 import { UC_STORES, UC_STORES_CHECKED } from "@/data-uc-stores";
 import StudioFelmat, { studioFelmatHtml } from "@/components/StudioFelmat";
+import { studioMoshimoHtml } from "@/components/StudioMoshimo";
 
 type Entry = {
   slug: string; name: string; rating?: number | null; count: number;
@@ -73,7 +74,7 @@ export default async function StudioPage({ params }: { params: Promise<{ slug: s
   if (!e) notFound();
   const brand = BRAND_REVIEWS.find((b) => b.match.test(e.name));
   const uc = ucStore(e.slug);
-  const prHtml = studioFelmatHtml(e.website);
+  const prHtml = studioFelmatHtml(e.website) ?? studioMoshimoHtml(e.slug);
   const cityAll = entries.filter((x) => x.area === e.area);
   const cityPeers = cityAll.filter((x) => x.slug !== e.slug).slice(0, 5);
   const rank = cityAll.findIndex((x) => x.slug === e.slug) + 1;

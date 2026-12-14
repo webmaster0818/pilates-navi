@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import BrandAreaLinks from "@/components/BrandAreaLinks";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
+
+// もしも 3095（2026-12-14 支給コード。<a>の中身をブランド名に置換・href/img 先頭に https: 付与のみ。パラメータ改変なし）
+const BDC_MOSHIMO = '<a href="https://af.moshimo.com/af/c/click?a_id=5984726&p_id=3095&pc_id=7153&pl_id=40590" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>BDC PILATES 公式サイト</a><img src="https://i.moshimo.com/af/i/impression?a_id=5984726&p_id=3095&pc_id=7153&pl_id=40590" width="1" height="1" style="border:none;" loading="lazy">';
 import { BDC_TRIAL as BT, BDC_TRIAL_CAMPAIGN as BCP, BRAND_FACTS, isCampaignActive } from "@/data-brand-facts";
 
 const SHOW_BCP = isCampaignActive(BCP);
@@ -345,6 +348,11 @@ export default function BdcPilatesReview() {
           <a href="https://bdcpilates.com/" target="_blank" rel="noopener noreferrer nofollow" className="inline-block bg-[#7C3AED] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#6D28D9] transition-colors">
             公式サイトはこちら
           </a>
+          <p className="mt-4 text-sm text-gray-700">
+            体験予約の申し込みページ：<span className="font-semibold text-violet-700 underline" dangerouslySetInnerHTML={{ __html: BDC_MOSHIMO }} />
+            <span className="ml-2 text-[10px] text-gray-400 border border-gray-300 rounded px-1">PR</span>
+          </p>
+          <p className="mt-1 text-[10px] text-gray-400">※本リンクはプロモーション（PR）です。</p>
           <div className="mt-10">
             <h3 className="text-sm font-semibold text-gray-700 mb-3">他のスタジオも比較する</h3>
             <div className="flex flex-wrap justify-center gap-3">
