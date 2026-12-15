@@ -4,7 +4,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 
 // もしも 3095（2026-12-14 支給コード。<a>の中身をブランド名に置換・href/img 先頭に https: 付与のみ。パラメータ改変なし）
-const BDC_MOSHIMO = '<a href="https://af.moshimo.com/af/c/click?a_id=5984726&p_id=3095&pc_id=7153&pl_id=40590" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>BDC PILATES 公式サイト</a><img src="https://i.moshimo.com/af/i/impression?a_id=5984726&p_id=3095&pc_id=7153&pl_id=40590" width="1" height="1" style="border:none;" loading="lazy">';
+const BDC_MOSHIMO = '<a href="https://af.moshimo.com/af/c/click?a_id=5984726&p_id=3095&pc_id=7153&pl_id=40590" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>BDC PILATES 公式サイト</a><img src="https://i.moshimo.com/af/i/impression?a_id=5984726&p_id=3095&pc_id=7153&pl_id=40590" width="1" height="1" alt="" style="border:none;" loading="lazy">';
 import { BDC_TRIAL as BT, BDC_TRIAL_CAMPAIGN as BCP, BRAND_FACTS, isCampaignActive } from "@/data-brand-facts";
 
 const SHOW_BCP = isCampaignActive(BCP);
