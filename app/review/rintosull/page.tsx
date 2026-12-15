@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import BrandAreaLinks from "@/components/BrandAreaLinks";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
+
+// もしも 5919（2026-12-14 支給コード・三宮店と同じ。12/15 mi26rock「広げてください」で設置。<a>の中身をブランド名に置換・href/img 先頭に https: 付与のみ。パラメータ改変なし）
+const RIN_MOSHIMO = '<a href="https://af.moshimo.com/af/c/click?a_id=5984735&p_id=5919&pc_id=16494&pl_id=75683" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Rintosull 公式サイト</a><img src="https://i.moshimo.com/af/i/impression?a_id=5984735&p_id=5919&pc_id=16494&pl_id=75683" width="1" height="1" alt="" style="border:none;" loading="lazy">';
 import { RINTOSULL_PRICES as RIN, RINTOSULL_SITE_STATS as RSS, RINTOSULL_TRIAL_LABEL, fmtYen } from "@/data-brand-facts";
 
 const SURVEY_DATE = "2026年9月22日";
@@ -82,6 +85,11 @@ export default function RintosullReview() {
               <li className="flex items-start gap-2"><span className="text-gray-400 font-bold">△</span>月会費以外の追加費用を避けたい方</li>
             </ul>
             <p className="mt-4 text-xs text-gray-500">※料金・キャンペーン・店舗の最新情報は変動するため、申し込み前に<a href="https://rintosull.jp/price/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">公式サイト</a>でご確認ください({RECHECK_DATE}確認)。</p>
+            <p className="mt-4 text-sm text-gray-700">
+              体験・見学会の申し込みページ：<span className="font-semibold text-violet-700 underline" dangerouslySetInnerHTML={{ __html: RIN_MOSHIMO }} />
+              <span className="ml-2 text-[10px] text-gray-400 border border-gray-300 rounded px-1">PR</span>
+            </p>
+            <p className="mt-1 text-[10px] text-gray-400">※本リンクはプロモーション（PR）です。</p>
           </div>
         </div>
       </section>
@@ -219,6 +227,14 @@ export default function RintosullReview() {
               {" / "}
               <a href="https://rintosull.jp/price/" target="_blank" rel="noopener noreferrer nofollow" className="underline">料金ページ</a>
             </p>
+          </div>
+
+          <div className="mt-6">
+            <p className="mt-4 text-sm text-gray-700">
+              体験・見学会の申し込みページ：<span className="font-semibold text-violet-700 underline" dangerouslySetInnerHTML={{ __html: RIN_MOSHIMO }} />
+              <span className="ml-2 text-[10px] text-gray-400 border border-gray-300 rounded px-1">PR</span>
+            </p>
+            <p className="mt-1 text-[10px] text-gray-400">※本リンクはプロモーション（PR）です。</p>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
