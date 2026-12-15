@@ -23,6 +23,12 @@ const BRANDS: { key: string; site: RegExp; html: string }[] = [
     site: /^https?:\/\/(www\.)?dayspilates\.com\//,
     html: '<a href="https://t.felmat.net/fmcl?ak=A104588.1.Z1494092.P1361727" target="_blank" rel="nofollow noopener">DAYS PILATES（デイズピラティス）公式サイト</a><img src="https://t.felmat.net/fmimp/A104588.Z1494092.P1361727" width="1" height="1" alt="" style="border:none;" />',
   },
+  {
+    // 2026-12-15 承認 felmat 12015（サイトID 136172）。支給コードそのまま。公式ドメインの店舗（12/15 時点 38件）
+    key: "luluto",
+    site: /^https?:\/\/luluto\.kabushikigaisya-rigakubody\.co\.jp\//,
+    html: '<a href="https://t.felmat.net/fmcl?ak=L12015F.1.E165311J.P1361727" target="_blank" rel="nofollow noopener">マンツーマン指導のマシン専用ピラティススタジオ【luluto（ルルト）】</a><img src="https://t.felmat.net/fmimp/L12015F.E165311J.P1361727" width="1" height="1" alt="" style="border:none;" />',
+  },
 ];
 
 export function studioFelmatHtml(website: string | undefined): string | null {
