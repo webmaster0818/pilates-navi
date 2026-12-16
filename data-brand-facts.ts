@@ -333,8 +333,10 @@ export const clubPilatesPlanText = (p: { m4: number; m8: number; unlimited: numb
 //   水素水1,200円（バッグ1,270円）・安心サポート600円・無料体験会0円（約45分）・キャンペーン（12月末まで・2,980円・3ヶ月目8,940円）を照合し一致。
 //   エリアページ掲載10店舗の店舗ページの月会費（9店舗 8,800/13,800・川崎 9,800/14,800）・持ち物欄（施設使用料2,500円※LAVA・Rintosull入会歴で0円、
 //   入会金・登録金はキャンペーン入会で不要）・栄店（LAVAコラボ）の FAQ も一致。料金ページ・店舗ページに「ずっと割 月額料金が最大1,000円割引」の表示あり（条件の記載なし・未掲載）
+// 2026-12-16: 料金ページの全項目（上と同じ）と、当サイト収録55店舗の店舗ページの月会費（いずれも料金ページの範囲内）を照合し一致。キャンペーン欄（12月末まで・2,980円・8,940円）は51店舗に掲載、
+//   天神・武蔵浦和・さいたま新都心・イオンタウン千種の4店舗は掲載なし（この4店舗のキャンペーンは当サイトに記載していない）
 export const RINTOSULL_PRICES = {
-  checkedAt: "2026年12月13日",
+  checkedAt: "2026年12月16日",
   source: "https://rintosull.jp/price/",
   /** マンスリー4・フルタイム（店舗により異なる） */
   m4: { min: 8800, max: 10800 },
@@ -379,7 +381,7 @@ export const RINTOSULL_TRIAL_TEXT = `${RINTOSULL_TRIAL_LABEL} ${fmtYen(RINTOSULL
  * 店舗ページの持ち物欄：施設使用料2,500円（過去にLAVA・Rintosull入会歴があれば0円）・入会金5,000円・登録金5,000円（キャンペーン入会の場合は不要）。
  */
 export const RINTOSULL_JOIN_TEXT =
-  `入会時に入会金 ${fmtYen(RINTOSULL_PRICES.joinFee)}・登録金 ${fmtYen(RINTOSULL_PRICES.registrationFee)}（税込・体験当日の入会やキャンペーンでの入会では不要）と施設使用料 ${fmtYen(RINTOSULL_PRICES.facilityFee)}（過去にLAVA・Rintosullへの入会歴がある方は0円）（2026年12月13日確認）`;
+  `入会時に入会金 ${fmtYen(RINTOSULL_PRICES.joinFee)}・登録金 ${fmtYen(RINTOSULL_PRICES.registrationFee)}（税込・体験当日の入会やキャンペーンでの入会では不要）と施設使用料 ${fmtYen(RINTOSULL_PRICES.facilityFee)}（過去にLAVA・Rintosullへの入会歴がある方は0円）（2026年12月16日確認）`;
 
 /**
  * LAVA店舗内のRintosullスタジオ（LAVAコラボ店舗）の入会時費用（2026年11月13日、栄店の店舗ページで確認。11月23日に再確認・一致）。
@@ -431,7 +433,7 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
 //   3ヶ月目にまとめて8,940円・運営管理費680円・施設使用料2,500円を再確認（一致）。確認日を12月12日に更新。
 //   エリアページ掲載のほか7店舗（千葉・フレスポ仙台東照宮・川崎・関内・三宮・金沢増泉・名古屋駅前）のキャンペーン欄も同表記・月会費も一致。栄店（LAVAコラボ）はキャンペーン欄なし（従来どおり）。
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年12月12日",
+  checkedAt: "2026年12月16日",
   periodText: "2026年12月31日まで",
   endsAt: "2026-12-31T23:59:59+09:00",
   detail:
@@ -488,9 +490,12 @@ const RIN = RINTOSULL_PRICES;
  *   初期費用 ¥13,530（入会金 ¥5,500）・トップ「¥0から体験可能 ※一部店舗は除く」・スタジオ一覧176（K_smart 3・全カード 体験¥0）を再照合（一致）。
  *   料金ページの割引プランの画像は6枚（alt：体験当日入会プラン・のりかえ割プラン・のりかえ割ずっ得プラン・初月半額プラン・いっしょ割プラン・定期購入トクトクプラン）。
  *   12/6 にあった START VALUE PLAN・START VALUEずっ得PLAN の2枚はなくなっていた。
+ * 2026年12月16日：料金ページ・銀座店ページの割引プラン画像に START VALUE PLAN・START VALUEずっ得PLAN が再び掲載（8枚）。月4/月8/プレミアム・施設維持費・
+ *   初期費用・スタジオ一覧176（K_smart 3）を再照合（一致）。
+ *   中目黒店はスタジオ一覧・店舗ページで「男女兼用」（他店は女性専用）→「男性は利用不可」の記載を是正。トップの「※一部店舗は除く」はコメントアウトされ非表示、全176カードが「体験 ¥0」のため但し書きを外す。
  */
 export const PILATES_K_PRICES = {
-  checkedAt: "2026年12月14日",
+  checkedAt: "2026年12月16日",
   source: "https://pilates-k.jp/price",
   monthly4: "11,220円〜13,420円",
   monthly8: "15,070円〜16,170円",
@@ -530,11 +535,11 @@ export type BrandFacts = {
 
 export const BRAND_FACTS: Record<string, BrandFacts> = {
   "pilates-k": {
-    style: "マシンピラティス", format: "グループ", gender: "女性専用",
+    style: "マシンピラティス", format: "グループ", gender: "女性専用（中目黒店のみ男女兼用）",
     monthly: `マンスリー4メンバー（月4回）・マンスリー8メンバー（月8回）・マンスリープレミアムメンバー（毎日2レッスンまで）などのマンスリープラン（公式料金ページ・${PILATES_K_PRICES.checkedAt}確認）`,
     joinFee: "5,500円（初期費用は入会時13,530円）",
     monthlyExtra: `施設維持費 825円／月（${PILATES_K_PRICES.maintenance23ku}）`,
-    trial: "0円から体験可能（一部店舗を除く）",
+    trial: "0円から体験可能",
     source: "https://pilates-k.jp/price",
     // 2026-11-13: 公式料金ページでマンスリー4/8/プレミアム（毎日2レッスン）・「¥0から体験可能」を照合（一致）。11-26 にも同じ項目を再照合（一致）
     checkedAt: PILATES_K_PRICES.checkedAt,
@@ -566,14 +571,14 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     monthly: `${fmtYen(RIN.m4.min)}〜${fmtYen(RIN.premium)}（税込・コース・店舗により変動）`,
     // 2026-11-13: 公式料金ページ「入会金 通常価格5,000円（税込）」「マンスリーメンバー登録金 通常価格5,000円（税込）」（体験当日入会で各0円）、
     // 店舗ページの持ち物欄「施設使用料2,500円※1／入会金5,000円・登録金5,000円※2」（※1 過去にLAVA・Rintosull入会歴があれば0円、※2 キャンペーン入会の場合は不要）を確認
-    joinFee: `入会金 ${fmtYen(RIN.joinFee)}＋マンスリーメンバー登録金 ${fmtYen(RIN.registrationFee)}（税込・体験当日の入会やキャンペーンでの入会では0円）、入会時の施設使用料 ${fmtYen(RIN.facilityFee)}（過去にLAVA・Rintosullへの入会歴がある方は0円）（公式料金ページ・店舗ページ・2026年12月13日確認）`,
+    joinFee: `入会金 ${fmtYen(RIN.joinFee)}＋マンスリーメンバー登録金 ${fmtYen(RIN.registrationFee)}（税込・体験当日の入会やキャンペーンでの入会では0円）、入会時の施設使用料 ${fmtYen(RIN.facilityFee)}（過去にLAVA・Rintosullへの入会歴がある方は0円）（公式料金ページ・店舗ページ・2026年12月16日確認）`,
     monthlyExtra: `運営管理費 ${fmtYen(RIN.adminFee)}／月`,
     // 2026-12-08: 公式料金ページから「LAVAコラボ店舗の体験料金はキャンペーン期間により異なる」旨の注記がなくなり、LAVA栄店内の栄店の店舗ページも「無料体験レッスン」「無料体験会」と記載
-    trial: `${RINTOSULL_TRIAL_TEXT}（公式料金ページ・2026年12月13日確認）`,
+    trial: `${RINTOSULL_TRIAL_TEXT}（公式料金ページ・2026年12月16日確認）`,
     source: "https://rintosull.jp/price/",
     // 2026-11-13: 公式料金ページで 4・フルタイム 8,800〜10,800円／ライト 10,800〜15,800円／プレミアム 16,800円（税込）を照合（一致）。11-27 にも同じ月額と運営管理費680円・入会金5,000円・登録金5,000円・施設使用料2,500円・無料体験会0円を再照合（一致）
     // 2026-12-13: 料金ページで3プランの月額・運営管理費・入会金・登録金・施設使用料・無料体験会0円、店舗ページの持ち物欄を再照合（一致）
-    checkedAt: "2026年12月13日",
+    checkedAt: "2026年12月16日",
   },
   "bdc": {
     style: "マシンピラティス", format: "グループ＋プライベート", gender: "男女可",
@@ -651,7 +656,7 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     perVisit: "1回 税込6,380円",
     // 2026-12-05: 全16店舗ページの料金表 alt（東京3店 20,680/25,080/41,580/47,080円・他13店 22,880円・南茨木は料金表なし）と FAQ 6,380円を再照合（一致）
     // 2026-12-14: 同じ項目と施設利用料2,200円・3ヶ月目から運営管理費480円・営業時間・店舗一覧16店舗（綱島1月OPEN・市川2月OPEN・南茨木 COMING SOON）を再照合（一致）
-    checkedAt: "2026年12月14日",
+    checkedAt: "2026年12月16日",
     source: "https://brest-gym.jp/studio/daikanyama/",
   },
   "urban-classic": {
@@ -724,7 +729,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
     monthlyExtraYen: 770, monthlyExtraNote: "施設維持費 月770円", joinNote: "入会金 11,000円＋事務手数料 2,200円",
     checkedAt: "2026年12月13日", source: "https://bdcpilates.com/#pilates_plan" },
   { slug: "brest", name: "BREST PILATES & BODYMAKE", yen: 20680, plan: "デイタイムM4", style: "パーソナル", note: "東京の店舗・平日12:30〜17:00", kind: "personal",
-    checkedAt: "2026年12月14日", source: "https://brest-gym.jp/studio/daikanyama/" },
+    checkedAt: "2026年12月16日", source: "https://brest-gym.jp/studio/daikanyama/" },
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
@@ -753,12 +758,12 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月14日（the SILK・ピラティスK・BREST）・Rintosull・CLUB PILATES・BDC・Celestia・zen place は12月13日・URBAN CLASSIC・メルメイクは12月12日・ピラティスミラーは12月11日`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月16日（ピラティスK・BREST・Rintosull）・the SILK は12月14日・CLUB PILATES・BDC・Celestia・zen place は12月13日・URBAN CLASSIC・メルメイクは12月12日・ピラティスミラーは12月11日`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
   // 2026-11-27: 公式で再照合（一致）。料金ページ「¥ 0 から体験可能」
-  { slug: "pilates-k", name: "ピラティスK", minYen: 0, text: "0円から", checkedAt: "2026年12月14日", source: "https://pilates-k.jp/price" },
+  { slug: "pilates-k", name: "ピラティスK", minYen: 0, text: "0円から", checkedAt: "2026年12月16日", source: "https://pilates-k.jp/price" },
   // トップページの予約ボタン画像 alt「グループ：¥0体験」（パーソナル体験の料金は記載なし）
   // 2026-11-27: 公式で再照合（一致）。トップの予約ボタン画像 alt「グループ：¥0体験」
   // 2026-12-08: 公式で再照合（一致）
@@ -768,7 +773,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 2026-12-08: 料金ページ「無料体験会 0 円」は一致。LAVAコラボ店舗の体験料金が異なる旨の注記は料金ページになくなり、LAVA栄店内の栄店の店舗ページも「無料体験レッスン」のため、但し書きと scope を外す
   // 2026-12-12: 料金ページ・京都四条烏丸・京都駅前・西院の店舗ページ「無料体験会 0 円」（一致）
   // 2026-12-13: 料金ページ「無料体験会 0 円」・エリアページ掲載10店舗の店舗ページ「無料体験会」（一致）
-  { slug: "rintosull", name: "Rintosull", minYen: RIN.trial, text: `${RINTOSULL_TRIAL_LABEL}${fmtYen(RIN.trial)}`, checkedAt: "2026年12月13日", source: "https://rintosull.jp/price/" },
+  { slug: "rintosull", name: "Rintosull", minYen: RIN.trial, text: `${RINTOSULL_TRIAL_LABEL}${fmtYen(RIN.trial)}`, checkedAt: "2026年12月16日", source: "https://rintosull.jp/price/" },
   // トップページ「30分間の無料体験クラスを開催しております」
   { slug: "club-pilates", name: "CLUB PILATES", minYen: 0, text: CP.officialTrial, checkedAt: CP.trialFeesCheckedAt, source: "https://www.clubpilates.co.jp/" },
   // 店舗ページ「無料体験予約はこちら」
@@ -788,7 +793,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 店舗ページのキャンペーン画像「体験料 4,800円（税込5,280円）→ 455円（税込500円）」先着20名（2026-11-11 全16店舗ページで確認。10/30 時点は税込980円）
   // 2026-12-04: 公式の店舗ページ16件を再照合。営業中の店舗のキャンペーン画像（モニター会員募集・先行入会キャンペーン、先着20名）は「体験料 4,800円（税込5,280円）→ 455円（税込500円）」で一致。
   //   市川（オープン前先行入会キャンペーン・先着100名）は体験料 税込980円、南茨木はキャンペーン画像なし（この行は通常料金と先着20名のキャンペーン額のまま）
-  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月14日", source: "https://brest-gym.jp/studio/daikanyama/" },
+  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月16日", source: "https://brest-gym.jp/studio/daikanyama/" },
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-12-12: 公式「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（一致）

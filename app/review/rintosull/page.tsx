@@ -11,27 +11,27 @@ const SURVEY_DATE = "2026年9月22日";
 // 2026-11-13: 公式料金ページで3プランの月会費・運営管理費680円・施設使用料2,500円・1回券・レンタル料金・12か月継続条件・系列の受講回数を再確認（すべて一致）。
 // 1,980円/月の特別価格キャンペーン（ピラティススタートキャンペーン）は公式に「キャンペーン期間：11月末まで」と記載（2026-11-30 に料金ページ・トップ・京都四条烏丸店ページで再確認、12月の後継の案内はまだ無し）。
 // 2026-12-01 の期限切れに合わせて、このページのキャンペーンの記載（FAQ・結論ボックス・注意欄・向かない方）を外した。スクリーンショットは9月22日取得のため SURVEY_DATE のまま。
-const RECHECK_DATE = "2026年12月13日";
+const RECHECK_DATE = "2026年12月16日";
 const DB_DATE = RSS.dbDate;
 
 export const metadata: Metadata = {
   title: "Rintosull(リントスル)の口コミ・料金を解説｜評判は？LAVA系マシンピラティス【2026年】",
   description:
-    `Rintosull(リントスル)の料金・評判を解説します。月会費${fmtYen(RIN.m4.min)}〜(店舗により異なる)の3プラン、別途必要な運営管理費${fmtYen(RIN.adminFee)}/月と施設使用料${fmtYen(RIN.facilityFee)}を2026年12月13日に公式サイトで確認しました。実測${RSS.stores}店舗のGoogleマップ評点(平均${RSS.ratingAvg})も掲載しています。`,
+    `Rintosull(リントスル)の料金・評判を解説します。月会費${fmtYen(RIN.m4.min)}〜(店舗により異なる)の3プラン、別途必要な運営管理費${fmtYen(RIN.adminFee)}/月と施設使用料${fmtYen(RIN.facilityFee)}を2026年12月16日に公式サイトで確認しました。実測${RSS.stores}店舗のGoogleマップ評点(平均${RSS.ratingAvg})も掲載しています。`,
 };
 
 const faqs = [
   {
     q: "Rintosullの料金はいくらですか？",
-    a: `公式サイトの料金ページ(${RECHECK_DATE}確認)では3プランが案内されています。マンスリー4・フルタイム(月4回・1店舗)が月会費${fmtYen(RIN.m4.min)}〜${fmtYen(RIN.m4.max)}(税込)、ライト・フルタイム(通い放題・2店舗)が${fmtYen(RIN.light.min)}〜${fmtYen(RIN.light.max)}(税込)、プレミアム フリー・フルタイム(系列全店通い放題)が${fmtYen(RIN.premium)}(税込)です。いずれも「店舗によって料金が異なります」と明記されています。加えて初回引落し時より運営管理費として毎月${fmtYen(RIN.adminFee)}(税込)、入会時に施設使用料${fmtYen(RIN.facilityFee)}が別途かかります。入会時には入会金${fmtYen(RIN.joinFee)}とマンスリーメンバー登録金${fmtYen(RIN.registrationFee)}(いずれも税込)もかかりますが、体験当日に入会する場合やキャンペーンで入会する場合は不要です(公式料金ページ・店舗ページ、2026年12月13日確認)。`,
+    a: `公式サイトの料金ページ(${RECHECK_DATE}確認)では3プランが案内されています。マンスリー4・フルタイム(月4回・1店舗)が月会費${fmtYen(RIN.m4.min)}〜${fmtYen(RIN.m4.max)}(税込)、ライト・フルタイム(通い放題・2店舗)が${fmtYen(RIN.light.min)}〜${fmtYen(RIN.light.max)}(税込)、プレミアム フリー・フルタイム(系列全店通い放題)が${fmtYen(RIN.premium)}(税込)です。いずれも「店舗によって料金が異なります」と明記されています。加えて初回引落し時より運営管理費として毎月${fmtYen(RIN.adminFee)}(税込)、入会時に施設使用料${fmtYen(RIN.facilityFee)}が別途かかります。入会時には入会金${fmtYen(RIN.joinFee)}とマンスリーメンバー登録金${fmtYen(RIN.registrationFee)}(いずれも税込)もかかりますが、体験当日に入会する場合やキャンペーンで入会する場合は不要です(公式料金ページ・店舗ページ、2026年12月16日確認)。`,
   },
   {
     q: "月会費以外にかかる費用はありますか？",
-    a: `あります。公式サイトの表記では、(1)運営管理費 毎月${fmtYen(RIN.adminFee)}(税込)、(2)入会時の施設使用料 ${fmtYen(RIN.facilityFee)}(過去にLAVA・Rintosullへ入会したことがある方は0円)、(3)入会金${fmtYen(RIN.joinFee)}・マンスリーメンバー登録金${fmtYen(RIN.registrationFee)}(税込・体験当日の入会やキャンペーンでの入会では不要)が別途必要です(施設使用料・入会金・登録金は2026年12月13日に公式料金ページと店舗ページで確認)。また、レンタル品は都度払いで、レンタルウェア上下各${fmtYen(RIN.rental.wear)}、レンタルソックス${fmtYen(RIN.rental.socks)}、フェイスタオル${fmtYen(RIN.rental.towel)}、水(500ml)${fmtYen(RIN.rental.water)}です。セット利用の場合はレッスンセット${fmtYen(RIN.rental.lessonSet)}、ウォーター込み${fmtYen(RIN.rental.lessonSetWater)}です(いずれも税込・2026年12月13日確認)。手ぶらで通う場合は、月会費とは別に毎回500〜600円程度がかかる計算になります。`,
+    a: `あります。公式サイトの表記では、(1)運営管理費 毎月${fmtYen(RIN.adminFee)}(税込)、(2)入会時の施設使用料 ${fmtYen(RIN.facilityFee)}(過去にLAVA・Rintosullへ入会したことがある方は0円)、(3)入会金${fmtYen(RIN.joinFee)}・マンスリーメンバー登録金${fmtYen(RIN.registrationFee)}(税込・体験当日の入会やキャンペーンでの入会では不要)が別途必要です(施設使用料・入会金・登録金は2026年12月16日に公式料金ページと店舗ページで確認)。また、レンタル品は都度払いで、レンタルウェア上下各${fmtYen(RIN.rental.wear)}、レンタルソックス${fmtYen(RIN.rental.socks)}、フェイスタオル${fmtYen(RIN.rental.towel)}、水(500ml)${fmtYen(RIN.rental.water)}です。セット利用の場合はレッスンセット${fmtYen(RIN.rental.lessonSet)}、ウォーター込み${fmtYen(RIN.rental.lessonSetWater)}です(いずれも税込・2026年12月16日確認)。手ぶらで通う場合は、月会費とは別に毎回500〜600円程度がかかる計算になります。`,
   },
   {
     q: "他ブランドのレッスンも受けられますか？",
-    a: `プレミアム フリー・フルタイム(${fmtYen(RIN.premium)}/月)であれば、ホットヨガLAVA・Rintosull・暗闇キックボクシングBurnesStyle・FIVE ELEMENT FIT・UPPER 9の系列ブランド全店が対象です。Rintosullは1日2回まで、その他ブランドはいずれか1日1回まで受講可能と公式に記載されています(2026年12月13日確認)。ピラティス以外も試したい方にとっては、この系列横断の利用がRintosullの最大の特徴です。`,
+    a: `プレミアム フリー・フルタイム(${fmtYen(RIN.premium)}/月)であれば、ホットヨガLAVA・Rintosull・暗闇キックボクシングBurnesStyle・FIVE ELEMENT FIT・UPPER 9の系列ブランド全店が対象です。Rintosullは1日2回まで、その他ブランドはいずれか1日1回まで受講可能と公式に記載されています(2026年12月16日確認)。ピラティス以外も試したい方にとっては、この系列横断の利用がRintosullの最大の特徴です。`,
   },
   {
     q: "Rintosullの口コミ評価は高いですか？",
@@ -131,7 +131,7 @@ export default function RintosullReview() {
             </table>
           </div>
           <p className="mt-3 text-xs text-gray-500 leading-relaxed">
-            ※公式サイトに「店舗によって料金が異なります」と明記されています。上記に加え、<strong>初回引落し時より運営管理費 毎月{fmtYen(RIN.adminFee)}(税込)</strong>、<strong>入会時に施設使用料{fmtYen(RIN.facilityFee)}</strong>が必要です。入会金{fmtYen(RIN.joinFee)}・マンスリーメンバー登録金{fmtYen(RIN.registrationFee)}(税込)は、体験当日の入会やキャンペーンでの入会では不要です(2026年12月13日確認)。
+            ※公式サイトに「店舗によって料金が異なります」と明記されています。上記に加え、<strong>初回引落し時より運営管理費 毎月{fmtYen(RIN.adminFee)}(税込)</strong>、<strong>入会時に施設使用料{fmtYen(RIN.facilityFee)}</strong>が必要です。入会金{fmtYen(RIN.joinFee)}・マンスリーメンバー登録金{fmtYen(RIN.registrationFee)}(税込)は、体験当日の入会やキャンペーンでの入会では不要です(2026年12月16日確認)。
             1回券は{fmtYen(RIN.ticket.min)}〜{fmtYen(RIN.ticket.max)}(税込/回)。{RINTOSULL_TRIAL_LABEL}は{fmtYen(RIN.trial)}です。
           </p>
 

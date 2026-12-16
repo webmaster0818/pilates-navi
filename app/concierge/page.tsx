@@ -39,7 +39,7 @@ const studios: Studio[] = [
     tags: ['女性専用', '体験レッスンあり', '駅近', 'おしゃれな空間'],
     price: monthlyShortOf('pilates-k'),
     priceCategory: '10k-20k',
-    description: '女性専用のマシンピラティス専門スタジオです。0円の体験レッスンを実施しており、内装にこだわった空間でボディメイクに取り組めます。',
+    description: '女性専用（中目黒店のみ男女兼用）のマシンピラティス専門スタジオです。0円の体験レッスンを実施しており、内装にこだわった空間でボディメイクに取り組めます。',
     reviewPath: '/review/pilates-k/',
     url: 'https://pilates-k.jp/',
   },

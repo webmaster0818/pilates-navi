@@ -32,6 +32,13 @@ function ucStore(slug: string) {
   return UC_STORES.find((s) => s.studio === slug);
 }
 
+// 公式サイトの店舗一覧に掲載がなく、店舗ページも開けない店舗（公式サイトで確認した事実だけを書く。閉店の告知は未確認のため「閉店」とは書かない）。
+// 2026-12-16 ルルト仙台泉店：公式の店舗一覧・トップの店舗一覧（101店舗）に表示なし・店舗ページ 404・お知らせに告知なし。公式リンクは店舗一覧に差し替え（data-studio-index.json / data-places.json）
+const OFFICIAL_UNLISTED: Record<string, string> = {
+  "ピラティススタジオ『ルルト』仙台泉店-07bb":
+    "2026年12月16日時点で、ルルト公式サイトの店舗一覧に仙台泉店の掲載はなく、店舗ページも表示されません。営業の状況は公式サイトの店舗一覧でご確認ください。本ページの評点・口コミ件数・所在地は2026年9月2日時点のものです。",
+};
+
 export function generateStaticParams() {
   return entries.map((e) => ({ slug: e.slug }));
 }
@@ -103,6 +110,12 @@ export default async function StudioPage({ params }: { params: Promise<{ slug: s
       <p className="text-gray-600 text-sm leading-relaxed mb-6">
         {e.areaName}エリアで実在確認できたピラティススタジオです。以下の評点・口コミ件数は{idx.surveyedAt}時点のGoogleマップ表示値をそのまま転記した実数で、当サイトによる評価ではありません。
       </p>
+
+      {OFFICIAL_UNLISTED[e.slug] && (
+        <p className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-gray-800">
+          {OFFICIAL_UNLISTED[e.slug]}（<a href={e.website} target="_blank" rel="nofollow noopener" className="underline">公式サイトの店舗一覧</a>）
+        </p>
+      )}
 
       {STUDIO_SHOTS[e.slug] ? (
         <>
