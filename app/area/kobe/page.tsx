@@ -17,8 +17,8 @@ const studioSlugMap = new Map(
   (studioIdx.entries as { slug: string; name: string; address: string }[]).map((e) => [e.name + e.address, e.slug])
 );
 
-// 三宮にある大手ブランド3店舗の公式店舗ページの記載（2026年10月23日確認）。公式に無い値は書かない
-const SANNOMIYA_CHECKED_AT = "2026年10月23日";
+// 三宮にある大手ブランド3店舗の公式店舗ページの記載（2026年10月23日に初回確認。2026年12月17日に4店舗の公式店舗ページと zen place 料金ページで再照合）。公式に無い値は書かない
+const SANNOMIYA_CHECKED_AT = "2026年12月17日";
 type SannomiyaBrand = { name: string; review: string; access: string; target: string; trial: string; monthly: string; m4: number | null; source: string };
 // m4 は月4回プランの最も安い税込月額（冒頭の料金の目安に使う）。Celestia は月4回の料金画像を店舗別に確認していないため集計に含めない
 const SANNOMIYA_BRANDS: SannomiyaBrand[] = [
@@ -36,7 +36,7 @@ const SANNOMIYA_BRANDS: SannomiyaBrand[] = [
     name: "ピラティスK 神戸三宮店",
     review: "/review/pilates-k/",
     // 2026-11-02: 店舗ページに料金の掲載が始まったため、店舗ページの表記に更新。アクセスも店舗ページの現在の表記に合わせた
-    access: "阪急「神戸三宮駅」西口から徒歩3分、JR「三ノ宮駅」西口から徒歩6分",
+    access: "地下鉄海岸線「三宮・花時計前駅」4番出口から徒歩1分、阪急「神戸三宮駅」西口から徒歩3分、阪神「神戸三宮駅」から徒歩5分、JR「三ノ宮駅」西口から徒歩6分",
     target: "女性専用・マシンピラティス（グループ）",
     trial: "体験レッスン 0円",
     monthly: "月4回 13,420円／月8回 16,170円／プレミアム（毎日2レッスンまで）18,920円（税込）、別途 施設維持費 月825円（税込）",
@@ -66,10 +66,10 @@ const SANNOMIYA_BRANDS: SannomiyaBrand[] = [
   },
 ];
 
-// 冒頭の料金の目安。上の表の月4回の額から集計する（2026年11月2日・11月12日に Rintosull・ピラティスK・zen place の公式ページで再確認・同額）
-const PRICE_RECHECKED_AT = "2026年11月12日";
+// 冒頭の料金の目安。上の表の月4回の額から集計する（2026年11月2日・11月12日・12月17日に Rintosull・ピラティスK・zen place の公式ページで再確認・同額）
+const PRICE_RECHECKED_AT = "2026年12月17日";
 // 冒頭の駅からの距離（4店舗とも各公式店舗ページで再確認。Rintosull に JR 三ノ宮駅からの距離を追加）
-const ACCESS_CHECKED_AT = "2026年11月12日";
+const ACCESS_CHECKED_AT = "2026年12月17日";
 const M4 = SANNOMIYA_BRANDS.filter((b): b is SannomiyaBrand & { m4: number } => typeof b.m4 === "number");
 const M4_MIN = Math.min(...M4.map((b) => b.m4));
 const M4_MAX = Math.max(...M4.map((b) => b.m4));
@@ -98,7 +98,7 @@ export default function AreaPage() {
         <strong>{yen(M4_MIN)}円〜{yen(M4_MAX)}円（税込）</strong>です（
         {M4.slice().sort((a, b) => a.m4 - b.m4).map((b, i) => `${i > 0 ? "、" : ""}${b.name.replace(/（.*?）/, "")} ${yen(b.m4)}円`).join("")}
         。zen place はマットグループの額で、入会金・管理費は含みません。{PRICE_RECHECKED_AT}確認）。
-        各店舗の公式ページに記載された最寄り駅からの距離は、Rintosull 三宮店が地下鉄「三宮駅」から徒歩1分、zen place 三宮が地下鉄海岸線「三宮・花時計前駅」から徒歩1分、Celestia 神戸三宮店が「三宮・花時計前駅」から徒歩2分、ピラティスK 神戸三宮店が阪急「神戸三宮駅」から徒歩3分です。
+        各店舗の公式ページに記載された最寄り駅からの距離は、Rintosull 三宮店が地下鉄「三宮駅」から徒歩1分、zen place 三宮が地下鉄海岸線「三宮・花時計前駅」から徒歩1分、Celestia 神戸三宮店が「三宮・花時計前駅」から徒歩2分、ピラティスK 神戸三宮店が「三宮・花時計前駅」から徒歩1分（阪急「神戸三宮駅」からは徒歩3分）です。
         JR「三ノ宮駅」からは、Rintosull が徒歩4分、Celestia が徒歩5分、ピラティスK が徒歩6分、zen place が徒歩8分です（{ACCESS_CHECKED_AT}に各公式店舗ページで確認）。店舗ごとの駅からの距離・体験料金は、下の「三宮のピラティススタジオ」の表に掲載しています。
       </p>
       <AreaAnswerBox area="kobe" areaName="神戸" ward={true} places={["三宮", "元町"]} />
@@ -108,7 +108,7 @@ export default function AreaPage() {
         <p className="mt-2 text-sm text-gray-700 leading-relaxed">
           当サイトの神戸の掲載店舗{LISTED}店のうち、店名または住所に「三宮」を含む店舗は{SANNOMIYA.length}店です。
           大手ブランドでは、Rintosull・ピラティスK・zen place・Celestia の4店舗が三宮にあります（Celestia 神戸三宮店は当サイトのGoogleマップ取得後に公式の店舗一覧に掲載されたため、下の掲載店舗一覧には含まれていません）。
-          駅からの距離と体験料金は、各公式店舗ページで{SANNOMIYA_CHECKED_AT}（Celestiaは{CI.checkedAt}）に確認した内容です。ピラティスK 神戸三宮店の料金と、Rintosull・zen place の月額は{PRICE_RECHECKED_AT}に、4店舗の駅からの距離は{ACCESS_CHECKED_AT}に再確認しました。
+          駅からの距離と体験料金は、各公式店舗ページで{SANNOMIYA_CHECKED_AT}（Celestiaは{CI.checkedAt}）に確認した内容です。Rintosull・ピラティスK・zen place の月額と、4店舗の駅からの距離も{PRICE_RECHECKED_AT}に確認しました。
         </p>
 
         <div className="mt-4 overflow-x-auto">
@@ -145,7 +145,7 @@ export default function AreaPage() {
               <a href={b.source} target="_blank" rel="noopener noreferrer nofollow" className="underline">{b.name} 公式</a>
             </span>
           ))}
-          （{SANNOMIYA_CHECKED_AT}確認。Celestiaは{CI.checkedAt}確認、ピラティスK・Rintosull・zen place の月額は{PRICE_RECHECKED_AT}、4店舗の駅からの距離は{ACCESS_CHECKED_AT}再確認）。キャンペーン料金は期間限定の場合があります。
+          （{SANNOMIYA_CHECKED_AT}確認。Celestia の体験は{CI.checkedAt}確認）。キャンペーン料金は期間限定の場合があります。
         </p>
 
         <h3 className="mt-6 text-base font-bold text-gray-800">三宮の掲載店舗（口コミ件数の多い順）</h3>

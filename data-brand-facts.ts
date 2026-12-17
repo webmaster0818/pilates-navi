@@ -184,6 +184,19 @@ export const UC_ADMIN_FEE = {
   checkedStores: 103,
   source: "https://urbanclassic.jp/pilates-studio/",
 };
+/**
+ * URBAN CLASSIC PILATES のキャンペーン適用条件（各店舗ページの料金表の下の注記）。
+ * 2026-12-17: 公式店舗一覧の全103店舗ページで「キャンペーン適用条件：入会から12ヶ月の継続。
+ * 途中解約の場合、25,960円（2か月分の値引き額）を頂戴いたします。」を確認（全店同じ）。
+ */
+export const UC_CAMPAIGN_TERMS = {
+  months: 12,
+  earlyCancelYen: 25960,
+  checkedAt: "2026年12月17日",
+  checkedStores: 103,
+};
+/** 「入会から12か月の継続が条件で、途中解約の場合は25,960円（2か月分の値引き額）がかかります」 */
+export const UC_CAMPAIGN_TERMS_TEXT = `入会から${UC_CAMPAIGN_TERMS.months}か月の継続が条件で、途中解約の場合は${fmtYen(UC_CAMPAIGN_TERMS.earlyCancelYen)}（2か月分の値引き額）がかかります`;
 /** 「4か月目の月会費から運営管理費 月480円（税込）」 */
 export const UC_ADMIN_FEE_TEXT = `${UC_ADMIN_FEE.startMonth}か月目の月会費から運営管理費 月${fmtYen(UC_ADMIN_FEE.yen)}（税込）`;
 

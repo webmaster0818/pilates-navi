@@ -7,9 +7,9 @@ import { CLUBPILATES_PRICES as CP, THE_SILK_PRICES, ZENPLACE_PRICES as ZP, clubP
 
 const LISTED = loadArea("kawasaki").listed.length;
 
-// 川崎市内の大手・チェーン7ブランド12店舗の公式店舗ページ(zen place の月額は同社公式の料金ページ)の記載(2026年10月28日確認)。
+// 川崎市内の大手・チェーン7ブランド12店舗の公式店舗ページ(zen place の月額は同社公式の料金ページ)の記載(2026年10月28日に初回確認。2026年12月17日に12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・入会金・運営管理費を再照合し、すべて一致)。
 // 公式に記載のない値は書かない。m4 は「月4回」の月額(下の料金の目安の集計に使う)。CLUB PILATES は店舗ページに税込・税別の記載がない(ほかは税込)。
-const CHAIN_CHECKED_AT = "2026年10月28日";
+const CHAIN_CHECKED_AT = "2026年12月17日";
 type Chain = { area: string; name: string; access: string; trial: string; monthly: string; m4: number; source: string };
 const ZEN_PRICE = "https://www.zenplace.co.jp/price";
 const CHAINS: Chain[] = [
@@ -27,7 +27,7 @@ const CHAINS: Chain[] = [
     name: "URBAN CLASSIC PILATES 川崎",
     access: "JR川崎駅 徒歩4分",
     trial: "店舗ページに「無料体験予約」の案内があります（金額の表記はありません）",
-    monthly: `マンスリー4 8,580円／マンスリー8 10,780円／レギュラー（通い放題・1日1回まで）12,980円（税込）。${UC_ADMIN_FEE_TEXT}`,
+    monthly: `マンスリー4 8,580円／マンスリー8 10,780円／レギュラー（通い放題・1日1回まで）12,980円（税込）。入会時に施設利用料 2,200円（税込）、${UC_ADMIN_FEE_TEXT}`,
     m4: 8580,
     source: "https://urbanclassic.jp/pilates-studio/kawasaki/",
   },
@@ -90,7 +90,7 @@ const CHAINS: Chain[] = [
     name: "URBAN CLASSIC PILATES 新丸子",
     access: "東急東横線・目黒線 新丸子駅 徒歩1分",
     trial: "店舗ページに「無料体験予約」の案内があります（金額の表記はありません）",
-    monthly: `マンスリー4 8,580円／マンスリー8 10,780円／レギュラー（通い放題・1日1回まで）12,980円（税込）。${UC_ADMIN_FEE_TEXT}`,
+    monthly: `マンスリー4 8,580円／マンスリー8 10,780円／レギュラー（通い放題・1日1回まで）12,980円（税込）。入会時に施設利用料 2,200円（税込）、${UC_ADMIN_FEE_TEXT}`,
     m4: 8580,
     source: "https://urbanclassic.jp/pilates-studio/shinmaruko/",
   },
@@ -126,8 +126,6 @@ const M4_MIN = Math.min(...CHAINS.map((c) => c.m4));
 const M4_MAX = Math.max(...CHAINS.map((c) => c.m4));
 const AREAS = [...new Set(CHAINS.map((c) => c.area))].map((a) => ({ a, n: CHAINS.filter((c) => c.area === a).length }));
 const yen = (n: number) => n.toLocaleString();
-// 冒頭の料金の目安で示す最安・最高の店舗は、2026年11月2日・11月12日に公式店舗ページで再確認（URBAN CLASSIC 川崎 8,580円・the SILK 川崎店 Standard 4 14,370円、いずれも同額・アクセス表記も同じ）
-const M4_RECHECKED_AT = "2026年11月12日";
 const M4_MIN_NAMES = CHAINS.filter((c) => c.m4 === M4_MIN).map((c) => c.name).join("・");
 const M4_MAX_NAMES = CHAINS.filter((c) => c.m4 === M4_MAX).map((c) => c.name).join("・");
 
@@ -146,7 +144,7 @@ export default function AreaPage() {
       </h1>
       <p className="mb-6 text-sm text-gray-700 leading-relaxed">
         川崎駅・武蔵小杉・溝の口などにある大手{CHAINS.length}店舗の月4回プランの月額は<strong>{yen(M4_MIN)}円〜{yen(M4_MAX)}円</strong>です。
-        最も安いのは{M4_MIN_NAMES}、最も高いのは{M4_MAX_NAMES}で、入会金・管理費は含みません（CLUB PILATES は店舗ページに税込・税別の表記がなく、ほかの店舗は税込です。各公式店舗ページ {CHAIN_CHECKED_AT}確認。最安・最高の店舗は{M4_RECHECKED_AT}に再確認）。
+        最も安いのは{M4_MIN_NAMES}、最も高いのは{M4_MAX_NAMES}で、入会金・管理費は含みません（CLUB PILATES は店舗ページに税込・税別の表記がなく、ほかの店舗は税込です。各公式店舗ページ {CHAIN_CHECKED_AT}確認。店舗ごとの条件は表に記載しています）。
         {CHAINS.length}店舗とも各店舗の最寄り駅から徒歩1〜8分です。店舗ごとの駅からの距離・体験・月額は、下の「川崎駅・武蔵小杉・溝の口の大手ピラティススタジオの料金とアクセス」の表に掲載しています。
       </p>
       <AreaAnswerBox area="kawasaki" areaName="川崎" ward={true} places={["武蔵小杉", "溝の口"]} />
@@ -192,7 +190,7 @@ export default function AreaPage() {
             </span>
           ))}
           ／<a href={ZEN_PRICE} target="_blank" rel="noopener noreferrer nofollow" className="underline">zen place 料金ページ</a>
-          （{CHAIN_CHECKED_AT}確認）。CLUB PILATES 4店舗（川崎・武蔵小杉・溝の口・宮前平）の月額は、{CP.checkedAt}に各公式店舗ページで再確認し、同額でした（駅からの距離・体験は{CHAIN_CHECKED_AT}の確認です）。zen place の月額は店舗ページに記載がないため、料金ページのグレード01（両店舗の店舗ページの表記）の額です。料金・キャンペーンは変更される場合があるため、ご利用前に公式サイトにて最新情報をご確認ください。
+          （{CHAIN_CHECKED_AT}確認）。CLUB PILATES の入会時には、入会金のほかに事務手数料2,200円（税込）がかかると、川崎・武蔵小杉・宮前平の各店舗ページに記載されています（溝の口の店舗ページには記載がありません）。zen place の月額は店舗ページに記載がないため、料金ページのグレード01（両店舗の店舗ページの表記）の額です。料金・キャンペーンは変更される場合があるため、ご利用前に公式サイトにて最新情報をご確認ください。
         </p>
       </section>
 
