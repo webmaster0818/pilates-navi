@@ -179,9 +179,10 @@ export const UC_ADMIN_FEE = {
   startMonth: 4,
   // 2026-12-14: 公式店舗一覧の全103店舗ページ（開業予定の福岡下原を含む）で「※4ヶ月目の月会費より、運営管理費として毎月480円（税込）」・
   //   施設利用料「2,000円（税込2,200円）」・料金表 alt 税込8,580円・10,780円・12,980円を再確認（一致）
-  checkedAt: "2026年12月14日",
+  // 2026-12-18: 全104店舗ページ（12/18 に一覧へ加わった流山おおたかの森を含む）で運営管理費480円・施設利用料 税込2,200円の記載を再確認（一致）
+  checkedAt: "2026年12月18日",
   /** checkedAt に確認した店舗ページの件数 */
-  checkedStores: 103,
+  checkedStores: 104,
   source: "https://urbanclassic.jp/pilates-studio/",
 };
 /**
@@ -192,8 +193,9 @@ export const UC_ADMIN_FEE = {
 export const UC_CAMPAIGN_TERMS = {
   months: 12,
   earlyCancelYen: 25960,
-  checkedAt: "2026年12月17日",
-  checkedStores: 103,
+  // 2026-12-18: 全104店舗ページで「25,960円」を含む同じ注記を再確認
+  checkedAt: "2026年12月18日",
+  checkedStores: 104,
 };
 /** 「入会から12か月の継続が条件で、途中解約の場合は25,960円（2か月分の値引き額）がかかります」 */
 export const UC_CAMPAIGN_TERMS_TEXT = `入会から${UC_CAMPAIGN_TERMS.months}か月の継続が条件で、途中解約の場合は${fmtYen(UC_CAMPAIGN_TERMS.earlyCancelYen)}（2か月分の値引き額）がかかります`;

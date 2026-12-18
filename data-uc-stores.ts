@@ -3,7 +3,9 @@
 export type UcStore = { pref: string; store: string; access: string; station: string | null; open: string; studio: string | null };
 // 2026-12-11: 店舗一覧の102店舗・店舗名・各店舗ページのアクセス欄（102件すべて一致）を再確認。OPEN表示は厚別 11月→12月OPEN・取手 1月→2月OPEN・両国/伊丹は表示なしに更新。
 // 2026-12-12: 店舗一覧に福岡下原（2月OPEN・店舗ページに「2027.2.16 GRAND OPEN」）が追加され103店舗。アクセスは福岡下原店ページのアクセス欄（鉄道駅とバス停の2つの記載のうち鉄道駅を station に）。ほかの102店舗の店舗名・OPEN表示は12/11と同じ。
-export const UC_STORES_CHECKED = "2026年12月12日";
+// 2026-12-18: 店舗一覧に流山おおたかの森（2月OPEN・店舗ページに「2027.2.23 GRAND OPEN」）が追加され104店舗。アクセスは同店ページのアクセス欄の表記どおり。
+//   ほかの103店舗の店舗名・OPEN表示・アクセス欄は12/12と同じ（福岡下原は公式の区切りが全角スペース、ここでは「」と／で転記）。取手の店舗ページに「2027.2.2 GRAND OPEN」。
+export const UC_STORES_CHECKED = "2026年12月18日";
 export const UC_STORES: UcStore[] = [
   {"pref": "北海道", "store": "白石", "access": "札幌市営地下鉄東西線「白石」徒歩1分", "station": "白石駅", "open": "11月OPEN", "studio": null},
   {"pref": "北海道", "store": "美しが丘", "access": "北海道中央バス「美しが丘3条7丁目」より徒歩2分", "station": null, "open": "11月OPEN", "studio": null},
@@ -66,6 +68,7 @@ export const UC_STORES: UcStore[] = [
   {"pref": "千葉県", "store": "船橋", "access": "JR総武線「船橋」より徒歩2分", "station": "船橋駅", "open": "", "studio": null},
   {"pref": "千葉県", "store": "市川", "access": "JR総武線「市川」徒歩1分", "station": "市川駅", "open": "", "studio": null},
   {"pref": "千葉県", "store": "稲毛", "access": "JR総武線「稲毛」徒歩1分", "station": "稲毛駅", "open": "", "studio": null},
+  {"pref": "千葉県", "store": "流山おおたかの森", "access": "つくばエクスプレス・東武アーバンパークライン流山おおたかの森駅から徒歩4分", "station": "流山おおたかの森駅", "open": "2月OPEN", "studio": null},
   {"pref": "埼玉県", "store": "南浦和", "access": "JR京浜東北線・武蔵野線「南浦和」より徒歩1分", "station": "南浦和駅", "open": "", "studio": "URBAN-CLASSIC-PILATES-南浦和-5c47"},
   {"pref": "埼玉県", "store": "川越", "access": "JR川越線「川越」西口より徒歩1分", "station": "川越駅", "open": "", "studio": null},
   {"pref": "埼玉県", "store": "川口", "access": "JR京浜東北線「川口」より徒歩3分", "station": "川口駅", "open": "", "studio": null},
