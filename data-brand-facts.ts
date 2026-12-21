@@ -15,7 +15,8 @@ export const FACTS_SURVEYED_AT = "2026年9月30日";
 export const CELESTIA_TRIAL_SOURCES = {
   // 2026-12-04: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像「体験無料！」「新店舗OPEN オープン記念キャンペーン実施中！」（期間の記載なし）、全16店舗ページの「無料体験」を再照合（一致）
   // 2026-12-13: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像（4d59f492…・同じファイル）と本文「無料体験レッスンまでの流れ」を再確認（一致）
-  checkedAt: "2026年12月13日",
+  // 2026-12-21: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像（4d59f492…・同じファイル）と本文「無料体験レッスンまでの流れ」を再確認（一致）
+  checkedAt: "2026年12月21日",
   price: "https://celes-pilates.jp/price/",
   lp: "https://celes-pilates.jp/lp/trial01/",
 };
@@ -81,8 +82,9 @@ export const CELESTIA_INFO = {
  *   恵比寿 10,000円（税込11,000円）・大宮 9,000円（税込9,900円）を再照合（一致）。
  */
 // 2026-12-13: 公式トップ全8スタジオ欄の画像 alt 通常3,700円（税込4,070円）、/private_lessons 10,000円（税込11,000円）、恵比寿・二子玉川 10,000円（税込11,000円）・大宮 9,000円（税込9,900円）、FAQ「レッスン時間は55分」を再照合（一致）
+// 2026-12-21: 公式トップ全8スタジオ欄の画像 alt 通常3,700円（税込4,070円）、/private_lessons 10,000円（税込11,000円）、恵比寿・二子玉川 10,000円（税込11,000円）・大宮 9,000円（税込9,900円）・60分を再照合（一致）
 export const BDC_TRIAL = {
-  checkedAt: "2026年12月13日",
+  checkedAt: "2026年12月21日",
   /** グループ体験の通常料金（公式トップ・各スタジオページのキャンペーン画像 alt の「通常」の額） */
   groupFee: "3,700円（税込4,070円）",
   groupFeeYen: 4070,
@@ -108,8 +110,9 @@ export const BDC_TRIAL = {
 // 2026-12-13: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り4〜8名）・画像 alt の通常4,070円→1,100円を再確認（一致）
 // 2026-12-17: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り4〜8名）・画像 alt の通常4,070円→1,100円を再確認（一致）
 // 2026-12-20: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円・当日入会の4大特典を再確認（一致）
+// 2026-12-21: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円を再確認（一致）
 export const BDC_TRIAL_CAMPAIGN = {
-  checkedAt: "2026年12月20日",
+  checkedAt: "2026年12月21日",
   source: "https://bdcpilates.com/",
   fee: "1,000円（税込1,100円）",
   /** 一覧・本文に添える条件（括弧の入れ子を避けるため「・」で区切る） */
@@ -183,7 +186,8 @@ export const UC_ADMIN_FEE = {
   // 2026-12-14: 公式店舗一覧の全103店舗ページ（開業予定の福岡下原を含む）で「※4ヶ月目の月会費より、運営管理費として毎月480円（税込）」・
   //   施設利用料「2,000円（税込2,200円）」・料金表 alt 税込8,580円・10,780円・12,980円を再確認（一致）
   // 2026-12-18: 全104店舗ページ（12/18 に一覧へ加わった流山おおたかの森を含む）で運営管理費480円・施設利用料 税込2,200円の記載を再確認（一致）
-  checkedAt: "2026年12月18日",
+  // 2026-12-21: 全104店舗ページで運営管理費480円・施設利用料 税込2,200円・料金表 税込8,580/10,780/12,980円を再確認（一致）
+  checkedAt: "2026年12月21日",
   /** checkedAt に確認した店舗ページの件数 */
   checkedStores: 104,
   source: "https://urbanclassic.jp/pilates-studio/",
@@ -197,7 +201,8 @@ export const UC_CAMPAIGN_TERMS = {
   months: 12,
   earlyCancelYen: 25960,
   // 2026-12-18: 全104店舗ページで「25,960円」を含む同じ注記を再確認
-  checkedAt: "2026年12月18日",
+  // 2026-12-21: 全104店舗ページで同じ注記（25,960円）を再確認
+  checkedAt: "2026年12月21日",
   checkedStores: 104,
 };
 /** 「入会から12か月の継続が条件で、途中解約の場合は25,960円（2か月分の値引き額）がかかります」 */
@@ -220,8 +225,9 @@ export const UC_ADMIN_FEE_TEXT = `${UC_ADMIN_FEE.startMonth}か月目の月会�
  *   スタジオ利用料を再照合し、すべて同額（値の訂正なし）。
  * - 2026年12月13日：料金ページでマット月4・フリー・RG4・設備運営管理費550円・入会金・体験料金・スタジオ利用料を再照合し、すべて同額（値の訂正なし）。
  */
+// 2026-12-21: 料金ページでマット月4・フリー・RG4 15,400円・設備運営管理費550円・入会金33,000/22,000円・体験料金（マット1回 3,300/2,200円・マシン1回 5,000円・プライベート1回 9,900/8,250円）・スタジオ利用料1,500/500円を再照合（一致）
 export const ZENPLACE_PRICES = {
-  checkedAt: "2026年12月13日",
+  checkedAt: "2026年12月21日",
   source: "https://www.zenplace.co.jp/price",
   mat4: { g1: 10450, g2: 9625 },
   matFree: { g1: 16940, g2: 14960 },
@@ -453,8 +459,9 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
 //   エリアページ掲載のほか7店舗（千葉・フレスポ仙台東照宮・川崎・関内・三宮・金沢増泉・名古屋駅前）のキャンペーン欄も同表記・月会費も一致。栄店（LAVAコラボ）はキャンペーン欄なし（従来どおり）。
 // 2026-12-20: 料金ページ・公式トップ・京都四条烏丸・京都駅前・金沢増泉の店舗ページで「キャンペーン期間：12月末まで」・［16,800円/月］→［2,980円/月］・
 //   3ヶ月目にまとめて8,940円・運営管理費680円・施設使用料2,500円を再確認（一致）。確認日を12月20日に更新。
+// 2026-12-21: 料金ページで「キャンペーン期間：12月末まで」・［16,800円/月］→［2,980円/月］・3ヶ月目にまとめて8,940円・運営管理費680円・12ヶ月継続・過去5ヶ月以内の体験会受講者は対象外を再確認（一致）
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年12月20日",
+  checkedAt: "2026年12月21日",
   periodText: "2026年12月31日まで",
   endsAt: "2026-12-31T23:59:59+09:00",
   detail:
@@ -481,8 +488,9 @@ export const RINTOSULL_START_CAMPAIGN = {
  * - 2026年12月13日：料金ページの料金画像5枚（同じファイル名・Last-Modified は2025年のまま）で月2回 20,000円・月4回 33,000円・月6回 47,000円・
  *   月8回 53,000円・通い放題 66,000円（いずれも税込み）と1回あたりの額、本文「体験受付中！ 30分 3,000円」を再確認し一致。/stores/ の16店舗も同じ。
  */
+// 2026-12-21: 料金ページの料金画像5枚（同じファイル名・Last-Modified は2025年のまま）と「体験受付中！ 30分 3,000円」を再確認（一致）。/stores/ の16店舗も同じ
 export const CELESTIA_PRICES = {
-  checkedAt: "2026年12月13日",
+  checkedAt: "2026年12月21日",
   source: "https://celes-pilates.jp/price/",
   m2: 20000,
   m4: 33000,
@@ -604,9 +612,9 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
   "bdc": {
     style: "マシンピラティス", format: "グループ＋プライベート", gender: "男女可",
     // 2026-12-13: 月3回12,375円は二子玉川・池袋・吉祥寺・大宮の4スタジオのタブに掲載（11/17 お知らせ「大宮店に月3回プランが新登場」）
-    monthly: "グループ 月4回16,280円／月6回23,100円／月8回29,260円、プライベート 月1回11,000円／月2回20,900円（税込・全店共通。一部店舗は月3回12,375円もあり・2026年12月13日確認）",
-    joinFee: "入会金11,000円・事務手数料2,200円（税込・2026年12月13日確認）",
-    monthlyExtra: "施設維持費 770円／月（税込・2026年12月13日確認）",
+    monthly: "グループ 月4回16,280円／月6回23,100円／月8回29,260円、プライベート 月1回11,000円／月2回20,900円（税込・全店共通。一部店舗は月3回12,375円もあり・2026年12月21日確認）",
+    joinFee: "入会金11,000円・事務手数料2,200円（税込・2026年12月21日確認）",
+    monthlyExtra: "施設維持費 770円／月（税込・2026年12月21日確認）",
     trial: `グループレッスンの体験は${BDC_TRIAL.groupMinutes}分 通常${BDC_TRIAL.groupFee}（公式トップ・各スタジオページの記載）。${isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン期間中は${BDC_TRIAL_CAMPAIGN.fee}（${BDC_TRIAL_CAMPAIGN.conditionText}）。` : ""}プライベートレッスンの体験は${BDC_TRIAL.privateMinutes}分 ${BDC_TRIAL.privateFee}（公式「プライベートレッスン」ページ・恵比寿・二子玉川スタジオのページの記載。大宮スタジオのページは${BDC_TRIAL.privateFeeOmiya}）（${BDC_TRIAL.checkedAt}確認）`,
     source: "https://bdcpilates.com/#pilates_plan",
     // 公式料金プラン欄 2026年10月28日確認
@@ -615,7 +623,8 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     // 2026-11-28: 体験欄を訂正（グループ体験の通常料金 3,700円（税込4,070円）が公式トップ・各スタジオページのキャンペーン画像 alt に記載）
     // 2026-12-05: 公式トップの料金プラン欄でグループ月4/6/8回・プライベート月1/2回・追加レッスン・入会金・事務手数料・施設維持費を再照合（一致）
     // 2026-12-13: 公式トップの料金プラン欄（全8スタジオのタブ）でグループ月3/4/6/8回・プライベート月1/2回・追加レッスン・入会金・事務手数料・施設維持費を再照合（一致）
-    checkedAt: `月額 2026年12月13日・体験 ${BDC_TRIAL.checkedAt}`,
+    // 2026-12-21: 公式トップの料金プラン欄（全8スタジオのタブ）でグループ月3/4/6/8回・プライベート月1/2回・追加レッスン・入会金・事務手数料・施設維持費を再照合（一致）
+    checkedAt: `月額 2026年12月21日・体験 ${BDC_TRIAL.checkedAt}`,
   },
   "pilates-mirror": {
     style: "マシンピラティス（天井の鏡・30分レッスン）", format: "グループ＋パーソナル", gender: "女性専用（18歳以上）",
@@ -668,7 +677,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     monthlyShort: "月2回 17,300円〜（税込・50分プライベート）",
     // 2026-12-08: 公式「コース・料金【ピラティス】」で50分/75分の全6金額・回数券・体験5,500円・入会金等33,000円・指名料550円を再照合（一致）
     // 2026-12-12: 同じ項目（17,300/33,000/47,100/22,800円・回数券9,050/11,800円・体験5,500円→当日入会0円・33,000円・550円）を再照合（一致）
-    checkedAt: "2026年12月12日",
+    // 2026-12-21: 同じ項目と75分の44,000/63,600円を再照合（一致）
+    checkedAt: "2026年12月21日",
     source: "https://mermake.co.jp/menu-pilates/",
   },
   "brest": {
@@ -687,7 +697,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     // 2026-12-05: 川崎店ページの料金表 alt 8,580/10,780/12,980円・施設利用料2,200円・4ヶ月目から運営管理費480円を再照合（一致）
     // 2026-12-08: 同じ項目を再照合（一致）。料金表の見出しは「永久割引価格」、料金画像は取り消し線の通常価格（税込9,680円ほか）と併記
     // 2026-12-12: 川崎・四条河原町・西院の店舗ページで料金表 alt 8,580/10,780/12,980円・施設利用料2,200円・4ヶ月目から運営管理費480円を再照合（一致）
-    checkedAt: "2026年12月12日",
+    // 2026-12-21: 公式店舗一覧の全104店舗ページで料金表 税込8,580/10,780/12,980円・施設利用料 税込2,200円・4ヶ月目から運営管理費480円・途中解約25,960円を再照合（全店一致）
+    checkedAt: "2026年12月21日",
     source: "https://urbanclassic.jp/pilates-studio/kawasaki/",
   },
 };
@@ -725,7 +736,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   // 川崎店ページの料金表画像の alt「7,800円（税込8,580円）」・本文「入会時のみ、施設利用料として…税込2,200円」。運営管理費は UC_ADMIN_FEE（11/21 に「4ヶ月目の月会費より」へ変更を確認）
   { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 8580, plan: "マンスリー4", style: "マシンのサーキット形式・予約不要", note: "全店共通", kind: "group",
     monthlyExtraYen: UC_ADMIN_FEE.yen, monthlyExtraNote: `運営管理費 月${fmtYen(UC_ADMIN_FEE.yen)}（${UC_ADMIN_FEE.startMonth}か月目の月会費から）`, joinNote: "入会時の施設利用料 2,200円",
-    checkedAt: "2026年12月12日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+    checkedAt: "2026年12月21日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「マンスリー4・フルタイム 月会費 8,800円(税込)~10,800円(税込) 店舗によって料金が異なります」「運営管理費として毎月680円」「施設使用料2,500円」
   { slug: "rintosull", name: "Rintosull", yen: RIN.m4.min, plan: "マンスリー4・フルタイム", style: "マシンのグループ", note: `店舗により${fmtYen(RIN.m4.max)}まで`, kind: "group",
     monthlyExtraYen: RIN.adminFee, monthlyExtraNote: `運営管理費 月${fmtYen(RIN.adminFee)}`, joinNote: `入会時の施設使用料 ${fmtYen(RIN.facilityFee)}、入会金 ${fmtYen(RIN.joinFee)}・登録金 ${fmtYen(RIN.registrationFee)}（体験当日の入会やキャンペーンでの入会では入会金・登録金は不要・12/13確認）`,
@@ -749,13 +760,13 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
     checkedAt: THE_SILK_PRICES.checkedAt, source: THE_SILK_PRICES.source },
   { slug: "bdc", name: "BDC PILATES", yen: 16280, plan: "グループ 月4回", style: "マシンのグループ", kind: "group",
     monthlyExtraYen: 770, monthlyExtraNote: "施設維持費 月770円", joinNote: "入会金 11,000円＋事務手数料 2,200円",
-    checkedAt: "2026年12月13日", source: "https://bdcpilates.com/#pilates_plan" },
+    checkedAt: "2026年12月21日", source: "https://bdcpilates.com/#pilates_plan" },
   { slug: "brest", name: "BREST PILATES & BODYMAKE", yen: 20680, plan: "デイタイムM4", style: "パーソナル", note: "東京の店舗・平日12:30〜17:00", kind: "personal",
     checkedAt: "2026年12月16日", source: "https://brest-gym.jp/studio/daikanyama/" },
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
-    checkedAt: "2026年12月12日", source: "https://mermake.co.jp/menu-pilates/" },
+    checkedAt: "2026年12月21日", source: "https://mermake.co.jp/menu-pilates/" },
 ];
 
 /**
@@ -780,7 +791,7 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月16日（ピラティスK・BREST・Rintosull）・the SILK は12月14日・CLUB PILATES・BDC・Celestia・zen place は12月13日・URBAN CLASSIC・メルメイクは12月12日・ピラティスミラーは12月17日`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月21日（URBAN CLASSIC・メルメイク・BDC・Celestia・zen place）・ピラティスK・BREST・Rintosull は12月16日・the SILK は12月14日・CLUB PILATES は12月13日・ピラティスミラーは12月17日`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
@@ -802,7 +813,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 2026-11-27: 公式で再照合（一致）。川崎店ページ「無料体験予約はこちら」
   // 2026-12-08: 川崎店ページ「無料体験予約はこちら」・体験会バナー「参加費¥0」（一致）
   // 2026-12-12: 川崎・四条河原町・西院の店舗ページ「無料体験予約はこちら」・体験会バナー（banner_trial_taiken_pc.png）「参加費¥0」（一致）
-  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", minYen: 0, text: "無料体験", checkedAt: "2026年12月12日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", minYen: 0, text: "無料体験", checkedAt: "2026年12月21日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 2026-11-12: 公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ「体験（お一人様１回まで）0円」（10/30 時点は 1回 2,200円）
   // 2026-11-20: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・青葉台／阿佐ヶ谷の店舗ページ「体験（お１人様１回まで）0 円」（一致。2,200円の記載は店舗ページのコメントアウト内のみ）
   // 2026-11-27: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お１人様１回まで）0 円」（一致。2,200円は店舗ページのコメントアウト内のみ）
@@ -821,7 +832,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-12-12: 公式「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（一致）
-  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年12月12日", source: "https://mermake.co.jp/menu-pilates/" },
+  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年12月21日", source: "https://mermake.co.jp/menu-pilates/" },
   // グループの体験料金：トップ・FAQ・初めての方へ・グループレッスン・全8スタジオのページに記載なし（2026年10月30日確認）。
   // プライベート体験：/private_lessons「プライベート体験レッスン(60分)：10,000円(税込 11,000円)」、
   //   恵比寿・二子玉川「プライベートレッスンは10,000円 (税込11,000円)で体験いただけます」、大宮「9,000円 (税込9,900円)」。
@@ -892,7 +903,7 @@ export const UNLIMITED_GROUP_LOWEST: UnlimitedPlan[] = [
   { slug: "rintosull", name: "Rintosull", yen: RIN.light.min, plan: "ライト・フルタイム", note: `Rintosull 2店舗・1日1回まで。店舗により${fmtYen(RIN.light.max)}まで`, checkedAt: RIN.checkedAt, source: "https://rintosull.jp/price/" },
   // 川崎店ページの料金表画像の alt「レギュラー 11,800円（税込12,980円） 通い放題 ※１日１回まで」
   // 2026-12-07: 川崎店ページの料金表で再照合（一致）。画像 alt は「11,800円（税込12,980円）」、表の本文に「レギュラー 通い放題 ※１日１回まで」
-  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年12月12日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
+  { slug: "urban-classic", name: "URBAN CLASSIC PILATES", yen: 12980, plan: "レギュラー", note: "1日1回まで・全店共通", checkedAt: "2026年12月21日", source: "https://urbanclassic.jp/pilates-studio/kawasaki/" },
   // 料金ページ「フリー マットグループ無制限 グレード01 16,940円／グレード02 14,960円（税込）」
   { slug: "zenplace", name: "zen place pilates", yen: ZP.matFree.g2, plan: "マットグループ フリー", note: `マットのグループ。グレード01のスタジオは${fmtYen(ZP.matFree.g1)}`, checkedAt: ZP.checkedAt, source: ZP.source },
   // BRAND_FACTS club-pilates の店舗ページ確認値（通い放題 17,490円〜40,590円）
