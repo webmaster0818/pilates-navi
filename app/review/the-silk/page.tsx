@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BrandAreaLinks from "@/components/BrandAreaLinks";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
-import { THE_SILK_PRICES as SILK, THE_SILK_JOIN_CAMPAIGN as SILK_CP, isCampaignActive, fmtYen } from "@/data-brand-facts";
+import { THE_SILK_PRICES as SILK, THE_SILK_JOIN_CAMPAIGN as SILK_CP, THE_SILK_STORES as ST, THE_SILK_PERSONAL_TRIAL_TEXT, isCampaignActive, fmtYen } from "@/data-brand-facts";
 
 /** 体験当日入会の特典を載せるか（静的書き出しのためビルド時判定。期限後のビルドで記載が消える） */
 const silkCampaignOn = isCampaignActive(SILK_CP);
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "the SILKの料金プランは？", a: `公式料金ページ（${SILK.checkedAt}確認）では、月3回のLight 3が月額${silkRange(SILK.light3)}、月4回のStandard 4が月額${silkRange(SILK.standard4)}、毎日1レッスンまで受講できるFullが月額${silkRange(SILK.full)}です（店舗エリアA/Bで金額が異なります。別途、施設利用料が月${fmtYen(SILK.facilityFee)}かかります）。キャンペーン適用後の金額は時期により変わるため、申し込み前に公式サイトにて最新情報をご確認ください。` },
-  { q: "the SILKの口コミ・評判は良い？", a: "「音楽と照明の空間演出が魅力的で通うのが楽しい」「全店駅チカで仕事帰りに寄りやすい」といった声が見られる一方、「店舗数が少なく通える人が限られる」「男性は利用できない」という指摘もあります。評価は受講者の目的や住むエリアによって異なります。" },
-  { q: "体験レッスンはありますか？料金は？", a: "はい、入会前に体験レッスンを受けられます。グループレッスンの体験は0円と公式サイトの予約ボタンに表記されています（「¥0体験」「無料体験予約」・2026年12月14日確認）。パーソナル体験の料金は公式サイトに記載がありません。体験は1回限りです。" + (silkCampaignOn ? `公式トップページでは、体験当日に入会した方限定の入会特典（${SILK_CP.detail}。キャンペーン期間は${SILK_CP.periodText}）が案内されています（${SILK_CP.checkedAt}確認）。適用条件は申し込み前に公式サイトでご確認ください。` : "体験当日入会の特典はキャンペーン期間ごとに変わるため、申し込み前に公式サイトでご確認ください。") },
+  { q: "the SILKの口コミ・評判は良い？", a: "「音楽と照明の空間演出が魅力的で通うのが楽しい」「全店駅チカで仕事帰りに寄りやすい」といった声が見られます。一方で、店舗は" + `${ST.regionText}の${ST.total}店舗（公式の店舗一覧・${ST.checkedAt}確認）のため、それ以外の地域では通いにくく、女性専用のため男性は利用できません。評価は受講者の目的や住むエリアによって異なります。` },
+  { q: "体験レッスンはありますか？料金は？", a: "はい、入会前に体験レッスンを受けられます。グループレッスンの体験は0円と公式サイトの予約ボタンに表記されています（「¥0体験」「無料体験予約」・2026年12月22日確認）。" + `${THE_SILK_PERSONAL_TRIAL_TEXT}（${ST.checkedAt}確認）。体験は1回限りです。` + (silkCampaignOn ? `公式トップページでは、体験当日に入会した方限定の入会特典（${SILK_CP.detail}。キャンペーン期間は${SILK_CP.periodText}）が案内されています（${SILK_CP.checkedAt}確認）。適用条件は申し込み前に公式サイトでご確認ください。` : "体験当日入会の特典はキャンペーン期間ごとに変わるため、申し込み前に公式サイトでご確認ください。") },
   { q: "男性は利用できますか？", a: "いいえ、the SILKは女性専用スタジオです。男性の利用はできません。" },
   { q: "駅からどのくらいの距離ですか？", a: "公式サイトでは、全店舗が最寄り駅から徒歩圏内にあると案内されています。具体的な所在地・最寄り駅は店舗により異なるため、公式サイトの店舗一覧でご確認ください。" },
   { q: "音楽や照明の演出について教えてください。", a: "レッスンに合わせた音楽と照明の演出があり、暗めの照明で自分の動きに集中しやすい空間が特徴とされています。具体的な演出内容は店舗・プログラムで異なります。" },
@@ -47,7 +47,7 @@ const goodPoints = [
 ];
 
 const concernPoints = [
-  "店舗数が少なく、通えるエリアが限られる点",
+  `店舗が${ST.regionText}の${ST.total}店舗（${ST.checkedAt}・公式の店舗一覧）で、通えるエリアが限られる点`,
   "男性は利用できない点（女性専用）",
   "演出よりも集中して運動したい方には合わない場合がある点",
   "人気店舗・時間帯は予約が埋まりやすい場合がある点",
@@ -57,8 +57,8 @@ const prices = [
   { plan: "Light 3（月3回）", price: `月額 ${silkRange(SILK.light3)}`, note: `店舗エリア（A/B）により金額が異なります。${SILK.checkedAt}に公式サイトで確認しました。` },
   { plan: "Standard 4（月4回）", price: `月額 ${silkRange(SILK.standard4)}`, note: `店舗エリア（A/B）により金額が異なります。${SILK.checkedAt}に公式サイトで確認しました。` },
   { plan: "Full（毎日1レッスンまで）", price: `月額 ${silkRange(SILK.full)}`, note: `毎日1回までグループレッスンを受講できます。平日（月〜金）15時までに開始するレッスンに限るFull (Day)は${silkRange(SILK.fullDay)}です。別途、施設利用料が月${fmtYen(SILK.facilityFee)}かかります。` },
-  { plan: "プライベートレッスン（パーソナル）", price: "月2回 22,000円／月3回 29,700円／月4回 37,400円／月6回 56,100円（税込）", note: "公式料金ページの Private 2・3・4・6 の月額です（2026年12月14日確認）。公式のパーソナルピラティスのページには、対応店舗として広尾・恵比寿・二子玉川・銀座一丁目・藤沢・銀座さくら通り・横浜パーソナルの7店舗が掲載されています。" },
-  { plan: "体験レッスン", price: "グループ体験 0円（パーソナルは公式に記載なし）", note: "公式サイトの予約ボタンの表記にもとづきます（2026年12月14日確認）。" + (silkCampaignOn ? `体験当日に入会した方限定の入会特典は、公式トップページにキャンペーン期間（${SILK_CP.periodText}）とともに掲載されています（${SILK_CP.checkedAt}確認）。` : "体験当日入会の特典はキャンペーン期間ごとに変わるため、申し込み時に公式サイトでご確認ください。") },
+  { plan: "プライベートレッスン（パーソナル）", price: "月2回 22,000円／月3回 29,700円／月4回 37,400円／月6回 56,100円（税込）", note: "公式料金ページの Private 2・3・4・6 の月額です（2026年12月22日確認）。" + `公式の店舗ページにパーソナルレッスンの料金が掲載されているのは、パーソナル専門の${ST.personalOnlyText}と、グループ併設の${ST.personalBothText}の計${ST.personalStores}店舗です（${ST.checkedAt}確認）。` },
+  { plan: "体験レッスン", price: "グループ体験 0円／パーソナル専門店の体験 2,000円（税込・期間限定）", note: `公式サイトの予約ボタンと店舗ページの表記にもとづきます（${ST.checkedAt}確認）。グループ併設の${ST.personalBothText}のパーソナル体験は、店舗ページに金額の記載がありません。` + (silkCampaignOn ? `体験当日に入会した方限定の入会特典は、公式トップページにキャンペーン期間（${SILK_CP.periodText}）とともに掲載されています（${SILK_CP.checkedAt}確認）。` : "体験当日入会の特典はキャンペーン期間ごとに変わるため、申し込み時に公式サイトでご確認ください。") },
 ];
 
 export default function TheSilkReview() {
@@ -91,7 +91,7 @@ export default function TheSilkReview() {
           <div className="bg-violet-50 border-l-4 border-[#7C3AED] rounded-r-xl p-6">
             <h2 className="text-lg font-bold text-gray-900 mb-3">the SILKの概要と向いている方</h2>
             <p className="text-sm text-gray-700 leading-relaxed">
-              the SILKは、<strong>音楽と照明による空間演出</strong>と<strong>駅から近い立地</strong>を特徴とする<strong>女性専用</strong>のマシンピラティススタジオです。料金は<strong>月3回{fmtYen(SILK.light3.b)}〜・毎日1レッスンまでのFull {fmtYen(SILK.full.b)}〜（{SILK.checkedAt}公式サイト確認・店舗エリアにより変動）</strong>です。空間演出によって運動の意欲を保ちたい女性や、仕事帰りに無理なく通いたい女性に向いています。一方で、店舗数が限られるため通えるエリアが限定され、男性は利用できません。通える範囲に店舗がある方には、体験レッスンで雰囲気を確認することをおすすめします。
+              the SILKは、<strong>音楽と照明による空間演出</strong>と<strong>駅から近い立地</strong>を特徴とする<strong>女性専用</strong>のマシンピラティススタジオです。料金は<strong>月3回{fmtYen(SILK.light3.b)}〜・毎日1レッスンまでのFull {fmtYen(SILK.full.b)}〜（{SILK.checkedAt}公式サイト確認・店舗エリアにより変動）</strong>です。空間演出によって運動の意欲を保ちたい女性や、仕事帰りに無理なく通いたい女性に向いています。一方で、店舗は{ST.regionText}の{ST.total}店舗のため通えるエリアが限定され、男性は利用できません。通える範囲に店舗がある方には、体験レッスンで雰囲気を確認することをおすすめします。
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-gray-700">
               <li className="flex items-start gap-2"><span className="text-[#7C3AED] font-bold">◎</span>通うこと自体を楽しみたい女性／仕事帰りに駅近くで通いたい方</li>
@@ -113,11 +113,11 @@ export default function TheSilkReview() {
                 {[
                   ["スタジオ名", "the SILK（ザ・シルク）"],
                   ["月額料金", `月額${fmtYen(SILK.light3.b)}〜（月3回・エリアB／${SILK.checkedAt}公式サイト確認）`],
-                  ["店舗", "都市部中心に展開（全店舗が駅近と案内）※最新情報は公式サイト参照"],
+                  ["店舗", `${ST.total}店舗（${ST.regionText}。公式の店舗一覧・${ST.checkedAt}確認）`],
                   ["レッスン形式", "マシングループレッスン"],
                   ["対象", "女性専用"],
                   ["特徴", "音楽と照明による空間演出、駅近の立地"],
-                  ["体験レッスン", "あり（グループ体験は0円・2026年12月14日公式確認）"],
+                  ["体験レッスン", `あり（グループ体験は0円、パーソナル専門店は期間限定2,000円・${ST.checkedAt}公式確認）`],
                 ].map(([label, value]) => (
                   <tr key={label} className="border-b border-gray-100 last:border-0">
                     <th className="bg-[#F5F3FF] text-left px-4 py-3 font-medium text-gray-700 w-1/3">{label}</th>
@@ -239,7 +239,7 @@ export default function TheSilkReview() {
               同じ女性専用のピラティスKと比べると、the SILKは空間演出と駅近の利便性に特徴があります。ピラティスKがボディメイクに特化したプログラム構成を強みとするのに対し、the SILKは通うこと自体を楽しめる空間づくりに重点を置いています。zen place pilatesの手頃な料金やCLUB PILATESの体系的カリキュラムとは方向性が異なるため、感覚的な満足度や継続のしやすさを重視する女性に向いています。
             </p>
             <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-              編集部では、the SILKを「従来のピラティスに単調さを感じる方」や「運動の意欲を保つことが難しい方」に適したスタジオと評価しています。全店舗が駅近と案内されている点も、仕事帰りに通いたい女性にとっての利点です。一方で、店舗数の少なさと女性専用である点は明確な制約のため、対象エリアにお住まいの女性かどうかが選択の判断材料になります。
+              編集部では、the SILKを「従来のピラティスに単調さを感じる方」や「運動の意欲を保つことが難しい方」に適したスタジオと評価しています。全店舗が駅近と案内されている点も、仕事帰りに通いたい女性にとっての利点です。一方で、店舗のある地域が限られることと女性専用である点は明確な制約のため、対象エリアにお住まいの女性かどうかが選択の判断材料になります。
             </p>
           </div>
         </div>
@@ -261,7 +261,7 @@ export default function TheSilkReview() {
             <div className="bg-red-50 rounded-xl p-6">
               <h3 className="font-bold text-red-800 mb-3">デメリット</h3>
               <ul className="space-y-2 text-sm text-gray-700">
-                <li className="flex items-start gap-2"><span className="text-red-400">&#8211;</span>店舗数が少ない点</li>
+                <li className="flex items-start gap-2"><span className="text-red-400">&#8211;</span>店舗のある地域が限られる点</li>
                 <li className="flex items-start gap-2"><span className="text-red-400">&#8211;</span>男性は利用不可</li>
                 <li className="flex items-start gap-2"><span className="text-red-400">&#8211;</span>人気枠は予約が取りにくい場合あり</li>
               </ul>
@@ -350,7 +350,7 @@ export default function TheSilkReview() {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年6月</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月22日</p>
           <BrandAreaLinks slug="the-silk" />
         </div>
       </section>

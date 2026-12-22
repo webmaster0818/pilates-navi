@@ -345,7 +345,7 @@ export default function ClubPilatesReview() {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年6月</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月22日</p>
           <BrandAreaLinks slug="club-pilates" />
         </div>
       </section>

@@ -88,7 +88,7 @@ const studios = [
     monthlyFee: monthlyShortOf("the-silk"),
     features: ["女性専用スタジオ", "全店が駅近の立地", "音楽と照明による空間演出", "マシンピラティス専門"],
     pros: ["駅から近く通いやすい立地", "意欲を保ちやすい空間演出", "女性専用で集中しやすい環境"],
-    cons: ["店舗数が少ない点", "男性は利用不可"],
+    cons: ["店舗が東京・神奈川・埼玉・千葉・大阪に限られる点", "男性は利用不可"],
     recommend: "レッスンに集中できる空間を求める方におすすめです。",
     slug: "the-silk", reviewPath: "/review/the-silk/", url: "https://the-silk.co.jp/",
   },

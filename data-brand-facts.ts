@@ -111,8 +111,9 @@ export const BDC_TRIAL = {
 // 2026-12-17: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り4〜8名）・画像 alt の通常4,070円→1,100円を再確認（一致）
 // 2026-12-20: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円・当日入会の4大特典を再確認（一致）
 // 2026-12-21: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円を再確認（一致）
+// 2026-12-22: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円を再確認（一致・前倒し終了なし）
 export const BDC_TRIAL_CAMPAIGN = {
-  checkedAt: "2026年12月21日",
+  checkedAt: "2026年12月22日",
   source: "https://bdcpilates.com/",
   fee: "1,000円（税込1,100円）",
   /** 一覧・本文に添える条件（括弧の入れ子を避けるため「・」で区切る） */
@@ -130,7 +131,8 @@ export const THE_SILK_PRICES = {
   // 2026-11-27 に公式料金ページで全8金額と施設利用料を再照合（一致）
   // 2026-12-08 に公式料金ページで全8金額・施設利用料700円・エリアA利用時550円を再照合（一致）
   // 2026-12-14 に公式料金ページで全8金額・施設利用料700円・エリアA利用時550円・Private 2/3/4/6 を再照合（一致）
-  checkedAt: "2026年12月14日",
+  // 2026-12-22 に同じ項目を公式料金ページで再照合（一致）
+  checkedAt: "2026年12月22日",
   source: "https://the-silk.co.jp/price/",
   light3: { a: 13280, b: 12280 },
   standard4: { a: 15280, b: 14370 },
@@ -155,6 +157,28 @@ export const THE_SILK_JOIN_CAMPAIGN = {
   endsAt: "2026-11-30T23:59:59+09:00",
   detail: "グループレッスンは月会費 最大3か月50%OFF（Standard 4・Full・Full (Day)が対象、Light 3は対象外。50%OFFの月数は継続契約の期間により1〜3か月）、入会金 通常10,000円→0円、登録手数料 通常1,000円→0円など",
 };
+
+/**
+ * the SILK の店舗とパーソナル体験（公式の店舗一覧 https://the-silk.co.jp/studios/ と全47店舗ページ・2026年12月22日確認）。
+ * 店舗：東京32・神奈川4・埼玉3・千葉5・大阪3。
+ * グループの初回体験は41店舗で「期間限定 ¥0（税込）」。パーソナル専門の6店舗（恵比寿・銀座一丁目さくら通り・目黒パーソナル・新宿パーソナル・
+ * 横浜パーソナル・なんばCITYパーソナル）は「期間限定 ¥2,000（税込） 50分の初回体験レッスン」。通常料金の記載はなし。
+ * 広尾・二子玉川・銀座一丁目・藤沢はグループとパーソナル（Private 2〜6）の併設で、パーソナル体験の金額は店舗ページに記載なし。
+ */
+export const THE_SILK_STORES = {
+  checkedAt: "2026年12月22日",
+  source: "https://the-silk.co.jp/studios/",
+  total: 47,
+  regionText: "東京・神奈川・埼玉・千葉・大阪",
+  groupStores: 41,
+  personalOnly: 6,
+  personalStores: 10,
+  personalOnlyText: "恵比寿・銀座一丁目さくら通り・目黒パーソナル・新宿パーソナル・横浜パーソナル・なんばCITYパーソナル",
+  personalBothText: "広尾・二子玉川・銀座一丁目・藤沢",
+  personalTrialYen: 2000,
+};
+/** 「パーソナル専門の6店舗（…）の初回体験は期間限定で2,000円（税込）」 */
+export const THE_SILK_PERSONAL_TRIAL_TEXT = `パーソナル専門の${THE_SILK_STORES.personalOnly}店舗（${THE_SILK_STORES.personalOnlyText}）の店舗ページには、50分の初回体験が期間限定で${THE_SILK_STORES.personalTrialYen.toLocaleString("ja-JP")}円（税込）と記載されています`;
 
 /** キャンペーンが掲載期限内か（ビルド時に判定） */
 export const isCampaignActive = (c: { endsAt: string }, now: Date = new Date()) =>
@@ -258,10 +282,12 @@ const ZP = ZENPLACE_PRICES;
 //   月会費プランの掲載は87件（江の島は料金プラン欄なし、赤坂薬院は体験・入会金のみ）。範囲・最多額（13,090円 44店舗／24,090円 39店舗／37,290円 39店舗）・
 //   3プランとも最多額の組み合わせ38店舗（吉祥寺ほか）・下記13店舗の額はすべて12/2と同額。入会金5,500円と「30分の体験レッスン 無料」は88件、
 //   事務手数料2,200円（税込）の記載は87件中57件。草加トーブイコートは月4回11,990円・月8回21,890円・通い放題36,190円（範囲内）。公式トップ「30分間の無料体験クラス」も一致。
-/** 2026年12月13日に照合した店舗ページの件数（pagesWithPrice＝月会費プランの掲載があった件数） */
+// 2026-12-22：公式スタジオ一覧の89ページを全件照合。月会費プランの掲載87件（江の島・赤坂薬院を除く）・範囲・最多額（44／39／39店舗）・組み合わせ38店舗・
+//   下記13店舗の額・入会金5,500円と「30分の体験レッスン 無料」88件・事務手数料2,200円（税込）57件・トップ「30分間の無料体験クラス」がすべて12/13と一致
+/** 2026年12月22日に照合した店舗ページの件数（pagesWithPrice＝月会費プランの掲載があった件数） */
 const CP_PAGES = { total: 89, withPrice: 87 };
 export const CLUBPILATES_PRICES = {
-  checkedAt: "2026年12月13日",
+  checkedAt: "2026年12月22日",
   /** checkedAt に照合した店舗ページの件数（料金プラン欄があった件数） */
   checkedCount: `${CP_PAGES.total}件中${CP_PAGES.withPrice}件`,
   pagesTotal: CP_PAGES.total,
@@ -286,13 +312,13 @@ export const CLUBPILATES_PRICES = {
   // 2026-12-02: 公式トップ・/about/・/classes/ で同表記を再確認（一致）
   // 2026-12-09: 公式トップ「30分間の無料体験クラスを開催しております」を再確認（一致）
   // 2026-12-13: 公式トップ「30分間の無料体験クラスを開催しております」を再確認（一致）
-  officialTrialCheckedAt: "2026年12月13日",
-  trialFeesCheckedAt: "2026年12月13日",
+  officialTrialCheckedAt: "2026年12月22日",
+  trialFeesCheckedAt: "2026年12月22日",
   /** storeTrial を店舗ページ（西院・烏丸御池）で確認した日（BRAND_FACTS の体験欄の表示） */
   // 2026-12-02: 店舗ページ88件中87件（江の島以外）で「30分の体験レッスン 無料」を確認
   // 2026-12-09: 西院・烏丸御池の店舗ページ「はじめての方 30分の体験レッスン 無料」を再確認（一致）
   // 2026-12-13: 店舗ページ89件中88件（江の島以外）で「30分の体験レッスン 無料」を確認（西院・烏丸御池を含む）
-  storeTrialCheckedAt: "2026年12月13日",
+  storeTrialCheckedAt: "2026年12月22日",
   /**
    * 当日入会限定キャンペーンの掲載状況（各店舗ページ「お得なキャンペーン開催中！」欄に当日入会の条件があるもの）。
    * - 2026年10月31日：公式のスタジオページ88件を確認し、35件に掲載
@@ -302,8 +328,10 @@ export const CLUBPILATES_PRICES = {
    *   三軒茶屋・セルバテラス泉中央・豊洲・恵比寿ガーデンプレイス・横浜。
    *   キャンペーン欄はあるが当日入会の条件がない店舗は13件（有明ガーデンは「12月中に入会」、白島・香椎浜は先着順など）、欄が無い店舗は45件（江の島・町屋を含む）。
    *   Instagram 埋め込み投稿（福井・西宮北口の12月入会キャンペーン告知など）は数えていない。
+   * - 2026年12月22日：公式スタジオ一覧の89ページを全件確認し、28件に掲載。12/3 から武蔵小金井（「12月末までにご契約の方」に変更）と
+   *   恵比寿ガーデンプレイス（キャンペーン欄なし）が外れた
    */
-  sameDayCampaign: { checkedAt: "2026年12月3日", pages: 88, count: 30 },
+  sameDayCampaign: { checkedAt: "2026年12月22日", pages: 89, count: 28 },
   /**
    * 公式「クラブピラティスについて」（https://clubpilates.co.jp/about/）・クラス内容（/classes/）の記載。2026年11月24日確認。
    * 「初級から上級まで4段階のレベル」「8種類のクラス」「どのクラスも最大12名のグループレッスン」「インストラクターは、全員が認定資格を取得」
@@ -460,8 +488,9 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
 // 2026-12-20: 料金ページ・公式トップ・京都四条烏丸・京都駅前・金沢増泉の店舗ページで「キャンペーン期間：12月末まで」・［16,800円/月］→［2,980円/月］・
 //   3ヶ月目にまとめて8,940円・運営管理費680円・施設使用料2,500円を再確認（一致）。確認日を12月20日に更新。
 // 2026-12-21: 料金ページで「キャンペーン期間：12月末まで」・［16,800円/月］→［2,980円/月］・3ヶ月目にまとめて8,940円・運営管理費680円・12ヶ月継続・過去5ヶ月以内の体験会受講者は対象外を再確認（一致）
+// 2026-12-22: 料金ページ・公式トップで同じ内容を再確認（一致・前倒し終了なし）
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年12月21日",
+  checkedAt: "2026年12月22日",
   periodText: "2026年12月31日まで",
   endsAt: "2026-12-31T23:59:59+09:00",
   detail:
@@ -522,9 +551,11 @@ const RIN = RINTOSULL_PRICES;
  * 2026年12月16日：料金ページ・銀座店ページの割引プラン画像に START VALUE PLAN・START VALUEずっ得PLAN が再び掲載（8枚）。月4/月8/プレミアム・施設維持費・
  *   初期費用・スタジオ一覧176（K_smart 3）を再照合（一致）。
  *   中目黒店はスタジオ一覧・店舗ページで「男女兼用」（他店は女性専用）→「男性は利用不可」の記載を是正。トップの「※一部店舗は除く」はコメントアウトされ非表示、全176カードが「体験 ¥0」のため但し書きを外す。
+ * 2026年12月22日：料金ページで月4・月8・プレミアム・施設維持費 ¥825（23区の注記同文）・初期費用 ¥13,530（入会金 ¥5,500）・割引プラン画像8枚、
+ *   スタジオ一覧176（K_smart 3・全カード 体験¥0・男女兼用は中目黒店のみ）、トップ「¥0から体験可能」を再照合（一致）。
  */
 export const PILATES_K_PRICES = {
-  checkedAt: "2026年12月16日",
+  checkedAt: "2026年12月22日",
   source: "https://pilates-k.jp/price",
   monthly4: "11,220円〜13,420円",
   monthly8: "15,070円〜16,170円",
@@ -584,16 +615,17 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     // 2026-12-15: 特設ページ・トップ・ニュースとも Round3 を「12/1〜12/14」と記載し、特設ページは「12月14日までのキャンペーン期間を経て…6年目へ」と案内＝5周年キャンペーンは12/14で終了。
     //   5周年の後継の案内はトップ・ニュース・料金ページになし。一方、公式店舗ページ49件中41件の「キャンペーン」欄に画像 campaign_02_pc.jpg（Last-Modified 2025-03-07・「今だけ！」
     //   入会金 10,000円→0円・登録手数料 1,000円→0円・期間の記載なし）と「特典3～4は当日ご入会・3ヶ月継続の方限定」が12/15も掲載（例：川崎店）。5周年特設ページを出典にした書き方をやめ、店舗ページを出典に
-    joinFee: "通常10,000円＋登録手数料 通常1,000円（公式の店舗ページのキャンペーン欄の表記。料金ページには入会金の記載がありません）。体験当日に入会し3か月継続する方は各0円になる特典が、2026年12月15日時点で公式の店舗ページ（当サイトで確認した49ページ中41ページ。例：川崎店）に掲載されています（期間の記載なし）。なお、公式5周年特設ページのキャンペーン（Round1〜3）は2026年12月14日で終了しています（2026年12月15日確認）",
+    joinFee: "通常10,000円＋登録手数料 通常1,000円（公式の店舗ページのキャンペーン欄の表記。料金ページには入会金の記載がありません）。体験当日に入会し3か月継続する方は各0円になる特典が、2026年12月22日時点で公式の店舗ページ（全47店舗のうち、グループレッスンのある41店舗。例：川崎店）に掲載されています（期間の記載なし）。なお、公式5周年特設ページのキャンペーン（Round1〜3）は2026年12月14日で終了しています（2026年12月22日確認）",
     monthlyExtra: `施設利用料 ${fmtYen(THE_SILK_PRICES.facilityFee)}／月（エリアB会員がエリアA店舗を使う場合は1回550円）`,
-    trial: "グループレッスンの体験は0円（公式サイトの予約ボタンに「¥0体験」「無料体験予約」と表記）。パーソナル体験の料金は公式に記載なし（2026年12月14日確認）",
+    trial: `グループレッスンの体験は0円（公式サイトの予約ボタンに「¥0体験」「無料体験予約」と表記）。${THE_SILK_PERSONAL_TRIAL_TEXT}（${THE_SILK_STORES.checkedAt}確認）`,
+    // 2026-12-22 是正：パーソナル体験は「公式に記載なし」としていたが、パーソナル専門の6店舗の店舗ページに「期間限定 ¥2,000（税込）」の記載あり
     source: "https://the-silk.co.jp/price/",
     // 公式料金ページ「Light 3 月3回 エリアB ¥12,280（税込）」（THE_SILK_PRICES・別途施設利用料700円/月）
     monthlyShort: `月3回 ${fmtYen(THE_SILK_PRICES.light3.b)}〜（税込・エリアにより異なる）`,
     // 2026-11-27: 公式料金ページで4プラン×エリアA/Bの月会費・施設利用料700円・エリアA利用時550円、料金ページに入会金の記載がないこと、トップの「グループ：¥0体験」を再照合（一致）
     // 2026-12-08: 同じ項目を再照合（一致）。トップの予約ボタン alt「グループ：¥0体験」「パーソナル：手ぶら体験」（パーソナル体験の金額は記載なし）
-    // 2026-12-14: 同じ項目を再照合（一致）
-    checkedAt: "2026年12月14日",
+    // 2026-12-14・12-22: 同じ項目を再照合（一致）
+    checkedAt: "2026年12月22日",
   },
   "rintosull": {
     style: "マシンピラティス", format: "グループ", gender: "女性専用",
@@ -603,7 +635,7 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     joinFee: `入会金 ${fmtYen(RIN.joinFee)}＋マンスリーメンバー登録金 ${fmtYen(RIN.registrationFee)}（税込・体験当日の入会やキャンペーンでの入会では0円）、入会時の施設使用料 ${fmtYen(RIN.facilityFee)}（過去にLAVA・Rintosullへの入会歴がある方は0円）（公式料金ページ・店舗ページ・2026年12月16日確認）`,
     monthlyExtra: `運営管理費 ${fmtYen(RIN.adminFee)}／月`,
     // 2026-12-08: 公式料金ページから「LAVAコラボ店舗の体験料金はキャンペーン期間により異なる」旨の注記がなくなり、LAVA栄店内の栄店の店舗ページも「無料体験レッスン」「無料体験会」と記載
-    trial: `${RINTOSULL_TRIAL_TEXT}（公式料金ページ・2026年12月16日確認）`,
+    trial: `${RINTOSULL_TRIAL_TEXT}（公式料金ページ・2026年12月22日確認）`,
     source: "https://rintosull.jp/price/",
     // 2026-11-13: 公式料金ページで 4・フルタイム 8,800〜10,800円／ライト 10,800〜15,800円／プレミアム 16,800円（税込）を照合（一致）。11-27 にも同じ月額と運営管理費680円・入会金5,000円・登録金5,000円・施設使用料2,500円・無料体験会0円を再照合（一致）
     // 2026-12-13: 料金ページで3プランの月額・運営管理費・入会金・登録金・施設使用料・無料体験会0円、店舗ページの持ち物欄を再照合（一致）
@@ -688,7 +720,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     perVisit: "1回 税込6,380円",
     // 2026-12-05: 全16店舗ページの料金表 alt（東京3店 20,680/25,080/41,580/47,080円・他13店 22,880円・南茨木は料金表なし）と FAQ 6,380円を再照合（一致）
     // 2026-12-14: 同じ項目と施設利用料2,200円・3ヶ月目から運営管理費480円・営業時間・店舗一覧16店舗（綱島1月OPEN・市川2月OPEN・南茨木 COMING SOON）を再照合（一致）
-    checkedAt: "2026年12月16日",
+    // 2026-12-22: 同じ項目を全16店舗ページで再照合（一致）。綱島「2027年1月4日 OPEN」・市川「2027年2月1日 OPEN」の画像を確認
+    checkedAt: "2026年12月22日",
     source: "https://brest-gym.jp/studio/daikanyama/",
   },
   "urban-classic": {
@@ -762,7 +795,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
     monthlyExtraYen: 770, monthlyExtraNote: "施設維持費 月770円", joinNote: "入会金 11,000円＋事務手数料 2,200円",
     checkedAt: "2026年12月21日", source: "https://bdcpilates.com/#pilates_plan" },
   { slug: "brest", name: "BREST PILATES & BODYMAKE", yen: 20680, plan: "デイタイムM4", style: "パーソナル", note: "東京の店舗・平日12:30〜17:00", kind: "personal",
-    checkedAt: "2026年12月16日", source: "https://brest-gym.jp/studio/daikanyama/" },
+    checkedAt: "2026年12月22日", source: "https://brest-gym.jp/studio/daikanyama/" },
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
@@ -791,22 +824,22 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月21日（URBAN CLASSIC・メルメイク・BDC・Celestia・zen place）・ピラティスK・BREST・Rintosull は12月16日・the SILK は12月14日・CLUB PILATES は12月13日・ピラティスミラーは12月17日`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月22日（ピラティスK・the SILK・CLUB PILATES・BREST・Rintosull）・URBAN CLASSIC・メルメイク・BDC・Celestia・zen place は12月21日・ピラティスミラーは12月17日`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
   // 2026-11-27: 公式で再照合（一致）。料金ページ「¥ 0 から体験可能」
-  { slug: "pilates-k", name: "ピラティスK", minYen: 0, text: "0円から", checkedAt: "2026年12月16日", source: "https://pilates-k.jp/price" },
-  // トップページの予約ボタン画像 alt「グループ：¥0体験」（パーソナル体験の料金は記載なし）
+  { slug: "pilates-k", name: "ピラティスK", minYen: 0, text: "0円から", checkedAt: "2026年12月22日", source: "https://pilates-k.jp/price" },
+  // トップページの予約ボタン画像 alt「グループ：¥0体験」（パーソナル体験はパーソナル専門6店舗のページに期間限定2,000円・2026-12-22）
   // 2026-11-27: 公式で再照合（一致）。トップの予約ボタン画像 alt「グループ：¥0体験」
   // 2026-12-08: 公式で再照合（一致）
-  { slug: "the-silk", name: "the SILK", minYen: 0, text: "グループレッスン0円", scope: "グループレッスン", checkedAt: "2026年12月14日", source: "https://the-silk.co.jp/" },
+  { slug: "the-silk", name: "the SILK", minYen: 0, text: "グループレッスン0円", scope: "グループレッスン", checkedAt: "2026年12月22日", source: "https://the-silk.co.jp/" },
   // 料金ページ「無料体験会 0円」
   // 2026-11-27: 公式で再照合（一致）。料金ページ「無料体験会 0 円」
   // 2026-12-08: 料金ページ「無料体験会 0 円」は一致。LAVAコラボ店舗の体験料金が異なる旨の注記は料金ページになくなり、LAVA栄店内の栄店の店舗ページも「無料体験レッスン」のため、但し書きと scope を外す
   // 2026-12-12: 料金ページ・京都四条烏丸・京都駅前・西院の店舗ページ「無料体験会 0 円」（一致）
   // 2026-12-13: 料金ページ「無料体験会 0 円」・エリアページ掲載10店舗の店舗ページ「無料体験会」（一致）
-  { slug: "rintosull", name: "Rintosull", minYen: RIN.trial, text: `${RINTOSULL_TRIAL_LABEL}${fmtYen(RIN.trial)}`, checkedAt: "2026年12月16日", source: "https://rintosull.jp/price/" },
+  { slug: "rintosull", name: "Rintosull", minYen: RIN.trial, text: `${RINTOSULL_TRIAL_LABEL}${fmtYen(RIN.trial)}`, checkedAt: "2026年12月22日", source: "https://rintosull.jp/price/" },
   // トップページ「30分間の無料体験クラスを開催しております」
   { slug: "club-pilates", name: "CLUB PILATES", minYen: 0, text: CP.officialTrial, checkedAt: CP.trialFeesCheckedAt, source: "https://www.clubpilates.co.jp/" },
   // 店舗ページ「無料体験予約はこちら」
@@ -828,7 +861,7 @@ export const TRIAL_FEES: TrialFee[] = [
   //   市川（オープン前先行入会キャンペーン・先着100名）は体験料 税込980円、南茨木はキャンペーン画像なし（この行は通常料金と先着20名のキャンペーン額のまま）
   // 2026-12-20: 全16店舗ページの画像を再確認。営業中11店舗「モニター会員募集」・二日市/武庫之荘/綱島「先行入会キャンペーン」（先着20名・体験料500円・入会金0円）、
   //   市川「オープン前先行入会キャンペーン 受付開始12/24 先着100名」（体験料980円・入会金0円）、南茨木は画像なし。店舗一覧の綱島1月・市川2月・南茨木 COMING SOON も同じ（変更なし）
-  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月16日", source: "https://brest-gym.jp/studio/daikanyama/" },
+  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月22日", source: "https://brest-gym.jp/studio/daikanyama/" },
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-12-12: 公式「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（一致）
