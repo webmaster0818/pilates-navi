@@ -8,11 +8,11 @@ import { CLUBPILATES_PRICES as CP, ZENPLACE_PRICES as ZP, clubPilatesPlanText, f
 
 const LISTED = loadArea("sendai").listed.length;
 
-// 仙台市内の大手ブランド8店舗の公式店舗ページの記載（2026年11月12日確認）。公式に記載のない値は書かない。
+// 仙台市内の大手ブランド8店舗の公式店舗ページの記載（2026年12月23日確認）。公式に記載のない値は書かない。
 // zen place の月額は店舗ページに記載がないため、同社公式の料金ページ（グレード02）の額。
 // Celestia は店舗ページに料金の記載がなく、店舗別の月4回の額を確認できないため m4 を null にして集計から除く。
 // m4 は月4回プランの税込月額（冒頭の料金の目安に使う）。
-const CHAIN_CHECKED_AT = "2026年11月12日";
+const CHAIN_CHECKED_AT = "2026年12月23日";
 const ZEN_PRICE = "https://www.zenplace.co.jp/price";
 type Chain = { area: string; name: string; review: string; access: string; trial: string; monthly: string; m4: number | null; source: string };
 const CHAINS: Chain[] = [
@@ -52,7 +52,7 @@ const CHAINS: Chain[] = [
     review: "/review/club-pilates/",
     access: "地下鉄南北線「北四番丁駅」徒歩5分",
     trial: CP.storeTrial,
-    monthly: `${clubPilatesPlanText(CP.stores.kitayobancho)}。入会金 ${fmtYen(CP.joinFee)}`,
+    monthly: `${clubPilatesPlanText(CP.stores.kitayobancho)}。入会金 ${fmtYen(CP.joinFee)}・事務手数料 ${fmtYen(CP.adminFee)}（税込）`,
     m4: CP.stores.kitayobancho.m4,
     source: "https://clubpilates.co.jp/studio/kitayobancho/",
   },

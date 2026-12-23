@@ -17,9 +17,9 @@ const studioSlugMap = new Map(
   (studioIdx.entries as { slug: string; name: string; address: string }[]).map((e) => [e.name + e.address, e.slug])
 );
 
-// 千葉駅周辺にある大手ブランド3店舗の公式店舗ページの記載（2026年10月24日確認・11月2日と11月12日に3店舗とも再確認し同額・同表記）。公式に記載のない値は掲載しない
+// 千葉駅周辺にある大手ブランド3店舗の公式店舗ページの記載（2026年10月24日確認・11月2日・11月12日・12月23日に3店舗とも再確認し同額・同表記）。公式に記載のない値は掲載しない
 // m4 は月4回プランの月額（冒頭の料金の目安に使う）
-const CHIBA_CHECKED_AT = "2026年11月12日";
+const CHIBA_CHECKED_AT = "2026年12月23日";
 const CHIBA_BRANDS = [
   {
     name: "CLUB PILATES 千葉店",

@@ -8,11 +8,11 @@ import { CLUBPILATES_PRICES as CP, THE_SILK_PRICES, clubPilatesPlanText, fmtYen,
 
 const LISTED = loadArea("yokohama").listed.length;
 
-// 横浜駅・みなとみらい・関内にある大手ブランド7店舗の公式店舗ページの記載（2026年11月12日確認）。公式に記載のない値は書かない。
+// 横浜駅・みなとみらい・関内にある大手ブランド7店舗の公式店舗ページの記載（2026年12月23日確認）。公式に記載のない値は書かない。
 // （2026年10月19日のブランド別の月額欄を、店舗別の駅からの距離・体験・月額の表に置き換えた）
 // Celestia は店舗ページに料金の記載がなく、店舗別の月4回の額を確認できないため m4 を null にして集計から除く。
 // m4 は月4回プランの税込月額（冒頭の料金の目安に使う）。
-const CHAIN_CHECKED_AT = "2026年11月12日";
+const CHAIN_CHECKED_AT = "2026年12月23日";
 type Chain = { area: string; name: string; review: string; access: string; trial: string; monthly: string; m4: number | null; source: string };
 const CHAINS: Chain[] = [
   {
@@ -29,7 +29,7 @@ const CHAINS: Chain[] = [
     area: "横浜駅周辺",
     name: "ピラティスK 横浜店",
     review: "/review/pilates-k/",
-    access: "各線「横浜駅」西口 徒歩7分",
+    access: "各線「横浜駅」西口 徒歩2分",
     trial: "体験レッスン 0円",
     monthly: "月4回 13,420円／月8回 16,170円／プレミアム（毎日2レッスンまで）18,920円（税込）。施設維持費 月825円（税込）",
     m4: 13420,
@@ -41,7 +41,7 @@ const CHAINS: Chain[] = [
     review: "/review/club-pilates/",
     access: "「横浜駅」きた西口 徒歩5分",
     trial: CP.storeTrial,
-    monthly: `${clubPilatesPlanText(CP.stores.yokohama)}。入会金 ${fmtYen(CP.joinFee)}`,
+    monthly: `${clubPilatesPlanText(CP.stores.yokohama)}。入会金 ${fmtYen(CP.joinFee)}・事務手数料 ${fmtYen(CP.adminFee)}（税込）。2027年3月分から月会費が改定されます（月4回 14,190円・月8回 26,290円・通い放題 40,590円、いずれも税込）`,
     m4: CP.stores.yokohama.m4,
     source: "https://clubpilates.co.jp/studio/yokohama/",
   },
@@ -61,7 +61,7 @@ const CHAINS: Chain[] = [
     review: "/review/club-pilates/",
     access: "「みなとみらい駅」徒歩1分（駅直結）",
     trial: CP.storeTrial,
-    monthly: `${clubPilatesPlanText(CP.stores.minatomirai)}。入会金 ${fmtYen(CP.joinFee)}`,
+    monthly: `${clubPilatesPlanText(CP.stores.minatomirai)}。入会金 ${fmtYen(CP.joinFee)}・事務手数料 ${fmtYen(CP.adminFee)}（税込）`,
     m4: CP.stores.minatomirai.m4,
     source: "https://clubpilates.co.jp/studio/minatomirai/",
   },
@@ -110,8 +110,8 @@ export default function AreaPage() {
       <p className="mb-6 text-sm text-gray-700 leading-relaxed">
         横浜駅周辺・みなとみらい・関内にある大手ブランドのうち、月4回プランの料金を公式ページで確認できた{M4.length}店舗の月額は
         <strong>{yen(M4_MIN)}円〜{yen(M4_MAX)}円</strong>です。
-        最も安いのは{M4_MIN_NAMES}、最も高いのは{M4_MAX_NAMES}です（CLUB PILATES は店舗ページに税込・税別の表記がなく、ほかの店舗は税込です。入会金・管理費は含みません。{CHAIN_CHECKED_AT}に各公式ページで確認）。
-        掲載した{CHAINS.length}店舗は、いずれも各店舗の最寄り駅から徒歩7分以内です。店舗ごとの駅からの距離・体験・月額は、下の「横浜駅・みなとみらい・関内の大手ピラティススタジオの料金とアクセス」の表に掲載しています。
+        最も安いのは{M4_MIN_NAMES}、最も高いのは{M4_MAX_NAMES}です（CLUB PILATES は店舗ページの現在の月会費に税込・税別の表記がなく、ほかの店舗は税込です。入会金・管理費は含みません。{CHAIN_CHECKED_AT}に各公式ページで確認）。
+        掲載した{CHAINS.length}店舗は、いずれも各店舗の最寄り駅から徒歩5分以内です。店舗ごとの駅からの距離・体験・月額は、下の「横浜駅・みなとみらい・関内の大手ピラティススタジオの料金とアクセス」の表に掲載しています。
       </p>
       <AreaAnswerBox area="yokohama" areaName="横浜" ward={true} places={["関内", "みなとみらい", "センター北", "綱島"]} />
 
@@ -158,7 +158,7 @@ export default function AreaPage() {
             </span>
           ))}
           ／<a href={THE_SILK_PRICES.source} target="_blank" rel="noopener noreferrer nofollow" className="underline">the SILK 料金ページ</a>
-          （{CHAIN_CHECKED_AT}確認）。CLUB PILATES の店舗ページには月会費の税込・税別の表記がありません。入会金・キャンペーンは時期や店舗により異なる場合がありますので、申込み前に公式サイトでご確認ください。
+          （{CHAIN_CHECKED_AT}確認）。CLUB PILATES の店舗ページには現在の月会費の税込・税別の表記がありません。入会金・キャンペーンは時期や店舗により異なる場合がありますので、申込み前に公式サイトでご確認ください。
         </p>
       </section>
       <AreaStudios area="yokohama" areaName="横浜" />

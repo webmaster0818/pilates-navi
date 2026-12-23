@@ -112,8 +112,9 @@ export const BDC_TRIAL = {
 // 2026-12-20: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円・当日入会の4大特典を再確認（一致）
 // 2026-12-21: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円を再確認（一致）
 // 2026-12-22: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円を再確認（一致・前倒し終了なし）
+// 2026-12-23: 公式トップ全8スタジオ欄「12/28（月）まで」を再確認（一致・前倒し終了なし）
 export const BDC_TRIAL_CAMPAIGN = {
-  checkedAt: "2026年12月22日",
+  checkedAt: "2026年12月23日",
   source: "https://bdcpilates.com/",
   fee: "1,000円（税込1,100円）",
   /** 一覧・本文に添える条件（括弧の入れ子を避けるため「・」で区切る） */
@@ -489,8 +490,9 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
 //   3ヶ月目にまとめて8,940円・運営管理費680円・施設使用料2,500円を再確認（一致）。確認日を12月20日に更新。
 // 2026-12-21: 料金ページで「キャンペーン期間：12月末まで」・［16,800円/月］→［2,980円/月］・3ヶ月目にまとめて8,940円・運営管理費680円・12ヶ月継続・過去5ヶ月以内の体験会受講者は対象外を再確認（一致）
 // 2026-12-22: 料金ページ・公式トップで同じ内容を再確認（一致・前倒し終了なし）
+// 2026-12-23: 料金ページ・公式トップの「12月末まで」と金額を再確認（一致・前倒し終了なし）
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年12月22日",
+  checkedAt: "2026年12月23日",
   periodText: "2026年12月31日まで",
   endsAt: "2026-12-31T23:59:59+09:00",
   detail:
@@ -721,7 +723,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     // 2026-12-05: 全16店舗ページの料金表 alt（東京3店 20,680/25,080/41,580/47,080円・他13店 22,880円・南茨木は料金表なし）と FAQ 6,380円を再照合（一致）
     // 2026-12-14: 同じ項目と施設利用料2,200円・3ヶ月目から運営管理費480円・営業時間・店舗一覧16店舗（綱島1月OPEN・市川2月OPEN・南茨木 COMING SOON）を再照合（一致）
     // 2026-12-22: 同じ項目を全16店舗ページで再照合（一致）。綱島「2027年1月4日 OPEN」・市川「2027年2月1日 OPEN」の画像を確認
-    checkedAt: "2026年12月22日",
+    // 2026-12-23: 同じ項目と営業時間を全16店舗ページで再照合（一致）
+    checkedAt: "2026年12月23日",
     source: "https://brest-gym.jp/studio/daikanyama/",
   },
   "urban-classic": {
@@ -795,7 +798,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
     monthlyExtraYen: 770, monthlyExtraNote: "施設維持費 月770円", joinNote: "入会金 11,000円＋事務手数料 2,200円",
     checkedAt: "2026年12月21日", source: "https://bdcpilates.com/#pilates_plan" },
   { slug: "brest", name: "BREST PILATES & BODYMAKE", yen: 20680, plan: "デイタイムM4", style: "パーソナル", note: "東京の店舗・平日12:30〜17:00", kind: "personal",
-    checkedAt: "2026年12月22日", source: "https://brest-gym.jp/studio/daikanyama/" },
+    checkedAt: "2026年12月23日", source: "https://brest-gym.jp/studio/daikanyama/" },
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
@@ -861,7 +864,7 @@ export const TRIAL_FEES: TrialFee[] = [
   //   市川（オープン前先行入会キャンペーン・先着100名）は体験料 税込980円、南茨木はキャンペーン画像なし（この行は通常料金と先着20名のキャンペーン額のまま）
   // 2026-12-20: 全16店舗ページの画像を再確認。営業中11店舗「モニター会員募集」・二日市/武庫之荘/綱島「先行入会キャンペーン」（先着20名・体験料500円・入会金0円）、
   //   市川「オープン前先行入会キャンペーン 受付開始12/24 先着100名」（体験料980円・入会金0円）、南茨木は画像なし。店舗一覧の綱島1月・市川2月・南茨木 COMING SOON も同じ（変更なし）
-  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月22日", source: "https://brest-gym.jp/studio/daikanyama/" },
+  { slug: "brest", name: "BREST PILATES & BODYMAKE", minYen: 5280, text: "5,280円", campaign: "先着20名のキャンペーン時500円", checkedAt: "2026年12月23日", source: "https://brest-gym.jp/studio/daikanyama/" },
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-12-12: 公式「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（一致）
