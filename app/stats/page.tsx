@@ -4,7 +4,7 @@ import idx from "@/data-studio-index.json";
 import { brandReview } from "@/components/brand-match";
 
 export const metadata: Metadata = {
-  title: "ピラティススタジオの口コミ・評点 全国統計【35都市1,412店を実測】評点4.8以上が83%",
+  title: "ピラティススタジオの口コミ・評点 全国統計【35都市1,411店を実測】評点4.8以上が83%",
   description:
     "全国35都市のピラティススタジオ1,411店をGoogleマップで実測(2026年9月2日取得)した独自統計です。評点4.8以上が83%、満点5.0が35%を占め、評点だけでは比較が難しい状況や、口コミ件数の中央値42件、主要ブランドの収録店舗数を実数データで掲載しています。",
 };
