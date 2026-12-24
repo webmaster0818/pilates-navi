@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s｜ピラテス",
   },
   description:
-    "主要ピラティスブランド9社の料金・特徴の比較と、全国35都市1,936スタジオのGoogleマップ実測データを掲載しています。zen place pilates、ピラティスK、CLUB PILATESなど主要スタジオの料金・口コミ・特徴をもとに、目的に合ったスタジオ選びを支援します。",
+    "主要ピラティスブランド9社の料金・特徴の比較と、全国35都市1,935スタジオのGoogleマップ実測データを掲載しています。zen place pilates、ピラティスK、CLUB PILATESなど主要スタジオの料金・口コミ・特徴をもとに、目的に合ったスタジオ選びを支援します。",
   metadataBase: new URL("https://pilatest.com"),
   alternates: { canonical: "./" },
   openGraph: {

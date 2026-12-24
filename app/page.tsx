@@ -185,7 +185,7 @@ export default function HomePage() {
             目的に合った<br className="hidden sm:block" />ピラティススタジオ選びを支援します
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-[1.9] text-[var(--ink-2)]">
-            当サイトでは、主要9ブランドの料金・特徴の比較と、全国35都市1,936スタジオのGoogleマップ実測データ（2026年9月2日時点）をもとに、スタジオ選びに役立つ情報を掲載しています。
+            当サイトでは、主要9ブランドの料金・特徴の比較と、全国35都市1,935スタジオのGoogleマップ実測データ（2026年9月2日時点）をもとに、スタジオ選びに役立つ情報を掲載しています。
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <a href="#area" className="pl-btn pl-btn-primary">
@@ -205,7 +205,7 @@ export default function HomePage() {
           <p className="text-center text-sm text-gray-500 mb-4">スタジオ選びで重視されることの多い3つの観点から探せます</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
-              { href: "#area", ico: "map", t: "エリアで選ぶ", d: "全35都市・1,936スタジオの実測データから、通える範囲のスタジオを一覧で確認できます", ext: false },
+              { href: "#area", ico: "map", t: "エリアで選ぶ", d: "全35都市・1,935スタジオの実測データから、通える範囲のスタジオを一覧で確認できます", ext: false },
               { href: "/price-comparison/", ico: "yen", t: "料金で選ぶ", d: "月額に加え、入会金・毎月の固定費・体験料まで、公式サイトで確認した金額で比較できます", ext: true },
               { href: "#ranking", ico: "machine", t: "サービス内容で選ぶ", d: "マシン・マット、グループ・セミパーソナル、女性専用かどうかで比較できます", ext: false },
             ].map((x) =>
@@ -234,8 +234,8 @@ export default function HomePage() {
             {[
               { num: "11ブランド", label: "詳細レビュー", ico: "check" },
               { num: "35都市", label: "エリア別一覧", ico: "map" },
-              { num: "1,936件", label: "収録スタジオ", ico: "building" },
-              { num: "1,412件", label: "スタジオ詳細ページ", ico: "chat" },
+              { num: "1,935件", label: "収録スタジオ", ico: "building" },
+              { num: "1,411件", label: "スタジオ詳細ページ", ico: "chat" },
             ].map((stat) => (
               <div key={stat.label} className="pl-card p-6 bg-[var(--brand-wash)]">
                 <Icon name={stat.ico} className="pl-ico mx-auto" />

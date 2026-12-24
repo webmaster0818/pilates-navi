@@ -6,7 +6,7 @@ import { brandReview } from "@/components/brand-match";
 export const metadata: Metadata = {
   title: "ピラティススタジオの口コミ・評点 全国統計【35都市1,412店を実測】評点4.8以上が83%",
   description:
-    "全国35都市のピラティススタジオ1,412店をGoogleマップで実測(2026年9月2日取得)した独自統計です。評点4.8以上が83%、満点5.0が35%を占め、評点だけでは比較が難しい状況や、口コミ件数の中央値42件、主要ブランドの収録店舗数を実数データで掲載しています。",
+    "全国35都市のピラティススタジオ1,411店をGoogleマップで実測(2026年9月2日取得)した独自統計です。評点4.8以上が83%、満点5.0が35%を占め、評点だけでは比較が難しい状況や、口コミ件数の中央値42件、主要ブランドの収録店舗数を実数データで掲載しています。",
 };
 
 type Entry = { slug: string; name: string; rating?: number; count?: number; area?: string };
@@ -46,11 +46,11 @@ const brandRows = brandDefs.map((b) => {
 const faqs = [
   {
     q: "ピラティススタジオは評点で選べますか？",
-    a: `実測データ上、評点だけで選ぶことは困難です。当サイトが実測した35都市1,412店のうち、評点4.8以上が${r48}店(${pct(r48)}%)、満点5.0が${r50}店(${pct(r50)}%)を占めます(${SURVEYED}取得)。多くの店舗の評点が高い水準に集中しているため、0.1の差よりも、口コミ件数(実績の量)と口コミ本文の具体性で比較することをおすすめします。`,
+    a: `実測データ上、評点だけで選ぶことは困難です。当サイトが実測した35都市${entries.length.toLocaleString()}店のうち、評点4.8以上が${r48}店(${pct(r48)}%)、満点5.0が${r50}店(${pct(r50)}%)を占めます(${SURVEYED}取得)。多くの店舗の評点が高い水準に集中しているため、0.1の差よりも、口コミ件数(実績の量)と口コミ本文の具体性で比較することをおすすめします。`,
   },
   {
     q: "口コミ件数はどれくらいが目安ですか？",
-    a: `1,412店の口コミ件数の中央値は${med}件でした(${SURVEYED}時点)。中央値を大きく超える店舗は、開業からの実績や利用者数が相対的に多いと考えられます。ただし、新しい店舗は口コミ件数が少なくなりやすいため、開業時期とあわせてご確認いただくことをおすすめします。`,
+    a: `${entries.length.toLocaleString()}店の口コミ件数の中央値は${med}件でした(${SURVEYED}時点)。中央値を大きく超える店舗は、開業からの実績や利用者数が相対的に多いと考えられます。ただし、新しい店舗は口コミ件数が少なくなりやすいため、開業時期とあわせてご確認いただくことをおすすめします。`,
   },
   {
     q: "この統計はどうやって作っていますか？",
@@ -68,7 +68,7 @@ export default function StatsPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 sm:px-6 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <h1 className="text-2xl font-bold sm:text-3xl">ピラティススタジオの口コミ・評点 全国統計【{areas}都市1,412店を実測】</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl">ピラティススタジオの口コミ・評点 全国統計【{areas}都市{entries.length.toLocaleString()}店を実測】</h1>
       <p className="mt-3 text-sm leading-relaxed text-gray-600">
         当サイトの<Link href="/area/tokyo/" className="underline text-blue-700">都市別データベース</Link>(Googleマップ実測・{SURVEYED}一斉取得)に収録した全{entries.length}店を集計した独自統計です。
         評点・口コミ件数は取得時点のGoogleマップの表示値です。当サイトによる評価は含まれていません。

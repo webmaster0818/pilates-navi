@@ -4,6 +4,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import studioIdx from "@/data-studio-index.json";
 import { BRAND_REVIEWS, loadArea } from "@/components/area-data";
+import { LAVA_MAT_ONLY, LAVA_MAT_ONLY_NOTE } from "@/components/lava-mat-only";
 
 const studioSlugMap = new Map(
   (studioIdx.entries as { slug: string; name: string; address: string }[]).map((e) => [e.name + e.address, e.slug])
@@ -84,6 +85,9 @@ export default function AreaStudios({ area, areaName, addressFilter, surveyedAtO
                     )}
                     <p className="text-[10px] text-gray-300 mt-1">※イメージ画像(実際の店舗写真ではありません)</p>
                     <p className="text-sm text-gray-600 mt-2">{s.address.replace("日本、", "")}のピラティススタジオです。</p>
+                    {LAVA_MAT_ONLY.has(s.name) && (
+                      <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs leading-relaxed text-gray-800">{LAVA_MAT_ONLY_NOTE}</p>
+                    )}
                     {typeof s.rating === "number" && (
                       <p className="mt-2 text-sm"><span className="inline-flex items-center gap-1 font-extrabold text-amber-600"><Icon name="star" className="pl-ico w-4 h-4 stroke-amber-500" />{s.rating.toFixed(1)}</span><span className="text-gray-500 text-xs ml-1">Google口コミ {s.count}件({surveyedAt}時点の実数)</span></p>
                     )}

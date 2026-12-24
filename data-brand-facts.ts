@@ -448,7 +448,7 @@ export const RINTOSULL_JOIN_TEXT_LAVA_COLLAB =
 
 /**
  * Rintosull の当サイト実測値（2026年9月2日に取得した Googleマップの表示値。公式の店舗数ではない）。
- * stores＝実測データ全体（1,936店）での店舗数、statsStores 等＝店舗詳細ページのある1,412店ベース（/stats/ の集計方法）。
+ * stores＝実測データ全体（1,935店）での店舗数、statsStores 等＝店舗詳細ページのある1,411店ベース（/stats/ の集計方法）。
  * 評点は表示桁のまま文字列で持つ。
  */
 export const RINTOSULL_SITE_STATS = {

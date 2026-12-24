@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: "Rintosullの口コミ評価は高いですか？",
-    a: `当サイトが${RSS.dbDate}に実測したGoogleマップのデータでは、収録${RSS.stores}店舗の評点は平均${RSS.ratingAvg}・中央値${RSS.ratingMedian}で、4.8以上が${RSS.rated}店中${RSS.high48}店でした(口コミ合計${RSS.reviews.toLocaleString("ja-JP")}件)。ピラティススタジオは全体的に高評価に偏る傾向があり、当サイト収録1,936店の平均は4.85・中央値4.90です。このため、Rintosullは高評価ではあるものの、業界平均をやや下回る位置づけとなります。店舗による差もあり、最低${RSS.ratingMin}〜最高${RSS.ratingMax}と幅があるため、通う予定の店舗ごとにご確認いただくことをおすすめします。`,
+    a: `当サイトが${RSS.dbDate}に実測したGoogleマップのデータでは、収録${RSS.stores}店舗の評点は平均${RSS.ratingAvg}・中央値${RSS.ratingMedian}で、4.8以上が${RSS.rated}店中${RSS.high48}店でした(口コミ合計${RSS.reviews.toLocaleString("ja-JP")}件)。ピラティススタジオは全体的に高評価に偏る傾向があり、当サイト収録1,935店の平均は4.85・中央値4.90です。このため、Rintosullは高評価ではあるものの、業界平均をやや下回る位置づけとなります。店舗による差もあり、最低${RSS.ratingMin}〜最高${RSS.ratingMax}と幅があるため、通う予定の店舗ごとにご確認いただくことをおすすめします。`,
   },
 ];
 
@@ -154,11 +154,11 @@ export default function RintosullReview() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">データで見るRintosull(当サイト実測・{DB_DATE}取得)</h2>
           <p className="text-sm text-gray-700 leading-relaxed">
-            当サイトでは、Googleマップの公開情報を機械取得して全国のピラティススタジオを収録しています。その実測データ全体(1,936店)からRintosullの店舗を抽出した結果は次のとおりです。なお<Link href="/stats/" className="underline text-[#7C3AED]">全国統計</Link>は店舗詳細ページのある1,412店で数えているため、Rintosullは{RSS.statsStores}店(平均{RSS.statsRatingAvg}・口コミ{RSS.statsReviews.toLocaleString("ja-JP")}件)になります。
+            当サイトでは、Googleマップの公開情報を機械取得して全国のピラティススタジオを収録しています。その実測データ全体(1,935店)からRintosullの店舗を抽出した結果は次のとおりです。なお<Link href="/stats/" className="underline text-[#7C3AED]">全国統計</Link>は店舗詳細ページのある1,412店で数えているため、Rintosullは{RSS.statsStores}店(平均{RSS.statsRatingAvg}・口コミ{RSS.statsReviews.toLocaleString("ja-JP")}件)になります。
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {[
-              { label: "当サイト収録店舗数", value: `${RSS.stores}店舗`, sub: `Googleマップ実測データ全体(1,936店)での店舗数。店舗詳細ページ・全国統計の集計方法(1,412店ベース)では${RSS.statsStores}店` },
+              { label: "当サイト収録店舗数", value: `${RSS.stores}店舗`, sub: `Googleマップ実測データ全体(1,935店)での店舗数。店舗詳細ページ・全国統計の集計方法(1,412店ベース)では${RSS.statsStores}店` },
               { label: "Googleマップ評点", value: `平均 ${RSS.ratingAvg}`, sub: `中央値${RSS.ratingMedian}／最小${RSS.ratingMin}〜最大${RSS.ratingMax}` },
               { label: "口コミ件数", value: `合計 ${RSS.reviews.toLocaleString("ja-JP")}件`, sub: `1店舗あたり中央値${RSS.reviewMedian}件・最大${RSS.reviewMax}件` },
             ].map((s) => (
@@ -172,7 +172,7 @@ export default function RintosullReview() {
           <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-5 text-sm text-gray-700 leading-relaxed">
             <p className="font-bold text-gray-900">当サイトの評価：高評価ながら業界平均はやや下回る</p>
             <p className="mt-2">
-              評点4.8以上の店舗は{RSS.rated}店中{RSS.high48}店と多い一方、<strong>当サイト収録1,936店の平均は4.85・中央値4.90</strong>で、Rintosullの平均{RSS.ratingAvg}はこれをやや下回ります。
+              評点4.8以上の店舗は{RSS.rated}店中{RSS.high48}店と多い一方、<strong>当サイト収録1,935店の平均は4.85・中央値4.90</strong>で、Rintosullの平均{RSS.ratingAvg}はこれをやや下回ります。
               ピラティススタジオはもともと評点が高い方向に偏る傾向があるため、<strong>{RSS.ratingAvg}という数値は「低い」ではなく「平均的」</strong>と捉えるのが妥当です。
               ただし、店舗による差は大きく<strong>最低{RSS.ratingMin}〜最高{RSS.ratingMax}</strong>の幅があるため、ブランドの平均よりも<strong>実際に通う店舗の評点と口コミ件数</strong>をご確認いただくことをおすすめします。
             </p>

@@ -1110,7 +1110,6 @@ export const STUDIO_SHOTS: Record<string, string> = {
   "ホットヨガサロン-ラビエ-宇都宮店-b6b7": "hotyoga-lubie-com-salon-utsunomiya-0ccdf5",
   "ホットヨガスタジオ-P-YOGA-ピーヨガ-4ccf": "yoga-pspo-jp-bff858",
   "ホットヨガスタジオLAVA-ながの東急店-3ef5": "yoga-lava-com-shop-nagano-nagano-tokyu-384edd",
-  "ホットヨガスタジオLAVA-アクロスプラザ古島駅前店-e744": "yoga-lava-com-shop-okinawa-acrossplaza-furujima-267e73",
   "ホットヨガスタジオLAVA-モラージュ佐賀店-e6f8": "yoga-lava-com-shop-saga-mallagesaga-61f7a9",
   "ホットヨガスタジオLAVA-梅田店-b0a0": "yoga-lava-com-shop-osaka-umeda-a2641d",
   "ホットヨガスタジオLAVA-水戸エクセル店-b78e": "yoga-lava-com-shop-ibaraki-mito-ex-b46f25",

@@ -8,6 +8,7 @@ import { brandReview } from "@/components/brand-match";
 import { UC_STORES, UC_STORES_CHECKED } from "@/data-uc-stores";
 import StudioFelmat, { studioFelmatHtml } from "@/components/StudioFelmat";
 import { studioMoshimoHtml } from "@/components/StudioMoshimo";
+import { LAVA_MAT_ONLY, LAVA_MAT_ONLY_NOTE } from "@/components/lava-mat-only";
 
 type Entry = {
   slug: string; name: string; rating?: number | null; count: number;
@@ -117,6 +118,12 @@ export default async function StudioPage({ params }: { params: Promise<{ slug: s
       {OFFICIAL_UNLISTED[e.slug] && (
         <p className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-gray-800">
           {OFFICIAL_UNLISTED[e.slug]}（<a href={e.website} target="_blank" rel="nofollow noopener" className="underline">公式サイトの店舗一覧</a>）
+        </p>
+      )}
+
+      {LAVA_MAT_ONLY.has(e.name) && (
+        <p className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-gray-800">
+          {LAVA_MAT_ONLY_NOTE}（<a href={e.website} target="_blank" rel="nofollow noopener" className="underline">LAVA公式の店舗ページ</a>）
         </p>
       )}
 
