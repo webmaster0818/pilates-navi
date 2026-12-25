@@ -13,11 +13,12 @@ const LISTED = loadArea("nagoya").listed.length;
 // 2026-11-14: 競合比較で抜けていた3店舗を追加（URBAN CLASSIC PILATES 伏見・Celestia 名古屋栄店・La pilates 名駅店）。各公式店舗ページで確認
 // 2026-11-14 16:00: Repilates 名古屋グローバルゲート店・La pilates 名古屋栄店を追加（各公式店舗ページで確認）。La pilates の年会費 10,000円（税込）を追記
 // style はグループ／パーソナルの別（公式の表記に基づく）。walk は最寄り駅からの徒歩分数（冒頭の「徒歩〇分以内」に使う。公式に記載がない店舗は null）。m4 が null の店舗は月4回の集計から除く
-const CHAIN_CHECKED_AT = "2026年11月11日";
+// 2026-12-25: 11店舗の公式店舗ページ・zen place 料金ページ・Repilates 公式トップで、駅からの距離・体験・月額・入会時費用を再照合。すべて一致（値の訂正なし）。確認日を12月25日に更新。
+const CHAIN_CHECKED_AT = "2026年12月25日";
 const LA_PILATES_MONTHLY = "会員サブスク 月4回 40,000円（1回10,000円）／月2回 22,000円／月6回 54,000円（税込）、別途 年会費 10,000円（税込）。年払いコースもあり";
-const ADDED_CHECKED_AT = "2026年11月14日";
+const ADDED_CHECKED_AT = "2026年12月25日";
 /** Repilates 名古屋グローバルゲート店：公式トップの料金表と店舗ページを再確認した日 */
-const REPILATES_CHECKED_AT = "2026年11月18日";
+const REPILATES_CHECKED_AT = "2026年12月25日";
 type Chain = { area: string; name: string; review?: string; style: "グループ" | "パーソナル"; styleNote: string; access: string; walk: number | null; trial: string; monthly: string; m4: number | null; checkedAt: string; source: string };
 const CHAINS: Chain[] = [
   {
@@ -59,7 +60,7 @@ const CHAINS: Chain[] = [
     access: "地下鉄 栄駅 8番出口直結（ホットヨガスタジオLAVA 栄店内）",
     // 2026-11-14: 栄店の店舗ページ・店舗キャンペーンページは「無料体験会」「無料体験」と表記。公式料金ページには「LAVAコラボ店舗の体験レッスンの料金はキャンペーン期間により異なる」と注記
     // 2026-12-08: 栄店の店舗ページは「無料体験レッスン」「無料体験会」と表記。公式料金ページの LAVAコラボ店舗の体験料金に関する注記はなくなっていたため、但し書きを外す
-    trial: "無料体験（栄店の店舗ページの表記。2026年12月8日確認）",
+    trial: "無料体験（栄店の店舗ページの表記。2026年12月25日確認）",
     monthly: `${rintosullStoreText(RIN.stores.standard)}。運営管理費 月${fmtYen(RIN.adminFee)}（税込）。${RINTOSULL_JOIN_TEXT_LAVA_COLLAB}`,
     m4: RIN.stores.standard.m4,
     source: "https://rintosull.jp/shop/aichi/sakae/",

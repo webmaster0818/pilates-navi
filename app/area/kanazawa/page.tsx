@@ -16,8 +16,9 @@ const MACHINE = listed.filter((s) => /マシン/.test(s.name)).sort((a, b) => b.
 // 2026-11-14: 競合比較で抜けていた3店舗を追加(ピラティスK ラパーク金沢店 2026/5/29開業・La pilates 金沢店・COCOLANCE 金沢店 2026/6/8開業)。各公式店舗ページで確認
 // 2026-11-14 16:00: 24/7 Pilates 金沢店を追加（公式店舗ページで確認）。La pilates の年会費 10,000円（税込）を追記
 // m4 は「月4回」プランの月額(冒頭の料金の目安に使う)。style はグループ／パーソナルの別(公式の表記に基づく)
-const MACHINE_CHECKED_AT = "2026年11月11日";
-const ADDED_CHECKED_AT = "2026年11月14日";
+// 2026-12-25: 8店舗の公式店舗ページでアクセス・体験・月額・入会時費用を再照合。料金はすべて一致。DEP 鳴和スタジオの「徒歩30分」の案内を追記。確認日を12月25日に更新。
+const MACHINE_CHECKED_AT = "2026年12月25日";
+const ADDED_CHECKED_AT = "2026年12月25日";
 type Brand = { name: string; style: "グループ" | "パーソナル"; styleNote: string; access: string; trial: string; monthly: string; m4: number; trialYen: number; checkedAt: string; source: string };
 const MACHINE_BRANDS: Brand[] = [
   {
@@ -73,7 +74,7 @@ const MACHINE_BRANDS: Brand[] = [
     name: "ピラティススタジオDEP 金沢店 鳴和スタジオ",
     style: "パーソナル",
     styleNote: "完全個室のマシンピラティス",
-    access: "金沢駅東口から2.6km・車で7分（最寄りバス停は春日町）。共同駐車場あり",
+    access: "金沢駅東口から2.6km・車で7分・徒歩30分（最寄りバス停は春日町）。共同駐車場あり",
     trial: "初回体験 通常9,900円（税込）が、体験特別割引キャンペーン・クーポン適用で2,980円（税込）。LINEからの予約限定（期限の記載なし）",
     monthly: "月2回 17,000円／月4回 32,000円／月7回 54,600円（店舗ページの料金プラン。税込・税別の表記なし）",
     m4: 32000,
@@ -150,8 +151,8 @@ export default function AreaPage() {
         金沢でマシンピラティスを扱う大手・チェーン{MACHINE_BRANDS.length}店舗の月4回プランの月額は、グループレッスンの{GROUP.length}店舗が<strong>{yen(G_MIN)}円〜{yen(G_MAX)}円</strong>、パーソナル（マンツーマン・個室）の{PERSONAL.length}店舗が<strong>{yen(P_MIN)}円〜{yen(P_MAX)}円</strong>です。
         グループの3店舗（Rintosull 金沢増泉店・LAVA イオンタウン金沢示野店・ピラティスK ラパーク金沢店）は税込で、別途 運営管理費・施設維持費が月{RIN.adminFee}〜825円かかります。DEP の2スタジオは店舗ページに税込・税別の表記がなく、24/7 Pilates・COCOLANCE・La pilates は税込です。パーソナルで最も安い24/7 Pilates 金沢店は、店舗ページの表記が「月4回 27,000円〜」です。入会金・管理費・年会費は月額に含みません。
         体験料金は{MACHINE_BRANDS.length}店舗中{FREE_TRIAL}店舗が0円（COCOLANCE はオープニングキャンペーン）で、DEP は2,980円、La pilates は3,000円です。
-        駅からの位置は、COCOLANCE が金沢駅から徒歩13分、ピラティスK が西泉駅から徒歩5分、Rintosull が野町駅から徒歩8分で、24/7 Pilates は金沢駅からバスで香林坊下車・徒歩2分、LAVA は金沢駅西口からバス、DEP は金沢駅から車で7分・15分です。公式店舗ページで金沢駅からの徒歩での所要時間を案内しているのは COCOLANCE のみで、ほかの{MACHINE_BRANDS.length - 1}店舗は別の駅からの徒歩・バス・車での案内です。Rintosull・ピラティスK・DEP の2スタジオ・La pilates の5店舗は、公式店舗ページに駐車場の案内があります。
-        いずれも各公式店舗ページで確認した値です（4店舗は{MACHINE_CHECKED_AT}、ピラティスK・24/7 Pilates・COCOLANCE・La pilates は{ADDED_CHECKED_AT}に確認）。店舗ごとの形式・アクセス・体験・月額は、下の「金沢のマシンピラティススタジオ」の表に掲載しています。
+        駅からの位置は、COCOLANCE が金沢駅から徒歩13分、ピラティスK が西泉駅から徒歩5分、Rintosull が野町駅から徒歩8分で、24/7 Pilates は金沢駅からバスで香林坊下車・徒歩2分、LAVA は金沢駅西口からバス、DEP は金沢駅から車で7分・15分です。公式店舗ページで金沢駅からの徒歩での所要時間を案内しているのは COCOLANCE（13分）と DEP 鳴和スタジオ（30分）で、ほかの{MACHINE_BRANDS.length - 2}店舗には記載がありません。Rintosull・ピラティスK・DEP の2スタジオ・La pilates の5店舗は、公式店舗ページに駐車場の案内があります。
+        いずれも{MACHINE_CHECKED_AT}に各公式店舗ページで確認した値です。店舗ごとの形式・アクセス・体験・月額は、下の「金沢のマシンピラティススタジオ」の表に掲載しています。
       </p>
       <AreaAnswerBox area="kanazawa" areaName="金沢" ward={false} places={["金沢駅", "香林坊"]} />
 
@@ -159,8 +160,7 @@ export default function AreaPage() {
         <h2 className="text-lg sm:text-xl font-bold text-gray-800">金沢のマシンピラティススタジオ</h2>
         <p className="mt-2 text-sm text-gray-700 leading-relaxed">
           当サイトの金沢の掲載店舗{LISTED}店のうち、店名に「マシン」を含む店舗は{MACHINE.length}店です。
-          下の表は大手・チェーンの{MACHINE_BRANDS.length}店舗について、形式・アクセス・体験・月額を各公式店舗ページで確認したものです。Rintosull・LAVA・DEP の4店舗は2026年10月27日に確認し、{MACHINE_CHECKED_AT}に再確認しました（DEP の2スタジオは料金プランが改定されていたため、新しい金額に更新しています）。
-          ピラティスK ラパーク金沢店（2026年5月開業）・24/7 Pilates 金沢店・COCOLANCE 金沢店（2026年6月開業）・La pilates 金沢店は{ADDED_CHECKED_AT}に追加しました。月額の安い順に、グループ、パーソナルの順で並べています。
+          下の表は大手・チェーンの{MACHINE_BRANDS.length}店舗について、形式・アクセス・体験・月額を各公式店舗ページで確認したものです。{MACHINE_CHECKED_AT}に全店舗を再確認しました。ピラティスK ラパーク金沢店は2026年5月、COCOLANCE 金沢店は2026年6月に開業しています。月額の安い順に、グループ、パーソナルの順で並べています。
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-xs sm:text-sm border border-gray-200 rounded-xl">

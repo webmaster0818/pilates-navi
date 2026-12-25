@@ -111,7 +111,7 @@ const studios = [
     monthlyFee: monthlyShortOf("brest"),
     features: ["マシンピラティス×ウェイト", "1回30分のパーソナル", "都度払い6,380円", "URBAN CLASSIC通い放題"],
     pros: ["短時間でピラティスと筋トレを両立", "URBAN CLASSIC PILATESを全店追加料金なしで利用可能", "都度払いも選択可能"],
-    cons: ["営業中は11店舗（2026年10月）", "月会費は店舗の所在地（東京かそれ以外か）により異なる点"],
+    cons: ["営業中は13店舗（2026年12月25日確認）", "月会費は店舗の所在地（東京かそれ以外か）により異なる点"],
     recommend: "短時間のパーソナルレッスンでボディメイクに取り組みたい方におすすめです。",
     slug: "brest", reviewPath: "/review/brest/", url: "https://t.felmat.net/fmcl?ak=C11549B.1.91592951.P1361727",
   },
