@@ -9,7 +9,8 @@ const LISTED = loadArea("kawasaki").listed.length;
 
 // 川崎市内の大手・チェーン7ブランド12店舗の公式店舗ページ(zen place の月額は同社公式の料金ページ)の記載(2026年10月28日に初回確認。2026年12月17日に12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・入会金・運営管理費を再照合し、すべて一致)。
 // 公式に記載のない値は書かない。m4 は「月4回」の月額(下の料金の目安の集計に使う)。CLUB PILATES は店舗ページに税込・税別の記載がない(ほかは税込)。
-const CHAIN_CHECKED_AT = "2026年12月17日";
+// 2026-12-26: 12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・入会金・運営管理費を再照合（一致・値の訂正なし）
+const CHAIN_CHECKED_AT = "2026年12月26日";
 type Chain = { area: string; name: string; access: string; trial: string; monthly: string; m4: number; source: string };
 const ZEN_PRICE = "https://www.zenplace.co.jp/price";
 const CHAINS: Chain[] = [

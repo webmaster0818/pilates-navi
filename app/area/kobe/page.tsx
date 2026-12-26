@@ -18,7 +18,8 @@ const studioSlugMap = new Map(
 );
 
 // 三宮にある大手ブランド3店舗の公式店舗ページの記載（2026年10月23日に初回確認。2026年12月17日に4店舗の公式店舗ページと zen place 料金ページで再照合）。公式に無い値は書かない
-const SANNOMIYA_CHECKED_AT = "2026年12月17日";
+// 2026-12-26: 4店舗の公式店舗ページと zen place 料金ページで駅からの距離・体験・月額を再照合（一致・値の訂正なし）。Celestia の月額は料金ページの画像のため CEL.checkedAt のまま
+const SANNOMIYA_CHECKED_AT = "2026年12月26日";
 type SannomiyaBrand = { name: string; review: string; access: string; target: string; trial: string; monthly: string; m4: number | null; source: string };
 // m4 は月4回プランの最も安い税込月額（冒頭の料金の目安に使う）。Celestia は月4回の料金画像を店舗別に確認していないため集計に含めない
 const SANNOMIYA_BRANDS: SannomiyaBrand[] = [
@@ -67,9 +68,9 @@ const SANNOMIYA_BRANDS: SannomiyaBrand[] = [
 ];
 
 // 冒頭の料金の目安。上の表の月4回の額から集計する（2026年11月2日・11月12日・12月17日に Rintosull・ピラティスK・zen place の公式ページで再確認・同額）
-const PRICE_RECHECKED_AT = "2026年12月17日";
+const PRICE_RECHECKED_AT = "2026年12月26日";
 // 冒頭の駅からの距離（4店舗とも各公式店舗ページで再確認。Rintosull に JR 三ノ宮駅からの距離を追加）
-const ACCESS_CHECKED_AT = "2026年12月17日";
+const ACCESS_CHECKED_AT = "2026年12月26日";
 const M4 = SANNOMIYA_BRANDS.filter((b): b is SannomiyaBrand & { m4: number } => typeof b.m4 === "number");
 const M4_MIN = Math.min(...M4.map((b) => b.m4));
 const M4_MAX = Math.max(...M4.map((b) => b.m4));
