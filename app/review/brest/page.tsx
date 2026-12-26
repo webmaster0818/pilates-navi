@@ -7,7 +7,7 @@ import { CELESTIA_PRICES as CEL, CELESTIA_INFO, CELESTIA_TRIAL_SOURCES, fmtYen }
 const AFFILIATE = "https://t.felmat.net/fmcl?ak=C11549B.1.91592951.P1361727";
 
 export const metadata: Metadata = {
-  title: "BREST（ブレスト）ピラティスの口コミ・評判｜料金・体験500円・16店舗・他社比較【2026年12月】",
+  title: "BREST（ブレスト）ピラティスの口コミ・評判｜料金・体験500円・17店舗・他社比較【2026年12月】",
   description:
     "BREST（ブレスト）ピラティスの口コミ・評判と料金を、公式の全17店舗ページで確認しています。月4回 税込22,880円（東京3店は25,080円）、体験料 税込5,280円（キャンペーン時500円）、入会金 税込22,000円（同0円）、パーソナル型との比較、退会方法を解説します（12/25確認）。",
   alternates: { canonical: "/review/brest/" },
