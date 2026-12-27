@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "BDC PILATESの料金プランは？", a: "公式サイトの料金表（2026年12月21日確認）では、グループレッスンの月4回プランが月額16,280円（税込）です。月6回23,100円・月8回29,260円、プライベートレッスンの月1回11,000円・月2回20,900円（いずれも税込）もあります。料金・キャンペーンは変更されることがあるため、申し込み前に公式サイトでご確認ください。" },
-  { q: "BDC PILATESの口コミ・評判は良い？", a: "「少人数制で指導が丁寧」「プロダンサー考案メソッドで体幹・姿勢に効く」といった声が見られる一方、「料金がやや高め」「店舗が東京中心で通いにくい」という指摘もあります。評価は受講者の目的や通うエリアによって異なります。" },
+  { q: "BDC PILATESの口コミ・評判は良い？", a: "公式サイトには、2年以上通う方や受講100回を達成した方など、4件の「ご利用者の声」が掲載されています（2026年12月27日確認）。公式サイトが選んだ声のため、評価の偏りにはご注意ください。当サイトでは第三者サイトの口コミ本文を確認できていないため、評判の良し悪しは判断していません。体験レッスンでご自身に合うかをご確認ください。" },
   { q: "体験レッスンはありますか？料金は？", a: `はい、入会前に体験レッスンを受けられます。公式サイトでは、プライベートレッスンの体験は${BT.privateMinutes}分 ${BT.privateFee}と記載されています（大宮スタジオのページは${BT.privateFeeOmiya}）。グループレッスンの体験は1回${BT.groupMinutes}分で、通常の体験料は${BT.groupFee}です（${BT.checkedAt}確認）。${SHOW_BCP ? `なお、${BCP.conditionText}は、キャンペーン価格の${BCP.fee}で体験できます。` : ""}料金はスタジオにより異なる場合があるため、予約時に公式サイトでご確認ください。` },
   { q: "予約方法は？", a: "公式サイトから希望のスタジオ・日時を選んで申し込むのが基本です。空き状況や予約システムはスタジオにより異なる場合があるため、公式サイトでご確認ください。" },
   { q: "キャンセルはできますか？", a: "予約のキャンセル可否・期限・ペナルティの有無はプランやスタジオの規約によります。トラブルを避けるため、入会・予約前に公式サイトの利用規約をご確認ください。" },
@@ -37,20 +37,6 @@ const faqJsonLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
-
-const goodPoints = [
-  "最大8名程度の少人数制で、一人ひとりへの指導が丁寧という声",
-  "プロダンサー考案の独自メソッドにより、体幹・姿勢への効果を感じやすいという声",
-  "マシン（リフォーマー）専門のため、効率よくトレーニングできるという声",
-  "表参道・銀座・恵比寿など主要駅から通いやすい立地",
-];
-
-const concernPoints = [
-  "月額料金がやや高めという指摘",
-  "店舗が東京（＋埼玉）中心のため、地方在住の方は通いにくい点",
-  "人気店舗・時間帯は予約が埋まりやすい場合がある点",
-  "本格的なマシンメソッドのため、最初は内容が難しいと感じる方もいる点",
-];
 
 const prices = [
   { plan: "月4回プラン（グループ）", price: "月額 16,280円（税込）", note: "税抜14,800円。月6回23,100円・月8回29,260円（税込）。二子玉川・池袋・吉祥寺・大宮の4スタジオには月3回12,375円（税込）もあります（2026年12月21日確認）。" },
@@ -202,32 +188,20 @@ export default function BdcPilatesReview() {
         </div>
       </section>
 
-      {/* 口コミ・評判の傾向（中立整理） */}
+      {/* 口コミ（公式サイト掲載の利用者の声） */}
       <section className="py-10 bg-[#F5F3FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">BDC PILATESの口コミ・評判の傾向</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">BDC PILATESの口コミ：公式サイト掲載の利用者の声4件の要点</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-6">
-            BDC PILATESの口コミ・評判には、良い面と気になる面の両方が見られます。ここでは個別の口コミを引用せず、傾向を中立的に整理しています（評価には個人差があります）。
+            公式サイトのトップページに掲載されている「ご利用者の声」4件を読み、内容を要約しました（2026年12月27日確認）。公式サイトが選んで掲載している声のため、否定的な意見は含まれていません。
           </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-green-100">
-              <h3 className="font-bold text-green-800 mb-3">良い評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {goodPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-green-500">&#10003;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-xl p-6 border border-amber-100">
-              <h3 className="font-bold text-amber-700 mb-3">気になる評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {concernPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-amber-500">&#9888;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとにした編集部による整理です。実際の感じ方には個人差があるため、体験レッスンでご自身に合うかをご確認ください。</p>
+          <ul className="bg-white rounded-xl p-6 border border-gray-200 space-y-2 text-sm text-gray-700">
+            <li>・医師として紹介されている方：最初は効果に半信半疑だったが、10回ほど通った頃から体感できるようになった</li>
+            <li>・週1回、2年以上続けている方：身体の奥に響く感じがあり、今は難易度の高いクラスも受けている</li>
+            <li>・2年半続けている方：動きの伝え方が分かりやすく、解剖学の知識がなくても意識できる</li>
+            <li>・受講100回を達成した方：会員向けの講習会にも参加し、体について学べる点を楽しんでいる</li>
+          </ul>
+          <p className="mt-5 text-xs text-gray-500">※個人の感想であり、効果を保証するものではありません。第三者の口コミサイトの本文は、当サイトでは確認できていません。出典：<a href="https://bdcpilates.com/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">BDC PILATES公式サイト「ご利用者の声」</a>（2026年12月27日確認）。</p>
         </div>
       </section>
 
@@ -373,7 +347,7 @@ export default function BdcPilatesReview() {
             </div>
           </div>
           <p className="mt-6 text-sm text-gray-600">BDC PILATESとzen place pilatesの違いは<Link href="/compare/bdc-vs-zenplace/" className="underline text-[#7C3AED]">BDC vs zen place 比較</Link>で解説しています。</p>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年6月</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月27日</p>
           <BrandAreaLinks slug="bdc" />
         </div>
       </section>

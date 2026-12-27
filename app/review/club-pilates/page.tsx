@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "CLUB PILATESの料金プランを教えてください。", a: `料金は店舗ごとに設定されており、公式サイトの各店舗ページに記載されています。${CP.checkedAt}に店舗ページ${CP.checkedCount}で確認したところ、月4回プランは${fmtYen(CP.m4.min)}〜${fmtYen(CP.m4.max)}、月8回プランは${fmtYen(CP.m8.min)}〜${fmtYen(CP.m8.max)}、通い放題プランは${fmtYen(CP.unlimited.min)}〜${fmtYen(CP.unlimited.max)}でした（店舗ページの月会費欄に税込・税別の記載はありません）。最も多い設定は月4回${fmtYen(CP.m4.mode)}・月8回${fmtYen(CP.m8.mode)}・通い放題${fmtYen(CP.unlimited.mode)}（${CP.modeCombo.example}など${CP.modeCombo.count}店舗）です。入会金は${fmtYen(CP.joinFee)}（税込）で、多くの店舗ページに入会時の事務手数料${fmtYen(CP.adminFee)}（税込）の記載があります。キャンペーンの内容は店舗により異なるため、申し込み前に希望店舗のページでご確認ください。` },
-  { q: "CLUB PILATESの口コミ・評判はどうですか？", a: "「レベル分けが明確で段階的にステップアップできる」「インストラクターの指導品質が安定している」「クラスの種類が多く飽きにくい」といった声が見られる一方、「料金はやや高め」「都市部中心で通えるエリアが限られる」という指摘もあります。評価は受講者の目的やお住まいのエリアによって分かれます。" },
+  { q: "CLUB PILATESの口コミ・評判はどうですか？", a: "当サイトが2026年9月5日に取得したGoogleマップの口コミ（五日市・南森町ほか）では、1年、2年と長く続けている方の声が多く、レベル別にクラスを選べる点が評価されていました。一方で、インストラクターによってテンポが合わないという声や、スタッフから口コミの投稿を依頼されたという言及もありました。" },
   { q: `${CP.levels}段階のレベル分けとは何ですか？`, a: "初心者向けから上級者向けまで複数段階にレベルが分かれており、入会時のレベルチェックをもとに自分に合ったクラスを案内される仕組みとされています。具体的なレベル区分や判定方法は変更される場合があるため、詳細は公式サイトでご確認ください。" },
   { q: "体験レッスンはありますか？料金はいくらですか？", a: `はい、入会前に体験レッスンを受けられます。公式サイトでは${CP.officialTrial}と記載しています（${CP.officialTrialCheckedAt}確認）。当日入会の特典は一部のスタジオページに掲載されており、内容はスタジオごとに異なります（${CP.sameDayCampaign.checkedAt}に公式のスタジオページ${CP.sameDayCampaign.pages}件を確認したところ、${CP.sameDayCampaign.count}件に当日入会限定のキャンペーンが掲載されていました。例：入会金${fmtYen(CP.joinFee)}（税込）→0円）。申し込むスタジオのページでご確認ください。` },
   { q: "男性も利用できますか？", a: "CLUB PILATESは男女ともに利用できるスタジオとされています。店舗ごとの運用が異なる場合があるため、希望する店舗でご確認ください。" },
@@ -32,20 +32,6 @@ const faqJsonLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
-
-const goodPoints = [
-  "レベル分けが明確で、段階的にステップアップしやすいとの声",
-  "インストラクターの研修制度があり、指導品質が安定しているとの声",
-  "クラスの種類が多く、飽きずに続けやすいとの声",
-  "世界規模のブランドであることへの安心感",
-];
-
-const concernPoints = [
-  "料金がやや高めとの声",
-  "都市部中心の展開のため、通えるエリアが限られる場合がある点",
-  "人気店舗・時間帯は予約が埋まりやすい点",
-  "通う回数が増えるほど費用がかかるため、頻度とのバランスを考える必要がある点",
-];
 
 const prices = [
   { plan: "月4回プラン", price: `${fmtYen(CP.m4.min)}〜${fmtYen(CP.m4.max)}（税込・税別の記載なし）`, note: `店舗ごとに設定されています。最も多い設定は${fmtYen(CP.m4.mode)}です（月8回${fmtYen(CP.m8.mode)}・通い放題${fmtYen(CP.unlimited.mode)}との組み合わせは${CP.modeCombo.example}など${CP.modeCombo.count}店舗）。` },
@@ -187,35 +173,6 @@ export default function ClubPilatesReview() {
         </div>
       </section>
 
-      {/* 口コミ・評判の傾向（中立整理・個別捏造なし） */}
-      <section className="py-10 bg-[#F5F3FF]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">CLUB PILATESの口コミ・評判の傾向</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-6">
-            CLUB PILATESの口コミ・評判には、良い面と気になる面の両方が見られます。ここでは個別の口コミを引用せず、傾向を中立的に整理しています（評価には個人差があります）。
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-green-100">
-              <h3 className="font-bold text-green-800 mb-3">良い評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {goodPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-green-500">&#10003;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-xl p-6 border border-amber-100">
-              <h3 className="font-bold text-amber-700 mb-3">気になる評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {concernPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-amber-500">&#9888;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとに編集部が整理したものです。実際の感じ方には個人差があるため、体験レッスンでご自身に合うかをご確認いただくことをおすすめします。</p>
-        </div>
-      </section>
-
       {/* 編集部の評価 */}
       <section className="py-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -345,7 +302,7 @@ export default function ClubPilatesReview() {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月22日</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月27日</p>
           <BrandAreaLinks slug="club-pilates" />
         </div>
       </section>

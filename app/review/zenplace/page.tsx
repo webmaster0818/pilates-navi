@@ -45,7 +45,7 @@ function zenMatRankText(): string {
 
 const faqs = [
   { q: "zen place pilatesの料金プランは？", a: `公式料金表（${ZP.checkedAt}確認・税込）では、マシンのグループレッスン（リフォーマーグループ）が月4回${fmtYen(ZP.rg4)}で、開催しているスタジオのみです。マットグループは月4回${fmtYen(ZP.mat4.g2)}〜、通い放題${fmtYen(ZP.matFree.g2)}〜です（グレード02のスタジオ。グレード01は月4回${fmtYen(ZP.mat4.g1)}・通い放題${fmtYen(ZP.matFree.g1)}）。料金は変更されることがあるため、申し込み前に公式サイトでご確認ください。` },
-  { q: "zen place pilatesの口コミ・評判は良い？", a: "「料金が手頃で続けやすい」「全店相互利用で出張先でも通える」「マットとマシンを選べる」といった声が見られる一方、「店舗によって設備・雰囲気に差がある」「人気時間帯は予約が取りにくい」という指摘もあります。評価は通う店舗や目的によって異なります。なお、公式料金表では他店舗の利用は「一部差額あり」とされています。" },
+  { q: "zen place pilatesの口コミ・評判は良い？", a: "当サイトが2026年9月6日に取得したGoogleマップの口コミ（銀座・新宿・大阪ほか）では、通って3年・10年弱といった長く続けている方の声が中心で、インストラクターの知識への信頼や、仕事帰りに通える時間割への言及が多く見られました。音楽などの演出を評価する声はほとんどありませんでした。評価は通う店舗や目的によって異なります。" },
   { q: "体験レッスンはありますか？料金は？", a: "はい、体験レッスンを受けられます。公式サイトではマットグループ体験・マシングループ体験が案内されています。料金・特典はキャンペーンや店舗で変わるため、申し込み前に公式サイトでご確認ください。" },
   { q: "男性も利用できますか？", a: "はい、zen place pilatesは男女兼用です。男性の利用者も一定数います。" },
   { q: "全店舗で相互利用できますか？", a: `公式料金表（${ZP.checkedAt}確認）では、所属スタジオ以外の店舗やオンラインも利用できますが、一部差額があります。グレード02のスタジオに所属する方がグレード01のスタジオでレッスンを受ける場合は1回${fmtYen(ZP.crossStudioFee.other)}（チケットで予約するプライベートレッスンは${fmtYen(ZP.crossStudioFee.privateTicket)}）がかかります（いずれも税込）。また、プライベート月2・月4はグレードの異なるスタジオでは利用できません。最新の条件は公式サイトでご確認ください。` },
@@ -65,20 +65,6 @@ const faqJsonLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
-
-const goodPoints = [
-  `マットグループ月4回${fmtYen(ZP.mat4.g2)}〜（税込・目安）で、続けやすいという声`,
-  "全国に多数の店舗があり、全店相互利用（公式では一部差額あり）により出張時や引っ越し後も通いやすいという声",
-  "マット・マシン・プライベートから目的に応じて選べるという声",
-  "男女兼用で初心者向けクラスもあり、始めやすいという声",
-];
-
-const concernPoints = [
-  "店舗によって設備・広さ・雰囲気に差があるという指摘",
-  "人気の時間帯は予約が取りにくい場合がある点",
-  "店舗数が多いため、インストラクターとの相性は店舗・担当者により異なる点",
-  "少人数制の手厚い個別指導を求める方には物足りない場合がある点",
-];
 
 const prices = [
   { plan: "マシングループ 月4回", price: `月額 ${fmtYen(ZP.rg4)}（税込）`, note: "リフォーマーのグループレッスン（RG4）。グレード共通で、開催しているスタジオのみです。" },
@@ -215,35 +201,6 @@ export default function ZenPlaceReview() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 口コミ・評判の傾向（中立整理） */}
-      <section className="py-10 bg-[#F5F3FF]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">zen place pilatesの口コミ・評判の傾向</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-6">
-            zen place pilatesの口コミ・評判には、良い面と気になる面の両方が見られます。ここでは個別の口コミを引用せず、傾向を中立的に整理しています（評価には個人差があります）。
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-green-100">
-              <h3 className="font-bold text-green-800 mb-3">良い評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {goodPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-green-500">&#10003;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-xl p-6 border border-amber-100">
-              <h3 className="font-bold text-amber-700 mb-3">気になる評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {concernPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-amber-500">&#9888;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとにした編集部による整理です。実際の感じ方には個人差があるため、体験レッスンでご自身に合うかをご確認ください。</p>
         </div>
       </section>
 
@@ -421,7 +378,7 @@ export default function ZenPlaceReview() {
             </div>
           </div>
           <p className="mt-6 text-sm text-gray-600">BDC PILATESとzen place pilatesの違いは<Link href="/compare/bdc-vs-zenplace/" className="underline text-[#7C3AED]">BDC vs zen place 比較</Link>で解説しています。</p>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年6月</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月27日</p>
           <BrandAreaLinks slug="zenplace" />
         </div>
       </section>

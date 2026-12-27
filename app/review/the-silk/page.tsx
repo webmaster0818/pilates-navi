@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "the SILKの料金プランは？", a: `公式料金ページ（${SILK.checkedAt}確認）では、月3回のLight 3が月額${silkRange(SILK.light3)}、月4回のStandard 4が月額${silkRange(SILK.standard4)}、毎日1レッスンまで受講できるFullが月額${silkRange(SILK.full)}です（店舗エリアA/Bで金額が異なります。別途、施設利用料が月${fmtYen(SILK.facilityFee)}かかります）。キャンペーン適用後の金額は時期により変わるため、申し込み前に公式サイトにて最新情報をご確認ください。` },
-  { q: "the SILKの口コミ・評判は良い？", a: "「音楽と照明の空間演出が魅力的で通うのが楽しい」「全店駅チカで仕事帰りに寄りやすい」といった声が見られます。一方で、店舗は" + `${ST.regionText}の${ST.total}店舗（公式の店舗一覧・${ST.checkedAt}確認）のため、それ以外の地域では通いにくく、女性専用のため男性は利用できません。評価は受講者の目的や住むエリアによって異なります。` },
+  { q: "the SILKの口コミ・評判は良い？", a: "当サイトが2026年9月5日に取得したGoogleマップの口コミ（浦和・横浜・川崎）では、「初心者でもインストラクターが丁寧で安心できた」という趣旨の声が最も多く、音楽に合わせるレッスンや更衣室の広さを評価する声も見られました。一方で、トイレがスタジオの外にあるなど設備への指摘がありました。体験直後の投稿が多く、長く通っている方の声は少なめです。" },
   { q: "体験レッスンはありますか？料金は？", a: "はい、入会前に体験レッスンを受けられます。グループレッスンの体験は0円と公式サイトの予約ボタンに表記されています（「¥0体験」「無料体験予約」・2026年12月22日確認）。" + `${THE_SILK_PERSONAL_TRIAL_TEXT}（${ST.checkedAt}確認）。体験は1回限りです。` + (silkCampaignOn ? `公式トップページでは、体験当日に入会した方限定の入会特典（${SILK_CP.detail}。キャンペーン期間は${SILK_CP.periodText}）が案内されています（${SILK_CP.checkedAt}確認）。適用条件は申し込み前に公式サイトでご確認ください。` : "体験当日入会の特典はキャンペーン期間ごとに変わるため、申し込み前に公式サイトでご確認ください。") },
   { q: "男性は利用できますか？", a: "いいえ、the SILKは女性専用スタジオです。男性の利用はできません。" },
   { q: "駅からどのくらいの距離ですか？", a: "公式サイトでは、全店舗が最寄り駅から徒歩圏内にあると案内されています。具体的な所在地・最寄り駅は店舗により異なるため、公式サイトの店舗一覧でご確認ください。" },
@@ -38,20 +38,6 @@ const faqJsonLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
-
-const goodPoints = [
-  "音楽と照明の空間演出により、通うのが楽しいと感じやすいという声",
-  "全店舗が駅から近いと案内されており、仕事帰りなどにも通いやすいという声",
-  "女性専用のため、人目を気にせずレッスンに集中できるという声",
-  "暗めの照明により、自分の動きに集中しやすいという声",
-];
-
-const concernPoints = [
-  `店舗が${ST.regionText}の${ST.total}店舗（${ST.checkedAt}・公式の店舗一覧）で、通えるエリアが限られる点`,
-  "男性は利用できない点（女性専用）",
-  "演出よりも集中して運動したい方には合わない場合がある点",
-  "人気店舗・時間帯は予約が埋まりやすい場合がある点",
-];
 
 const prices = [
   { plan: "Light 3（月3回）", price: `月額 ${silkRange(SILK.light3)}`, note: `店舗エリア（A/B）により金額が異なります。${SILK.checkedAt}に公式サイトで確認しました。` },
@@ -192,35 +178,6 @@ export default function TheSilkReview() {
         </div>
       </section>
 
-      {/* 口コミ・評判の傾向（中立整理） */}
-      <section className="py-10 bg-[#F5F3FF]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">the SILKの口コミ・評判の傾向</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-6">
-            the SILKの口コミ・評判には、良い面と気になる面の両方が見られます。ここでは個別の口コミを引用せず、傾向を中立的に整理しています（評価には個人差があります）。
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-green-100">
-              <h3 className="font-bold text-green-800 mb-3">良い評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {goodPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-green-500">&#10003;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-xl p-6 border border-amber-100">
-              <h3 className="font-bold text-amber-700 mb-3">気になる評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {concernPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-amber-500">&#9888;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとにした編集部による整理です。実際の感じ方には個人差があるため、体験レッスンでご自身に合うかをご確認ください。</p>
-        </div>
-      </section>
-
       {/* 編集部の評価 */}
       <section className="py-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -350,7 +307,7 @@ export default function TheSilkReview() {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月22日</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月27日</p>
           <BrandAreaLinks slug="the-silk" />
         </div>
       </section>

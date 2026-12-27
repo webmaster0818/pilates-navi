@@ -273,7 +273,7 @@ export default function MelmakeReview() {
               </ul>
             </div>
           </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとに編集部が整理したものです。感じ方には個人差があるため、体験・カウンセリングでご自身に合うかをご確認ください。</p>
+          <p className="mt-5 text-xs text-gray-500">※上記は、各項目に記した公式サイト・紹介サイト・利用規約の記載をもとに編集部が整理したものです。感じ方には個人差があるため、体験・カウンセリングでご自身に合うかをご確認ください。</p>
         </div>
       </section>
 

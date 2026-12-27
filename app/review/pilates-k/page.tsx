@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "ピラティスKの料金プランを教えてください。", a: `公式サイトの料金ページでは、月4回のマンスリー4メンバーが月額${PK.monthly4}、月8回のマンスリー8メンバーが月額${PK.monthly8}、毎日2レッスンまで受講できるマンスリープレミアムメンバーが月額${PK.premium}（いずれも税込）です。受講料は利用するスタジオにより異なり、別途 施設維持費 月${PK.maintenance}（税込）がかかります。公式料金ページには、${PK.maintenance23ku}とする旨の注記もあります（${PK.checkedAt}確認）。キャンペーン適用後の金額は時期により変わるため、申し込み前に公式サイトでご確認ください。` },
-  { q: "ピラティスKの口コミ・評判はどうですか？", a: "「0円体験で気軽に始められた」「おしゃれな空間でモチベーションが上がる」「女性専用で集中しやすい」といった声が見られる一方、「人気店舗・時間帯は予約が取りづらい」「男性が利用できる店舗が限られる」という指摘もあります。評価は受講者の目的やお住まいのエリアによって分かれます。" },
+  { q: "ピラティスKの口コミ・評判はどうですか？", a: "当サイトが2026年9月5日に取得したGoogleマップの口コミ（大分・新宿・梅田）では、スタジオの清潔感と、音楽に合わせて動くレッスンの楽しさへの言及が最も多く見られました。一方で、人気の時間帯はキャンセル待ちになるという指摘や、初回の到着時刻の案内が不十分だったという声もありました。" },
   { q: "体験レッスンは無料ですか？", a: `公式サイトでは「¥0から体験可能」と案内しており、スタジオ一覧に掲載の${PK.studios}スタジオすべてに「体験¥0」と表示されています（${PK.checkedAt}確認）。ただし、手ぶらで参加できるかどうかやレンタルの範囲はスタジオで異なる場合があるため、申し込み時に公式サイトでご確認ください。なお、公式のスタジオページでは「体験レッスン受講当日入会した場合限定で、実施されているキャンペーン料金、または通常利用料金よりお得な利用料金プランでの入会も可能です」と案内されています（2026年10月31日確認・${PK.checkedAt}再確認）。` },
   { q: "男性は利用できますか？", a: "中目黒店（東京都目黒区）のみ男女兼用で、男性も利用できます。公式サイトのスタジオ一覧と中目黒店のページに「男女兼用」と記載されています（2026年12月22日確認）。そのほかの店舗は女性専用です。" },
   { q: "どのようなレッスンがありますか？", a: "全身のボディメイクや部位別（お腹・ヒップなど）のプログラムが用意されているとされています。提供プログラムは店舗・時期で変わるため、最新の内容は公式サイトでご確認ください。" },
@@ -32,20 +32,6 @@ const faqJsonLd = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
-
-const goodPoints = [
-  "0円体験が用意されており、気軽に始めやすいとの声",
-  "おしゃれな空間で、通うのが楽しいと感じやすいとの声",
-  "女性専用（中目黒店のみ男女兼用）で、人目を気にせずレッスンに集中できる環境",
-  "ボディメイクに特化したプログラムで、目的が明確な方に合いやすい点",
-];
-
-const concernPoints = [
-  "男性が利用できるのは中目黒店のみで、ほかの店舗は女性専用である点",
-  "人気店舗・時間帯は予約が埋まりやすい点",
-  "マットピラティスやオンラインレッスンを中心に選びたい方には向かない場合がある点",
-  "通えるエリアが店舗の有無に左右される点",
-];
 
 const prices = [
   { plan: "マンスリー4メンバー（月4回）", price: `月額 ${PK.monthly4}（税込）`, note: "受講料は利用するスタジオにより異なります。" },
@@ -185,35 +171,6 @@ export default function PilatesKReview() {
         </div>
       </section>
 
-      {/* 口コミ・評判の傾向（中立整理・個別捏造なし） */}
-      <section className="py-10 bg-[#F5F3FF]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">ピラティスKの口コミ・評判の傾向</h2>
-          <p className="text-sm text-gray-700 leading-relaxed mb-6">
-            ピラティスKの口コミ・評判には、良い面と気になる面の両方が見られます。ここでは個別の口コミを引用せず、傾向を中立的に整理しています（評価には個人差があります）。
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-green-100">
-              <h3 className="font-bold text-green-800 mb-3">良い評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {goodPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-green-500">&#10003;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-xl p-6 border border-amber-100">
-              <h3 className="font-bold text-amber-700 mb-3">気になる評判の傾向</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                {concernPoints.map((t) => (
-                  <li key={t} className="flex items-start gap-2"><span className="text-amber-500">&#9888;</span>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとに編集部が整理したものです。実際の感じ方には個人差があるため、体験レッスンでご自身に合うかをご確認いただくことをおすすめします。</p>
-        </div>
-      </section>
-
       {/* 編集部の評価 */}
       <section className="py-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -343,7 +300,7 @@ export default function PilatesKReview() {
               ))}
             </div>
           </div>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年6月</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月27日</p>
           <BrandAreaLinks slug="pilates-k" />
         </div>
       </section>
