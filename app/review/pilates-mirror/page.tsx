@@ -16,36 +16,59 @@ import { RINTOSULL_SITE_STATS as RSS, isCampaignActive } from "@/data-brand-fact
  * endsAt を過ぎると告知ボックスが消える（output: export のため判定はビルド時。期限後に再ビルドされるまで旧HTMLが残る点に注意）。
  */
 const MIRROR_NEWYEAR_CAMPAIGN = {
-  checkedAt: "2026年12月21日",
+  checkedAt: "2026年12月27日",
   source: "https://www.konami.com/sportsclub/pilatesmirror/campaign/20261209/",
   endsAt: "2027-01-24T23:59:59+09:00",
 };
 
 const SURVEY_DATE = "2026年9月22日";
+/** 料金・利用条件・スタジオ一覧と、当サイト収録13店舗＋千早の店舗ページを公式で照合した日 */
+const CHECKED = "2026年12月27日";
 const DB_DATE = "2026年9月2日";
+
+/** 当サイト収録13店舗の公式店舗ページの記載（2026-12-27 に13ページを開いて転記） */
+const STORES = [
+  { name: "琴似", slug: "kotoni", max: 8, closed: "水曜日", access: "東西線「琴似」徒歩1分" },
+  { name: "桑園", slug: "soen", max: 7, closed: "火曜日", access: "JR「桑園」徒歩6分" },
+  { name: "妙典", slug: "myoden", max: 8, closed: "店舗ページに記載なし", access: "東京メトロ東西線「妙典」徒歩4分" },
+  { name: "西船橋", slug: "nishifunabashi", max: 9, closed: "木曜日", access: "「西船橋」徒歩7分" },
+  { name: "吉祥寺", slug: "kichijoji", max: 9, closed: "水曜日", access: "JR・京王井の頭線「吉祥寺」徒歩5分" },
+  { name: "石川町", slug: "ishikawacho", max: 7, closed: "月曜日", access: "JR「石川町」徒歩1分" },
+  { name: "四条烏丸", slug: "shijokarasuma", max: 10, closed: "火曜日", access: "地下鉄「四条」・阪急「烏丸」徒歩1分" },
+  { name: "山科", slug: "yamashina", max: 9, closed: "水曜日", access: "地下鉄東西線「山科」徒歩2分" },
+  { name: "岡本", slug: "okamoto", max: 10, closed: "火曜日", access: "JR「摂津本山」徒歩1分・阪急「岡本」徒歩3分" },
+  { name: "住吉", slug: "sumiyoshi", max: 10, closed: "木曜日", access: "JR・六甲ライナー「住吉」徒歩3分" },
+  { name: "六本松", slug: "ropponmatsu", max: 10, closed: "水曜日", access: "地下鉄「六本松」徒歩2分" },
+  { name: "平尾", slug: "hirao", max: 9, closed: "木曜日", access: "西鉄「西鉄平尾」徒歩3分" },
+  { name: "南福岡", slug: "minamifukuoka", max: 7, closed: "火曜日", access: "JR「南福岡」徒歩2分" },
+];
 
 export const metadata: Metadata = {
   title: "ピラティスミラーの口コミ・料金を解説｜評判は？コナミ運営の30分マシンピラティス【2026年】",
   description:
-    "ピラティスミラー(コナミスポーツ運営)の料金・評判を解説します。月会費12,100円(月6回まで・2026年11月度改定)、入会金11,000円、チケット1回2,750円、体験無料、18歳以上の女性限定・カード決済のみの条件を公式サイトで確認しました(2026年11月12日)。実測13店舗の評点も掲載しています。",
+    "ピラティスミラー(コナミスポーツ運営)の料金・評判を解説します。月会費12,100円(月6回まで・2026年11月度改定)、入会金11,000円、チケット1回2,750円、体験無料、18歳以上の女性限定・カード決済のみの条件を公式サイトで確認しました(2026年12月27日)。実測13店舗の評点も掲載しています。",
 };
 
 const faqs = [
   {
     q: "ピラティスミラーの料金はいくらですか？",
-    a: "公式サイト(2026年11月12日確認)では、月会費プランが入会金11,000円＋月会費12,100円(税込・月6回まで)です。7回目以降の追加利用は1回1,100円(税込)です。月会費プランに登録していない方向けにチケットプラン(1回2,750円・税込)もあります。月6回まで通うと1回あたり約2,017円です。月会費は2026年11月度に11,000円から12,100円(税込)に改定されました(公式の告知・2026年10月17日確認)。",
+    a: "公式サイト(2026年12月27日確認)では、月会費プランが入会金11,000円＋月会費12,100円(税込・月6回まで)です。7回目以降の追加利用は1回1,100円(税込)です。月会費プランに登録していない方向けにチケットプラン(1回2,750円・税込)もあります。月6回まで通うと1回あたり約2,017円です。月会費は2026年11月度に11,000円から12,100円(税込)に改定されました(公式の告知)。このほか、月会費プランに登録していない方も利用できるプライベートレッスン(30分4,400円・50分6,600円・税込)があります。",
   },
   {
     q: "体験レッスンは無料ですか？",
-    a: "2026年12月17日時点では無料です。公式サイトの料金欄に「体験レッスン お一人様1回限り無料」、各店舗ページに「体験（お一人様１回まで）0円」と記載されています。2026年10月30日の確認時点では1回2,200円(税込)だったため、ご予約の際に公式サイトで最新の料金をご確認ください。",
+    a: "2026年12月27日時点では無料です。公式サイトの料金欄に「体験レッスン お一人様1回限り無料」、各店舗ページに「体験（お一人様１回まで）0円」と記載されています。2026年10月30日の確認時点では1回2,200円(税込)だったため、ご予約の際に公式サイトで最新の料金をご確認ください。",
   },
   {
     q: "男性も通えますか？支払い方法は？",
-    a: "男性は利用できません。公式サイトに「当施設は、18歳以上の女性が対象です」と明記されています。また「お支払いは全てクレジットカード決済となります」とあり、口座振替や現金には対応していません(いずれも2026年9月22日確認)。男性の方、クレジットカードを利用しない方は対象外となります。",
+    a: "男性は利用できません。公式サイトに「当施設は、18歳以上の女性が対象です」と明記されています。また「お支払いは全てクレジットカード決済となります」とあり、口座振替や現金には対応していません(いずれも2026年12月27日確認)。男性の方、クレジットカードを利用しない方は対象外となります。",
   },
   {
     q: "1回のレッスンはどれくらいの長さですか？",
-    a: "1レッスン30分です。公式は「初心者でも気軽に参加でき、音楽に合わせて楽しくレッスンします」と説明しており、加えて「レッスン前の20分は、リフォーマーを使用したセルフトレーニングも可能」と記載されています。定員は6〜15名の少人数制です(2026年9月22日確認)。短時間で通いやすい設計のため、仕事や家事の合間に通いたい方に向いています。",
+    a: "1レッスン30分です。公式は「初心者でも気軽に参加でき、音楽に合わせて楽しくレッスンします」と説明しており、加えて「レッスン前の20分は、リフォーマーを使用したセルフトレーニングも可能」と記載されています。公式トップの案内では6〜15名の少人数制で、当サイトが確認した13店舗の店舗ページでは最大7〜10名と記載されています(2026年12月27日確認)。短時間で通いやすい設計のため、仕事や家事の合間に通いたい方に向いています。",
+  },
+  {
+    q: "登録した店舗以外でも利用できますか？",
+    a: "月会費プランの会員は、月6回の利用枠のうち月2回まで、追加料金なしで全店舗を利用できます(2026年11月開始の「他店舗利用サービス」)。他店舗の利用が月3回目以降になる場合は、1回利用チケット(税込2,750円)が必要です。オープン2か月目までの店舗は対象外です(2026年12月27日確認)。",
   },
   {
     q: "ピラティスミラーの口コミ評価は高いですか？",
@@ -91,14 +114,14 @@ export default function PilatesMirrorReview() {
               ピラティスミラーは、<strong>コナミスポーツが運営</strong>するマシンピラティススタジオです。
               スタジオの<strong>天井に鏡</strong>を設置し、自分の動きを確認しながら<strong>1レッスン30分</strong>・<strong>6〜15名の少人数制</strong>で行うのが特徴です。
               料金は<strong>入会金11,000円＋月会費12,100円(月6回まで)</strong>(2026年11月度に11,000円から改定)で、フルに通えば<strong>1回あたり約2,017円</strong>です。
-              ただし、<strong>18歳以上の女性限定</strong>・<strong>支払いはクレジットカードのみ</strong>という条件があります。体験レッスンは<strong>無料(お一人様1回限り・2026年12月17日確認)</strong>です。
+              ただし、<strong>18歳以上の女性限定</strong>・<strong>支払いはクレジットカードのみ</strong>という条件があります。体験レッスンは<strong>無料(お一人様1回限り・2026年12月27日確認)</strong>です。
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-gray-700">
               <li className="flex items-start gap-2"><span className="text-[#7C3AED] font-bold">◎</span>短時間(30分)で通いたい方／週1〜2回のペースが合う方</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED] font-bold">◎</span>上場企業グループによる運営の安心感を重視する方</li>
               <li className="flex items-start gap-2"><span className="text-gray-400 font-bold">△</span>男性／クレジットカードを利用しない方</li>
             </ul>
-            <p className="mt-4 text-xs text-gray-500">※料金・店舗の最新情報は変動するため、申し込み前に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">公式サイト</a>でご確認ください({SURVEY_DATE}確認)。</p>
+            <p className="mt-4 text-xs text-gray-500">※料金・店舗の最新情報は変動するため、申し込み前に<a href="https://www.konami.com/sportsclub/pilatesmirror/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">公式サイト</a>でご確認ください({CHECKED}確認)。</p>
             {/* 2026-12-05 施主 mi26rock「のせて」(③ msg 1578671429895856138)。12/9 に公式特設ページ（campaign/20261209/）の特典・条件・期間で更新。endsAt（2027-01-24）を過ぎるとビルド時に非表示 */}
             {isCampaignActive(MIRROR_NEWYEAR_CAMPAIGN) && (
             <div className="mt-4 rounded-lg border border-[#7C3AED]/40 bg-white p-4 text-sm text-gray-700">
@@ -119,7 +142,7 @@ export default function PilatesMirrorReview() {
       {/* 料金 */}
       <section className="pb-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-6">ピラティスミラーの料金({SURVEY_DATE}確認)</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-6">ピラティスミラーの料金({CHECKED}確認)</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] border border-gray-200 text-sm">
               <thead>
@@ -138,7 +161,7 @@ export default function PilatesMirrorReview() {
                 <tr className="border-t border-gray-100 align-top">
                   <td className="px-3 py-2 font-medium">月会費プラン</td>
                   <td className="px-3 py-2 font-bold text-[#7C3AED]">月12,100円</td>
-                  <td className="px-3 py-2">月6回まで。7回目以降は1回1,100円の追加利用。2026年11月度に月11,000円から改定(2026年11月12日確認)</td>
+                  <td className="px-3 py-2">月6回まで。7回目以降は1回1,100円の追加利用。2026年11月度に月11,000円から改定。月6回のうち2回までは他店舗でも利用可</td>
                 </tr>
                 <tr className="border-t border-gray-100 align-top">
                   <td className="px-3 py-2 font-medium">チケットプラン</td>
@@ -146,9 +169,19 @@ export default function PilatesMirrorReview() {
                   <td className="px-3 py-2">月会費プランに登録していない方が対象</td>
                 </tr>
                 <tr className="border-t border-gray-100 align-top">
+                  <td className="px-3 py-2 font-medium">プライベートレッスン</td>
+                  <td className="px-3 py-2 font-bold text-[#7C3AED]">30分4,400円／50分6,600円</td>
+                  <td className="px-3 py-2">月会費プランに登録していない方も利用可</td>
+                </tr>
+                <tr className="border-t border-gray-100 align-top">
+                  <td className="px-3 py-2 font-medium">パーソナルレッスン(店舗限定)</td>
+                  <td className="px-3 py-2 font-bold text-[#7C3AED]">30分×4回 22,000円〜／40分×月4回 29,700円〜</td>
+                  <td className="px-3 py-2">2026年11月に案内開始。公式の予約案内は総持寺・豊中の2店舗({CHECKED}時点)</td>
+                </tr>
+                <tr className="border-t border-gray-100 align-top">
                   <td className="px-3 py-2 font-medium">体験レッスン</td>
                   <td className="px-3 py-2 font-bold text-[#7C3AED]">無料</td>
-                  <td className="px-3 py-2">お一人様1回まで(2026年12月17日確認。10月30日時点は1回2,200円)</td>
+                  <td className="px-3 py-2">お一人様1回まで({CHECKED}確認。10月30日時点は1回2,200円)</td>
                 </tr>
               </tbody>
             </table>
@@ -184,7 +217,7 @@ export default function PilatesMirrorReview() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-gray-500">{SURVEY_DATE}時点で、公式サイトでは9月〜11月に9スタジオの新規オープンが告知されていました(一橋学園・伏見桃山・美園・高宮・総持寺・立花・西宮・光善寺・六甲道)。店舗網を拡大しているブランドです。</p>
+          <p className="mt-3 text-xs text-gray-500">{CHECKED}時点で、公式サイトのスタジオ一覧には125店舗が掲載されています(2027年1月25日開業予定の千早を含む・当サイト集計)。12月には別府(福岡)・東札幌・南浦和が開業しています。</p>
         </div>
       </section>
 
@@ -214,6 +247,30 @@ export default function PilatesMirrorReview() {
               4.8以上が13店中10店という分布も、その傾向を裏づけています。
             </p>
             <p className="mt-2 text-xs text-gray-500">※評点・口コミ件数は{DB_DATE}時点のGoogleマップの表示値です。口コミ本文の転載は行っていません。店舗別の実測値は<Link href="/area/" className="underline">エリア別ページ</Link>で確認できます。</p>
+          </div>
+          <h3 className="mt-8 text-base font-bold text-gray-900">収録13店舗の定員・休館日・最寄り駅(公式の店舗ページ・{CHECKED}確認)</h3>
+          <p className="mt-2 text-sm text-gray-700 leading-relaxed">13店舗とも、入会金11,000円・月会費12,100円(月6回まで)・チケット1回2,750円・体験0円(税込)で、料金に店舗差はありませんでした。違いがあるのは1レッスンの最大人数と休館日です。</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[560px] border border-gray-200 text-sm">
+              <thead>
+                <tr className="bg-gray-50 text-left">
+                  <th className="px-3 py-2 font-medium">店舗</th>
+                  <th className="px-3 py-2 font-medium">最大人数</th>
+                  <th className="px-3 py-2 font-medium">休館日</th>
+                  <th className="px-3 py-2 font-medium">最寄り駅</th>
+                </tr>
+              </thead>
+              <tbody>
+                {STORES.map((x) => (
+                  <tr key={x.slug} className="border-t border-gray-100 align-top">
+                    <td className="px-3 py-2 font-medium"><a href={`https://www.konami.com/sportsclub/pilatesmirror/${x.slug}/`} target="_blank" rel="noopener noreferrer nofollow" className="underline">{x.name}</a></td>
+                    <td className="px-3 py-2">{x.max}名</td>
+                    <td className="px-3 py-2">{x.closed}</td>
+                    <td className="px-3 py-2">{x.access}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -258,7 +315,7 @@ export default function PilatesMirrorReview() {
           <div className="mt-8 rounded-xl border border-gray-200 bg-gray-50 p-5 text-sm leading-relaxed text-gray-700">
             <p className="font-bold text-gray-900">出典・確認日</p>
             <p className="mt-2">
-              料金・利用条件・レッスン内容・新規オープン情報は、ピラティスミラー公式サイト(コナミスポーツ)を{SURVEY_DATE}に確認した内容です。
+              料金・利用条件・レッスン内容・新規オープン情報は、ピラティスミラー公式サイト(コナミスポーツ)のトップ・スタジオ一覧・店舗ページを{CHECKED}に確認した内容です。
               評点・口コミ件数は当サイトが{DB_DATE}に取得したGoogleマップの表示値で、口コミ本文は転載していません。
               内容は変更される場合があるため、申し込み前に公式サイトでご確認ください。
             </p>

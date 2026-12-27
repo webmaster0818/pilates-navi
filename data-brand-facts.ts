@@ -16,7 +16,8 @@ export const CELESTIA_TRIAL_SOURCES = {
   // 2026-12-04: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像「体験無料！」「新店舗OPEN オープン記念キャンペーン実施中！」（期間の記載なし）、全16店舗ページの「無料体験」を再照合（一致）
   // 2026-12-13: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像（4d59f492…・同じファイル）と本文「無料体験レッスンまでの流れ」を再確認（一致）
   // 2026-12-21: 料金ページ「体験受付中！ 30分 3,000円」・予約ボタン「無料体験ご予約はこちら！」、体験案内ページの画像（4d59f492…・同じファイル）と本文「無料体験レッスンまでの流れ」を再確認（一致）
-  checkedAt: "2026年12月21日",
+  // 2026-12-27: 同じ3点を再確認（一致）
+  checkedAt: "2026年12月27日",
   price: "https://celes-pilates.jp/price/",
   lp: "https://celes-pilates.jp/lp/trial01/",
 };
@@ -38,7 +39,8 @@ export const CELESTIA_TRIAL_SOURCES = {
 export const CELESTIA_INFO = {
   // 2026-12-14: /stores/ の16店舗・トップ「セミパーソナルレッスン（最大2名）」「どの店舗でもお好きな日時に」・FAQ「男性のお客様も安心して気軽に通えます」・
   //   会社概要「株式会社Belle Vie」・法人窓口 chicken-golf.com を再照合（一致）。お知らせの最新の店舗告知は 7/1 松戸店OPEN のまま
-  checkedAt: "2026年12月14日",
+  // 2026-12-27: /stores/ の16店舗・「最大2名」・「どの店舗でもお好きな日時に」・FAQ の男性・会社概要を再照合（一致）。お知らせに閉店・新店の告知なし
+  checkedAt: "2026年12月27日",
   storesSource: "https://celes-pilates.jp/stores/",
   capacity: "最大2名",
   operator: "株式会社Belle Vie（公式サイトの会社概要。店舗は ChickenGolf の店舗内に併設）",
@@ -522,8 +524,9 @@ export const RINTOSULL_START_CAMPAIGN = {
  *   月8回 53,000円・通い放題 66,000円（いずれも税込み）と1回あたりの額、本文「体験受付中！ 30分 3,000円」を再確認し一致。/stores/ の16店舗も同じ。
  */
 // 2026-12-21: 料金ページの料金画像5枚（同じファイル名・Last-Modified は2025年のまま）と「体験受付中！ 30分 3,000円」を再確認（一致）。/stores/ の16店舗も同じ
+// 2026-12-27: 料金画像5枚を画像で読み、月2・4・6・8回・通い放題と1回あたりの額、「30分 3,000円」を再確認（一致）
 export const CELESTIA_PRICES = {
-  checkedAt: "2026年12月21日",
+  checkedAt: "2026年12月27日",
   source: "https://celes-pilates.jp/price/",
   m2: 20000,
   m4: 33000,
@@ -665,14 +668,15 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
   "pilates-mirror": {
     style: "マシンピラティス（天井の鏡・30分レッスン）", format: "グループ＋パーソナル", gender: "女性専用（18歳以上）",
     // 2026-11-12: 公式トップ・店舗ページ（四条烏丸・山科・別府・茅ヶ崎ほか）で「18歳以上の女性が対象」「月会費 12,100円（税込）」「体験レッスン お一人様1回限り無料」を確認
-    monthly: "12,100円（税込・月6回まで、7回目以降は1回1,100円）。2026年11月度に11,000円から改定（公式・2026年12月19日確認）",
+    monthly: "12,100円（税込・月6回まで、7回目以降は1回1,100円）。2026年11月度に11,000円から改定。月6回のうち2回までは他店舗でも利用可（公式・2026年12月27日確認）",
     joinFee: "11,000円",
     monthlyExtra: "公式に記載なし",
-    trial: "無料（お一人様1回限り。2026年12月19日に公式サイトで確認。10月30日時点は1回2,200円）",
+    trial: "無料（お一人様1回限り。2026年12月27日に公式サイトで確認。10月30日時点は1回2,200円）",
     source: "https://www.konami.com/sportsclub/pilatesmirror/",
     // 2026-11-13: 公式トップで月会費12,100円・7回目以降1,100円・体験1回限り無料・18歳以上の女性を再確認（一致）。11-27・12-04 にも同じ項目と入会金11,000円を再照合（一致）
     // 2026-12-19: 公式トップで同じ項目（月会費12,100円・7回目以降1,100円・入会金11,000円・体験1回限り無料・18歳以上の女性・クレジットカード決済）を再照合（一致）
-    checkedAt: "2026年12月19日",
+    // 2026-12-27: 公式トップ・スタジオ一覧（125店舗）・収録13店舗＋千早の店舗ページで同じ項目を再照合（一致）。プライベート30分4,400円・50分6,600円、他店舗利用（月2回まで）を確認
+    checkedAt: "2026年12月27日",
   },
   "celestia": {
     style: "マシンピラティス", format: `セミパーソナル（${CELESTIA_INFO.capacity}）`, gender: "男女可",
@@ -830,7 +834,7 @@ export type TrialFee = {
   source: string;
 };
 
-export const TRIAL_FEES_CHECKED_AT = `2026年12月22日（ピラティスK・the SILK・CLUB PILATES・BREST・Rintosull）・URBAN CLASSIC・メルメイク・BDC・Celestia・zen place は12月21日・ピラティスミラーは12月17日`;
+export const TRIAL_FEES_CHECKED_AT = `2026年12月22日（ピラティスK・the SILK・CLUB PILATES・BREST・Rintosull）・URBAN CLASSIC・メルメイク・BDC・zen place は12月21日・Celestia・ピラティスミラーは12月27日`;
 
 export const TRIAL_FEES: TrialFee[] = [
   // 料金ページ「¥0 から体験可能」
@@ -857,7 +861,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 2026-11-20: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・青葉台／阿佐ヶ谷の店舗ページ「体験（お１人様１回まで）0 円」（一致。2,200円の記載は店舗ページのコメントアウト内のみ）
   // 2026-11-27: 週1再確認。公式トップ「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お１人様１回まで）0 円」（一致。2,200円は店舗ページのコメントアウト内のみ）
   // 2026-12-04: 週1再確認。公式トップ料金欄「体験レッスン お一人様1回限り無料」・店舗ページ125件すべて「体験（お一人様１回まで）0 円」（一致。四条烏丸ほか125件の2,200円はコメントアウト内のみで表示なし）
-  { slug: "pilates-mirror", name: "ピラティスミラー", minYen: 0, text: "無料（お一人様1回限り）", checkedAt: "2026年12月17日", source: "https://www.konami.com/sportsclub/pilatesmirror/" },
+  { slug: "pilates-mirror", name: "ピラティスミラー", minYen: 0, text: "無料（お一人様1回限り）", checkedAt: "2026年12月27日", source: "https://www.konami.com/sportsclub/pilatesmirror/" },
   // 料金ページ「体験料金 マットグループ1回 グレード01 3,300円／グレード02 2,200円、マシングループ1回 5,000円」
   { slug: "zenplace", name: "zen place pilates", minYen: ZP.trial.mat.g2, text: `マットグループ${fmtYen(ZP.trial.mat.g2)}〜${fmtYen(ZP.trial.mat.g1)}・マシングループ${fmtYen(ZP.trial.machine)}`, checkedAt: ZP.checkedAt, source: ZP.source },
   // 料金ページ「体験受付中！30分 3,000円」、体験案内ページ（/lp/trial01/）の画像は「体験無料！」「オープン記念キャンペーン実施中！」（期間の記載なし・2026-11-13確認）
