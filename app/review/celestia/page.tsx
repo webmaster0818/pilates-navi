@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "Celestia（セレスティア）の料金はいくらですか？", a: `公式サイトの料金ページでは、月2回${fmtYen(CEL.m2)}、月4回${fmtYen(CEL.m4)}、月6回${fmtYen(CEL.m6)}、月8回${fmtYen(CEL.m8)}、通い放題${fmtYen(CEL.unlimited)}（いずれも税込み）と記載されています（${CEL.checkedAt}確認）。1回あたりに換算すると、月4回で${fmtYen(CEL.perLesson.m4)}、月8回で${fmtYen(CEL.perLesson.m8)}です。通常プランは翌月以降へのチケットの繰り越しが可能です。入会金は利用規約に定めがありますが、金額は公式サイトに記載がないため、申し込み前に店舗でご確認ください。` },
-  { q: "Celestiaの口コミ・評判は良い？", a: "「少人数でしっかり見てもらえる」「スタジオが清潔」「手ぶらで通えて便利」といった声が見られる一方、「1回あたりの単価がやや高め」「店舗がまだ少ない」という指摘もあります。評価は目的や通うエリアによって異なります。" },
+  { q: "Celestiaの口コミ・評判は良い？", a: "当サイトが2026年9月6日に取得したGoogleマップの口コミ（東京・少数）では、体の状態に合わせた個別の指導を評価する声が中心でした。件数が少なく、体験・入会直後の声が多いため、全体の評判を判断できる量ではありません。体験レッスンでご自身に合うかをご確認ください。" },
   { q: "セミパーソナルとは何ですか？", a: `1レッスンあたり${CI.capacity}の少人数制です（公式サイトの記載）。インストラクターの目が行き届くため、マンツーマンに近い指導を受けられます。グループレッスンより手厚く、完全プライベートより費用を抑えられる中間的な形式です。` },
   { q: "体験レッスンはありますか？料金は？", a: `はい、入会前に体験レッスンを受けられます。体験料金は、公式サイトの料金ページでは30分${fmtYen(CEL.trial)}と記載されています。一方、体験案内ページでは「体験無料！」「新店舗OPEN オープン記念キャンペーン実施中！」と案内されており、料金ページや店舗ページの予約ボタンにも「無料体験」と記載されています。キャンペーンの期間は公式サイトに記載がありません（いずれも${CELESTIA_TRIAL_SOURCES.checkedAt}確認）。表記が異なるため、予約時に適用される料金をご確認ください。` },
   { q: "予約方法は？", a: "公式サイトから希望の店舗・日時を選んで申し込むのが基本です。空き状況や予約システムは店舗により異なる場合があるため、公式サイトでご確認ください。" },
@@ -40,16 +40,16 @@ const faqJsonLd = {
 };
 
 const goodPoints = [
-  `${CI.capacity}のセミパーソナルで、マンツーマンに近い丁寧な指導を受けられるという声`,
-  "マシン（リフォーマー）専門のため、正しいフォームを身につけやすいという声",
-  "手ぶらで通え、清潔な空間で利用しやすいという声",
-  "未消化分を繰り越せるため、忙しい時期でもレッスンが無駄になりにくいという声",
+  `1レッスン${CI.capacity}のセミパーソナル形式`,
+  "リフォーマーを使うマシンピラティス専門",
+  `未使用のチケットは繰り越しでき、有効期限は6か月（180日）（利用規約・${CEL.checkedAt}確認）`,
+  "休会中の月額は0円で、全プランで休会できる",
 ];
 
 const concernPoints = [
-  `1回あたりの単価が高め（月4回で${fmtYen(CEL.perLesson.m4)}・月8回で${fmtYen(CEL.perLesson.m8)}）という指摘`,
-  "店舗数が少なく、通える地域が限られる点",
-  "費用を最優先する方や、大人数で気軽に通いたい方にはグループ型が適している点",
+  `1回あたりの金額は、月4回で${fmtYen(CEL.perLesson.m4)}、月8回で${fmtYen(CEL.perLesson.m8)}`,
+  `店舗は${CI.storeRegions}の${OFFICIAL_STORE_COUNT.celestia.n}店舗`,
+  "解約すると、繰り越したチケットは失効し、残りのチケット分の返金もない",
 ];
 
 const prices = [
@@ -200,16 +200,16 @@ export default function CelestiaReview() {
         </div>
       </section>
 
-      {/* 口コミ・評判の傾向（中立整理） */}
+      {/* 公式情報から分かる特徴と注意点 */}
       <section className="py-10 bg-[#F5F3FF]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3">Celestiaの口コミ・評判の傾向</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-3">公式情報から分かるCelestiaの特徴と注意点</h2>
           <p className="text-sm text-gray-700 leading-relaxed mb-6">
-            Celestiaの口コミ・評判には、良い面と気になる面の両方が見られます。ここでは個別の口コミを引用せず、傾向を中立的に整理しています（評価には個人差があります）。
+            公式サイトの料金ページ・利用規約・店舗一覧の記載をもとに、入会前に確認したい点を整理しました。利用者の口コミの傾向は、ページ後半の「口コミの傾向」に掲載しています。
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-white rounded-xl p-6 border border-green-100">
-              <h3 className="font-bold text-green-800 mb-3">良い評判の傾向</h3>
+              <h3 className="font-bold text-green-800 mb-3">特徴</h3>
               <ul className="space-y-2 text-sm text-gray-700">
                 {goodPoints.map((t) => (
                   <li key={t} className="flex items-start gap-2"><span className="text-green-500">&#10003;</span>{t}</li>
@@ -217,7 +217,7 @@ export default function CelestiaReview() {
               </ul>
             </div>
             <div className="bg-white rounded-xl p-6 border border-amber-100">
-              <h3 className="font-bold text-amber-700 mb-3">気になる評判の傾向</h3>
+              <h3 className="font-bold text-amber-700 mb-3">注意点</h3>
               <ul className="space-y-2 text-sm text-gray-700">
                 {concernPoints.map((t) => (
                   <li key={t} className="flex items-start gap-2"><span className="text-amber-500">&#9888;</span>{t}</li>
@@ -225,7 +225,7 @@ export default function CelestiaReview() {
               </ul>
             </div>
           </div>
-          <p className="mt-5 text-xs text-gray-500">※上記は公開情報や一般的な傾向をもとにした編集部による整理です。実際の感じ方には個人差があるため、体験レッスンでご自身に合うかをご確認ください。</p>
+          <p className="mt-5 text-xs text-gray-500">出典：<a href="https://celes-pilates.jp/terms-of-service/" target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">Celestia 利用規約</a>、<a href={CI.storesSource} target="_blank" rel="noopener noreferrer nofollow" className="underline hover:text-gray-700">店舗一覧</a>、公式料金ページ。</p>
         </div>
       </section>
 
