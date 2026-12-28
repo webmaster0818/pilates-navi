@@ -8,7 +8,9 @@ export type UcStore = { pref: string; store: string; access: string; station: st
 // 2026-12-20: 店舗一覧104店舗・OPEN表示（白石/美しが丘11月・厚別/洛西12月・取手/福岡下原/流山おおたかの森2月）は12/18と同じ。
 //   キャンペーン画像は97店舗「モニター会員募集」先着20名・白石/美しが丘/厚別/洛西「超先行入会」先着20名・取手「超先行入会」先着200名（いずれも有効期限12/28）、
 //   福岡下原・流山おおたかの森は COMING SOON 画像のみ。適用条件（12ヶ月継続・途中解約25,960円）は104店舗で同じ。記載の変更なし
-export const UC_STORES_CHECKED = "2026年12月18日";
+// 2026-12-28: 店舗一覧に静岡県の清水（3月OPEN・店舗ページの画像に「2027 03/02 TUE GRAND OPEN」）が追加され105店舗・12都道府県。
+//   ほかの104店舗の店舗名・OPEN表示・アクセス欄（先頭の路線）は同じ。105店舗ページを全件確認
+export const UC_STORES_CHECKED = "2026年12月28日";
 export const UC_STORES: UcStore[] = [
   {"pref": "北海道", "store": "白石", "access": "札幌市営地下鉄東西線「白石」徒歩1分", "station": "白石駅", "open": "11月OPEN", "studio": null},
   {"pref": "北海道", "store": "美しが丘", "access": "北海道中央バス「美しが丘3条7丁目」より徒歩2分", "station": null, "open": "11月OPEN", "studio": null},
@@ -80,6 +82,7 @@ export const UC_STORES: UcStore[] = [
   {"pref": "埼玉県", "store": "三郷", "access": "JR武蔵野線「三郷」より徒歩3分", "station": "三郷駅", "open": "", "studio": null},
   {"pref": "埼玉県", "store": "春日部", "access": "東武スカイツリーライン「春日部」徒歩2分", "station": "春日部駅", "open": "", "studio": null},
   {"pref": "茨城県", "store": "取手", "access": "取手市コミュニティバス「ヤオコー前」徒歩1分", "station": null, "open": "2月OPEN", "studio": null},
+  {"pref": "静岡県", "store": "清水", "access": "JR清水駅または静鉄新清水駅下車／静鉄バス「波止場」下車徒歩1分（JR清水駅みなと口から無料シャトルバスあり）", "station": "清水駅", "open": "3月OPEN", "studio": null},
   {"pref": "愛知県", "store": "瑞穂", "access": "名古屋市営バス「大喜新町三丁目」より徒歩1分", "station": null, "open": "", "studio": null},
   {"pref": "愛知県", "store": "藤が丘", "access": "地下鉄東山線「藤が丘」より徒歩2分", "station": "藤が丘駅", "open": "", "studio": null},
   {"pref": "愛知県", "store": "伏見", "access": "地下鉄東山線「伏見」より徒歩1分", "station": "伏見駅", "open": "", "studio": null},

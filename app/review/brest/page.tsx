@@ -329,7 +329,7 @@ export default function BrestReview() {
                   <td className="px-3 py-2 text-gray-700">マシンのサーキット形式・予約不要・30分</td>
                   <td className="px-3 py-2 text-gray-700">8,580円（2,145円）<span className="block text-xs text-gray-500">BREST会員は全店追加料金なし</span></td>
                   <td className="px-3 py-2 text-gray-700">無料</td>
-                  <td className="px-3 py-2 text-gray-700">公式一覧に104店舗（2026年12月18日確認）</td>
+                  <td className="px-3 py-2 text-gray-700">公式一覧に105店舗（2026年12月28日確認）</td>
                 </tr>
               </tbody>
             </table>
@@ -337,7 +337,7 @@ export default function BrestReview() {
           <p className="mt-3 text-sm text-gray-700 leading-relaxed">
             BRESTは、比較した3つのパーソナル・セミパーソナル型のなかで月4回の月額が最も低く、1回の時間は30分と短めです。50分のメルメイクと1分あたりで比べると、BREST（東京以外）は約191円、メルメイクは165円です（当サイトの計算）。BRESTの特徴は、パーソナルの回数に加えてURBAN CLASSIC PILATESを追加料金なしで利用できる点で、近くに両方の店舗がある方ほど利用しやすい仕組みです。
           </p>
-          <p className="mt-2 text-xs text-gray-500 leading-relaxed">出典: BREST公式サイト 各店舗ページ（2026年12月25日確認）／Celestia公式「料金」（{CEL.checkedAt}確認）・体験案内ページ（{CELESTIA_TRIAL_SOURCES.checkedAt}確認）／メルメイク公式「コース・料金【ピラティス】」・店舗一覧（2026年11月11日確認）／URBAN CLASSIC PILATES公式 全102店舗ページ（2026年11月11日確認）。Celestiaのレッスン時間は、当サイトでは公式の記載を確認できていないため記載していません。</p>
+          <p className="mt-2 text-xs text-gray-500 leading-relaxed">出典: BREST公式サイト 各店舗ページ（2026年12月25日確認）／Celestia公式「料金」（{CEL.checkedAt}確認）・体験案内ページ（{CELESTIA_TRIAL_SOURCES.checkedAt}確認）／メルメイク公式「コース・料金【ピラティス】」・店舗一覧（2026年12月28日確認）／URBAN CLASSIC PILATES公式 全105店舗ページ（2026年12月28日確認）。Celestiaのレッスン時間は、当サイトでは公式の記載を確認できていないため記載していません。</p>
         </div>
       </section>
 
