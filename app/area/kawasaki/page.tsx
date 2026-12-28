@@ -7,12 +7,21 @@ import { CLUBPILATES_PRICES as CP, THE_SILK_PRICES, ZENPLACE_PRICES as ZP, clubP
 
 const LISTED = loadArea("kawasaki").listed.length;
 
-// 川崎市内の大手・チェーン7ブランド12店舗の公式店舗ページ(zen place の月額は同社公式の料金ページ)の記載(2026年10月28日に初回確認。2026年12月17日に12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・入会金・運営管理費を再照合し、すべて一致)。
+// 川崎市内の大手・チェーン6ブランド18店舗の公式店舗ページ(zen place の月額は同社公式の料金ページ)の記載(2026年10月28日に初回確認。2026年12月17日に12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・入会金・運営管理費を再照合し、すべて一致)。
 // 公式に記載のない値は書かない。m4 は「月4回」の月額(下の料金の目安の集計に使う)。CLUB PILATES は店舗ページに税込・税別の記載がない(ほかは税込)。
 // 2026-12-26: 12店舗の公式店舗ページと zen place 料金ページで、駅からの距離・体験・月額・入会金・運営管理費を再照合（一致・値の訂正なし）
-const CHAIN_CHECKED_AT = "2026年12月26日";
+// 2026-12-28: 施主の許可（判断待ち 4/17＝A）を受け、12/26 の照合で見つかった市内の未掲載の公式6店舗を追加（ピラティスK 新百合ヶ丘店・zen place 溝の口・zen place 元住吉・
+//   URBAN CLASSIC PILATES 登戸・Rintosull シティタワー武蔵小杉店・Rintosull 川崎ゼロゲート店）。各公式店舗ページで所在地・アクセス・体験・月額・入会時費用・営業時間・設備を確認。
+//   Rintosull の2店舗は LAVA 店舗内のスタジオ（ご契約店舗は LAVA）で、12/28 のレッスンスケジュールにピラティスのレッスンが掲載されている（営業中）。川崎ゼロゲート店の月会費は 10,800円／15,800円（川崎店と異なる）。
+//   既存12店舗も同日に各公式店舗ページで駅からの距離・体験・月額・入会金・運営管理費を再照合（一致・値の訂正なし）。ブランド数の記載「7ブランド」は誤り（6ブランド）のため、CHAINS から数える形に変更。
+const CHAIN_CHECKED_AT = "2026年12月28日";
 type Chain = { area: string; name: string; access: string; trial: string; monthly: string; m4: number; source: string };
 const ZEN_PRICE = "https://www.zenplace.co.jp/price";
+// Rintosull の LAVA 店舗内スタジオ（シティタワー武蔵小杉店・川崎ゼロゲート店）の店舗ページの月会費（税込）と、FAQ「入会手続きに必要な持ち物」の記載
+const RIN_ZEROGATE = { m4: 10800, light: 15800 };
+const RIN_CT_MUSASHIKOSUGI = { m4: 9800, light: 14800 };
+const RIN_LAVA_JOIN_TEXT = `入会時に入会金 ${fmtYen(RIN.joinFee)}・登録金 ${fmtYen(RIN.registrationFee)}（税込・体験当日の入会では不要）と施設使用料 ${fmtYen(RIN.facilityFee)}（税込）。LAVA 店舗内の Rintosull スタジオのため、ご契約店舗は LAVA です`;
+const RIN_LAVA_TRIAL = "店舗ページに「無料体験レッスン」「無料体験会」の案内があります（金額の表記はありません）";
 const CHAINS: Chain[] = [
   {
     area: "川崎駅周辺",
@@ -69,6 +78,15 @@ const CHAINS: Chain[] = [
     source: "https://rintosull.jp/shop/kanagawa/kawasaki/",
   },
   {
+    area: "川崎駅周辺",
+    name: "マシンピラティスRintosull 川崎ゼロゲート店（LAVA川崎ゼロゲート店内）",
+    access: "JR川崎駅 中央東口 徒歩4分／京急川崎駅 中央口 徒歩5分",
+    trial: RIN_LAVA_TRIAL,
+    monthly: `${rintosullStoreText(RIN_ZEROGATE)}。運営管理費 月${fmtYen(RIN.adminFee)}（税込）。${RIN_LAVA_JOIN_TEXT}`,
+    m4: RIN_ZEROGATE.m4,
+    source: "https://rintosull.jp/shop/kanagawa/kawasaki_zero/",
+  },
+  {
     area: "武蔵小杉・新丸子",
     name: "CLUB PILATES 武蔵小杉",
     access: "武蔵小杉駅 中央2出口 徒歩1分",
@@ -96,6 +114,24 @@ const CHAINS: Chain[] = [
     source: "https://urbanclassic.jp/pilates-studio/shinmaruko/",
   },
   {
+    area: "武蔵小杉・新丸子",
+    name: "マシンピラティスRintosull シティタワー武蔵小杉店（LAVAシティタワー武蔵小杉店内）",
+    access: "東急 武蔵小杉駅 中央口2 徒歩4分／JR南武線 武蔵小杉駅 北改札 徒歩4分／JR横須賀線 武蔵小杉駅 新南改札 徒歩4分",
+    trial: RIN_LAVA_TRIAL,
+    monthly: `${rintosullStoreText(RIN_CT_MUSASHIKOSUGI)}。運営管理費 月${fmtYen(RIN.adminFee)}（税込）。${RIN_LAVA_JOIN_TEXT}`,
+    m4: RIN_CT_MUSASHIKOSUGI.m4,
+    source: "https://rintosull.jp/shop/kanagawa/ct_musashikosugi/",
+  },
+  {
+    area: "元住吉",
+    name: "zen place ピラティス 元住吉",
+    access: "東急東横線 元住吉駅 東口 徒歩1分",
+    trial: `マットグループ 初回体験1,000円（通常${fmtYen(ZP.trial.mat.g1)}〜）／マシングループ 初回体験3,000円（通常${fmtYen(ZP.trial.machine)}〜）`,
+    monthly: `マット 月4回 ${fmtYen(ZP.mat4.g1)}・フリー ${fmtYen(ZP.matFree.g1)}（グレード01）／マシン（リフォーマーグループ）月4回 ${fmtYen(ZP.rg4)}（税込）。設備運営管理費 月${fmtYen(ZP.facilityFee)}（税込）`,
+    m4: ZP.mat4.g1,
+    source: "https://www.zenplace.co.jp/studios/pilates-motosumiyoshi",
+  },
+  {
     area: "溝の口",
     name: "CLUB PILATES 溝の口",
     access: "溝の口駅 徒歩3分／武蔵溝ノ口駅 徒歩3分／高津駅 徒歩5分",
@@ -114,6 +150,15 @@ const CHAINS: Chain[] = [
     source: "https://pilates-k.jp/studio/kanagawa/mizonokuchi",
   },
   {
+    area: "溝の口",
+    name: "zen place ピラティス 溝の口",
+    access: "東急田園都市線・大井町線 溝の口駅 中央口 徒歩5分／JR 武蔵溝ノ口駅 中央口 徒歩6分",
+    trial: `マットグループ 初回体験1,000円（通常${fmtYen(ZP.trial.mat.g1)}〜）／マシングループ 初回体験3,000円（通常${fmtYen(ZP.trial.machine)}〜）`,
+    monthly: `マット 月4回 ${fmtYen(ZP.mat4.g1)}・フリー ${fmtYen(ZP.matFree.g1)}（グレード01）／マシン（リフォーマーグループ）月4回 ${fmtYen(ZP.rg4)}（税込）。設備運営管理費 月${fmtYen(ZP.facilityFee)}（税込）`,
+    m4: ZP.mat4.g1,
+    source: "https://www.zenplace.co.jp/studios/pilates-mizonokuchi",
+  },
+  {
     area: "宮前平",
     name: "CLUB PILATES 宮前平",
     access: "宮前平駅 徒歩2分（提携駐車場あり）",
@@ -122,9 +167,28 @@ const CHAINS: Chain[] = [
     m4: CP.stores.miyamaedaira.m4,
     source: "https://clubpilates.co.jp/studio/miyamaedaira/",
   },
+  {
+    area: "登戸",
+    name: "URBAN CLASSIC PILATES 登戸",
+    access: "小田急線・JR南武線 登戸駅 徒歩5分／小田急線 向ヶ丘遊園駅 徒歩3分",
+    trial: "店舗ページに「無料体験予約」の案内があります（金額の表記はありません）",
+    monthly: `マンスリー4 8,580円／マンスリー8 10,780円／レギュラー（通い放題・1日1回まで）12,980円（税込）。入会時に施設利用料 2,200円（税込）、${UC_ADMIN_FEE_TEXT}`,
+    m4: 8580,
+    source: "https://urbanclassic.jp/pilates-studio/noborito/",
+  },
+  {
+    area: "新百合ヶ丘",
+    name: "ピラティスK 新百合ヶ丘店",
+    access: "小田急線 新百合ヶ丘駅 南口 徒歩2分",
+    trial: "体験レッスン 0円",
+    monthly: "月4回 13,420円／月8回 16,170円／プレミアム（毎日2レッスンまで）18,920円（税込）。施設維持費 月825円（税込）",
+    m4: 13420,
+    source: "https://pilates-k.jp/studio/kanagawa/shin-yurigaoka",
+  },
 ];
 const M4_MIN = Math.min(...CHAINS.map((c) => c.m4));
 const M4_MAX = Math.max(...CHAINS.map((c) => c.m4));
+const BRANDS = new Set(CHAINS.map((c) => new URL(c.source).hostname)).size;
 const AREAS = [...new Set(CHAINS.map((c) => c.area))].map((a) => ({ a, n: CHAINS.filter((c) => c.area === a).length }));
 const yen = (n: number) => n.toLocaleString();
 const M4_MIN_NAMES = CHAINS.filter((c) => c.m4 === M4_MIN).map((c) => c.name).join("・");
@@ -132,7 +196,7 @@ const M4_MAX_NAMES = CHAINS.filter((c) => c.m4 === M4_MAX).map((c) => c.name).jo
 
 export const metadata: Metadata = {
   title: `川崎のピラティス・マシンピラティス料金｜おすすめ${LISTED}店を武蔵小杉・溝の口まで比較`,
-  description: `川崎のピラティススタジオ${LISTED}店を、Googleマップの評点・口コミ件数で比較しています。川崎駅・武蔵小杉・溝の口の大手${CHAINS.length}店舗の月4回の月額（${yen(M4_MIN)}円〜${yen(M4_MAX)}円・公式確認）と駅からの距離も掲載しています。`,
+  description: `川崎のピラティススタジオ${LISTED}店を、Googleマップの評点・口コミ件数で比較しています。川崎駅・武蔵小杉・溝の口などの大手${CHAINS.length}店舗の月4回の月額（${yen(M4_MIN)}円〜${yen(M4_MAX)}円・公式確認）と駅からの距離も掲載しています。`,
   alternates: { canonical: "https://pilatest.com/area/kawasaki/" },
 };
 
@@ -144,7 +208,7 @@ export default function AreaPage() {
         川崎のピラティス・マシンピラティスの料金とおすすめ{LISTED}店【Google口コミ実測データで比較】
       </h1>
       <p className="mb-6 text-sm text-gray-700 leading-relaxed">
-        川崎駅・武蔵小杉・溝の口などにある大手{CHAINS.length}店舗の月4回プランの月額は<strong>{yen(M4_MIN)}円〜{yen(M4_MAX)}円</strong>です。
+        川崎駅・武蔵小杉・溝の口・登戸・新百合ヶ丘などにある大手{CHAINS.length}店舗の月4回プランの月額は<strong>{yen(M4_MIN)}円〜{yen(M4_MAX)}円</strong>です。
         最も安いのは{M4_MIN_NAMES}、最も高いのは{M4_MAX_NAMES}で、入会金・管理費は含みません（CLUB PILATES は店舗ページに税込・税別の表記がなく、ほかの店舗は税込です。各公式店舗ページ {CHAIN_CHECKED_AT}確認。店舗ごとの条件は表に記載しています）。
         {CHAINS.length}店舗とも各店舗の最寄り駅から徒歩1〜8分です。店舗ごとの駅からの距離・体験・月額は、下の「川崎駅・武蔵小杉・溝の口の大手ピラティススタジオの料金とアクセス」の表に掲載しています。
       </p>
@@ -153,7 +217,7 @@ export default function AreaPage() {
       <section className="mb-10 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6" aria-label="川崎の大手ピラティススタジオの料金とアクセス">
         <h2 className="text-lg sm:text-xl font-bold text-gray-800">川崎駅・武蔵小杉・溝の口の大手ピラティススタジオの料金とアクセス</h2>
         <p className="mt-2 text-sm text-gray-700 leading-relaxed">
-          川崎市内の大手・チェーン7ブランド{CHAINS.length}店舗について、駅からの距離・体験・月額を各公式店舗ページで{CHAIN_CHECKED_AT}に確認しました（
+          川崎市内の大手・チェーン{BRANDS}ブランド{CHAINS.length}店舗について、駅からの距離・体験・月額を各公式店舗ページで{CHAIN_CHECKED_AT}に確認しました（
           {AREAS.map((x, i) => `${i > 0 ? "、" : ""}${x.a} ${x.n}店`).join("")}）。
           月4回の月額は<strong>{yen(M4_MIN)}円〜{yen(M4_MAX)}円</strong>です（各店舗の月4回プランの最低額で集計。zen place はマットグループの額です。CLUB PILATES は店舗ページに税込・税別の表記がなく、ほかの店舗は税込です。入会金・管理費などは含みません）。
           体験は、CLUB PILATES・ピラティスK・Rintosull が無料、the SILK が期間限定で0円です。
@@ -191,7 +255,7 @@ export default function AreaPage() {
             </span>
           ))}
           ／<a href={ZEN_PRICE} target="_blank" rel="noopener noreferrer nofollow" className="underline">zen place 料金ページ</a>
-          （{CHAIN_CHECKED_AT}確認）。CLUB PILATES の入会時には、入会金のほかに事務手数料2,200円（税込）がかかると、川崎・武蔵小杉・宮前平の各店舗ページに記載されています（溝の口の店舗ページには記載がありません）。zen place の月額は店舗ページに記載がないため、料金ページのグレード01（両店舗の店舗ページの表記）の額です。料金・キャンペーンは変更される場合があるため、ご利用前に公式サイトにて最新情報をご確認ください。
+          （{CHAIN_CHECKED_AT}確認）。CLUB PILATES の入会時には、入会金のほかに事務手数料2,200円（税込）がかかると、川崎・武蔵小杉・宮前平の各店舗ページに記載されています（溝の口の店舗ページには記載がありません）。zen place の月額は店舗ページに記載がないため、料金ページのグレード01（4店舗とも店舗ページの表記はグレード01）の額です。Rintosull の川崎ゼロゲート店・シティタワー武蔵小杉店は LAVA 店舗内のスタジオで、ご契約店舗は LAVA になると各店舗ページに記載されています。料金・キャンペーンは変更される場合があるため、ご利用前に公式サイトにて最新情報をご確認ください。
         </p>
       </section>
 
