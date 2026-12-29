@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "BDC PILATESの料金プランは？", a: "公式サイトの料金表（2026年12月28日確認）では、グループレッスンの月4回プランが月額16,280円（税込）です。月6回23,100円・月8回29,260円、プライベートレッスンの月1回11,000円・月2回20,900円（いずれも税込）もあります。料金・キャンペーンは変更されることがあるため、申し込み前に公式サイトでご確認ください。" },
   { q: "BDC PILATESの口コミ・評判は良い？", a: "公式サイトには、2年以上通う方や受講100回を達成した方など、4件の「ご利用者の声」が掲載されています（2026年12月27日確認）。公式サイトが選んだ声のため、評価の偏りにはご注意ください。当サイトでは第三者サイトの口コミ本文を確認できていないため、評判の良し悪しは判断していません。体験レッスンでご自身に合うかをご確認ください。" },
-  { q: "体験レッスンはありますか？料金は？", a: `はい、入会前に体験レッスンを受けられます。公式サイトでは、プライベートレッスンの体験は${BT.privateMinutes}分 ${BT.privateFee}と記載されています（大宮スタジオのページは${BT.privateFeeOmiya}）。グループレッスンの体験は1回${BT.groupMinutes}分で、通常の体験料は${BT.groupFee}です（${BT.checkedAt}確認）。${SHOW_BCP ? `なお、${BCP.conditionText}は、キャンペーン価格の${BCP.fee}で体験できます。` : ""}料金はスタジオにより異なる場合があるため、予約時に公式サイトでご確認ください。` },
+  { q: "体験レッスンはありますか？料金は？", a: `はい、入会前に体験レッスンを受けられます。公式サイトでは、プライベートレッスンの体験は${BT.privateMinutes}分 ${BT.privateFee}と記載されています（全8スタジオ共通）。グループレッスンの体験は1回${BT.groupMinutes}分で、通常の体験料は${BT.groupFee}です（${BT.checkedAt}確認）。${SHOW_BCP ? `なお、グループレッスンの体験は、キャンペーンの適用で${BCP.fee}になります（${BCP.conditionText}。${BCP.checkedAt}確認）。` : ""}料金はスタジオにより異なる場合があるため、予約時に公式サイトでご確認ください。` },
   { q: "予約方法は？", a: "公式サイトから希望のスタジオ・日時を選んで申し込むのが基本です。空き状況や予約システムはスタジオにより異なる場合があるため、公式サイトでご確認ください。" },
   { q: "キャンセルはできますか？", a: "予約のキャンセル可否・期限・ペナルティの有無はプランやスタジオの規約によります。トラブルを避けるため、入会・予約前に公式サイトの利用規約をご確認ください。" },
   { q: "ダンス経験がなくても大丈夫ですか？", a: "はい、ダンス経験は不要です。プロダンサーが考案したメソッドですが、ピラティスとして運動経験を問わず参加できます。" },
@@ -42,8 +42,8 @@ const prices = [
   { plan: "月4回プラン（グループ）", price: "月額 16,280円（税込）", note: "税抜14,800円。月6回23,100円・月8回29,260円（税込）。二子玉川・池袋・吉祥寺・大宮の4スタジオには月3回12,375円（税込）もあります（2026年12月28日確認）。" },
   { plan: "追加レッスン（グループ）", price: "1回 4,070円（税込）", note: "所属店舗以外で受講する場合も追加レッスン料が必要です。" },
   { plan: "プライベートレッスン", price: "月1回 11,000円／月2回 20,900円（税込）", note: "マンツーマン指導です。追加レッスンは1回11,000円（税込）です。" },
-  { plan: "プライベート体験レッスン", price: `${BT.privateMinutes}分 ${BT.privateFee}`, note: `公式「プライベートレッスン」ページの記載です。大宮スタジオのページは${BT.privateFeeOmiya}です（${BT.checkedAt}確認）。` },
-  { plan: "グループ体験レッスン", price: `${BT.groupMinutes}分 通常${BT.groupFee}`, note: `公式トップ・各スタジオページのキャンペーン案内に記載された通常料金です（${BT.checkedAt}確認）。${SHOW_BCP ? `${BCP.conditionText}は、キャンペーン価格の${BCP.fee}です。` : ""}` },
+  { plan: "プライベート体験レッスン", price: `${BT.privateMinutes}分 ${BT.privateFee}`, note: `公式トップの料金表と「プライベートレッスン」ページの記載です。全8スタジオ共通です（${BT.checkedAt}確認）。` },
+  { plan: "グループ体験レッスン", price: `${BT.groupMinutes}分 通常${BT.groupFee}`, note: `公式トップ・各スタジオページのキャンペーン案内に記載された通常料金です（${BT.checkedAt}確認）。${SHOW_BCP ? `キャンペーンの適用時は${BCP.fee}です（${BCP.conditionText}）。` : ""}` },
 ];
 
 const stores = [
@@ -271,7 +271,7 @@ export default function BdcPilatesReview() {
           <div className="bg-white rounded-lg p-4 border border-gray-200">
             <h3 className="text-sm font-bold text-gray-800 mb-2">予約・体験レッスン前の確認事項</h3>
             <ul className="space-y-1.5 text-xs text-gray-600">
-              <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>体験レッスンの料金・キャンペーンの有無と適用条件（{SHOW_BCP ? `${BCP.checkedAt}時点の公式トップページ・各スタジオページでは、グループコースの体験申込みで適用される人数限定（各スタジオ15名）のキャンペーンが12月28日まで案内されており、体験料は通常${BT.groupFee}のところ${BCP.fee}です。` : ""}内容は公式サイトでご確認ください）</li>
+              <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>体験レッスンの料金・キャンペーンの有無と適用条件（{SHOW_BCP ? `${BCP.checkedAt}時点の公式トップページ・各スタジオページでは、グループコースの体験申込みで適用される人数限定（各スタジオ15名）のキャンペーンが2027年1月31日まで案内されており、体験料は通常${BT.groupFee}のところ${BCP.fee}です。体験当日に入会すると、入会金（通常 税込11,000円）なども0円になると案内されています。定員になり次第、予告なく終了するとされています。` : ""}内容は公式サイトでご確認ください）</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>持ち物・ウェア／靴下のレンタルや購入の要否</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>予約のキャンセル可否・期限・ペナルティの有無</li>
               <li className="flex items-start gap-2"><span className="text-[#7C3AED]">・</span>希望店舗・希望時間帯の空き状況</li>
@@ -347,7 +347,7 @@ export default function BdcPilatesReview() {
             </div>
           </div>
           <p className="mt-6 text-sm text-gray-600">BDC PILATESとzen place pilatesの違いは<Link href="/compare/bdc-vs-zenplace/" className="underline text-[#7C3AED]">BDC vs zen place 比較</Link>で解説しています。</p>
-          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月27日</p>
+          <p className="mt-6 text-xs text-gray-400">最終更新: 2026年12月29日</p>
           <BrandAreaLinks slug="bdc" />
         </div>
       </section>

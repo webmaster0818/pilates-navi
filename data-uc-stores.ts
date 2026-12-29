@@ -10,10 +10,13 @@ export type UcStore = { pref: string; store: string; access: string; station: st
 //   福岡下原・流山おおたかの森は COMING SOON 画像のみ。適用条件（12ヶ月継続・途中解約25,960円）は104店舗で同じ。記載の変更なし
 // 2026-12-28: 店舗一覧に静岡県の清水（3月OPEN・店舗ページの画像に「2027 03/02 TUE GRAND OPEN」）が追加され105店舗・12都道府県。
 //   ほかの104店舗の店舗名・OPEN表示・アクセス欄（先頭の路線）は同じ。105店舗ページを全件確認
-export const UC_STORES_CHECKED = "2026年12月28日";
+// 2026-12-29: 店舗一覧105店舗（店舗名・アクセス欄は同じ）。白石・美しが丘の「11月OPEN」の表示がなくなり、OPEN表示は6店舗（厚別/洛西12月・取手/福岡下原/流山おおたかの森2月・清水3月）。
+//   キャンペーン画像は99店舗「モニター会員募集」先着20名（白石/美しが丘が超先行入会から移動）・厚別/洛西「超先行入会」先着20名（いずれも有効期限「1月末 2027」）、
+//   取手「超先行入会」先着200名（有効期限2/28）。福岡下原（受付開始1/4）・流山おおたかの森/清水（受付開始1/18）は COMING SOON 画像のみ。105店舗ページを全件確認
+export const UC_STORES_CHECKED = "2026年12月29日";
 export const UC_STORES: UcStore[] = [
-  {"pref": "北海道", "store": "白石", "access": "札幌市営地下鉄東西線「白石」徒歩1分", "station": "白石駅", "open": "11月OPEN", "studio": null},
-  {"pref": "北海道", "store": "美しが丘", "access": "北海道中央バス「美しが丘3条7丁目」より徒歩2分", "station": null, "open": "11月OPEN", "studio": null},
+  {"pref": "北海道", "store": "白石", "access": "札幌市営地下鉄東西線「白石」徒歩1分", "station": "白石駅", "open": "", "studio": null},
+  {"pref": "北海道", "store": "美しが丘", "access": "北海道中央バス「美しが丘3条7丁目」より徒歩2分", "station": null, "open": "", "studio": null},
   {"pref": "北海道", "store": "厚別", "access": "北海道中央バス「厚別西4条6丁目」徒歩1分", "station": null, "open": "12月OPEN", "studio": null},
   {"pref": "東京都", "store": "月島", "access": "都営大江戸線・東京メトロ有楽町線「月島駅」2番出口から徒歩1分", "station": "月島駅", "open": "", "studio": null},
   {"pref": "東京都", "store": "水天宮", "access": "東京メトロ半蔵門線「水天宮前」出口6より徒歩1分", "station": "水天宮前駅", "open": "", "studio": null},

@@ -86,15 +86,17 @@ export const CELESTIA_INFO = {
 // 2026-12-13: 公式トップ全8スタジオ欄の画像 alt 通常3,700円（税込4,070円）、/private_lessons 10,000円（税込11,000円）、恵比寿・二子玉川 10,000円（税込11,000円）・大宮 9,000円（税込9,900円）、FAQ「レッスン時間は55分」を再照合（一致）
 // 2026-12-21: 公式トップ全8スタジオ欄の画像 alt 通常3,700円（税込4,070円）、/private_lessons 10,000円（税込11,000円）、恵比寿・二子玉川 10,000円（税込11,000円）・大宮 9,000円（税込9,900円）・60分を再照合（一致）
 // 2026-12-28: 同じ項目（トップの料金表にも「体験レッスン ¥3,700（税込¥4,070）」）を再照合（一致）
+// 2026-12-29: グループ体験の通常料金（トップの料金表・キャンペーン画像）とプライベート体験 10,000円（税込11,000円）（トップの料金表の全8スタジオのタブ・
+//   キャンペーン画像の注記・/private_lessons・恵比寿・二子玉川）を再照合（一致）。大宮のページの「9,000円（税込9,900円）」は HTML のコメント内で画面に表示されておらず、
+//   大宮のページの料金表も 10,000円（税込11,000円）のため、大宮だけ安いとする記載（privateFeeOmiya）を外した
 export const BDC_TRIAL = {
-  checkedAt: "2026年12月28日",
+  checkedAt: "2026年12月29日",
   /** グループ体験の通常料金（公式トップ・各スタジオページのキャンペーン画像 alt の「通常」の額） */
   groupFee: "3,700円（税込4,070円）",
   groupFeeYen: 4070,
   groupFeeSource: "https://bdcpilates.com/",
   privateMinutes: 60,
   privateFee: "10,000円（税込11,000円）",
-  privateFeeOmiya: "9,000円（税込9,900円）",
   privateSource: "https://bdcpilates.com/private_lessons",
   omiyaSource: "https://bdcpilates.com/omiya",
   groupMinutes: 55,
@@ -117,16 +119,19 @@ export const BDC_TRIAL = {
 // 2026-12-22: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り2〜4名）・画像 alt の通常4,070円→1,100円を再確認（一致・前倒し終了なし）
 // 2026-12-23: 公式トップ全8スタジオ欄「12/28（月）まで」を再確認（一致・前倒し終了なし）
 export const BDC_TRIAL_CAMPAIGN = {
-  // 2026-12-29: 公式トップは「12/28（月）まで」の表示のまま（延長の案内なし）＝期限切れ。endsAt で記載が消えることを再ビルドで反映
+  // 2026-12-29 6:17: 公式トップは「12/28（月）まで」の表示のまま（延長の案内なし）＝期限切れとして外した。
+  // 2026-12-29 9:15: 公式トップ全8スタジオ欄・恵比寿/大宮/銀座のページが「1/31（日）まで」「限定15名」（残り12〜13名）に更新。
+  //   キャンペーン画像（6種）は「体験レッスン料 通常3,700円→体験料無料 0円」、料金表の体験欄も全8スタジオ「今なら キャンペーン中 無料」。
+  //   画像の alt だけは旧内容（1,100円・4大特典）のまま残っているため、画像と料金表の表示（0円）を採用
   // 2026-12-25: 同じ欄・画像 alt を再確認（一致・前倒し終了なし・残り2〜4名）
   // 2026-12-28: 公式トップ全8スタジオ欄「12/28（月）まで」「限定15名」（残り1〜2名）・画像 alt 1,100円を再確認（延長・次回の案内なし）。
   //   料金表の体験欄は大宮だけ「キャンペーン中 無料」、ほか7スタジオは「¥1,000（税込¥1,100）」
-  checkedAt: "2026年12月28日",
+  checkedAt: "2026年12月29日",
   source: "https://bdcpilates.com/",
-  fee: "1,000円（税込1,100円）",
+  fee: "0円",
   /** 一覧・本文に添える条件（括弧の入れ子を避けるため「・」で区切る） */
-  conditionText: "2026年12月28日までの体験申込み・グループコース・各スタジオ限定15名",
-  endsAt: "2026-12-28T23:59:59+09:00",
+  conditionText: "2027年1月31日までの体験申込み・グループコース・各スタジオ限定15名",
+  endsAt: "2027-01-31T23:59:59+09:00",
 };
 
 /**
@@ -221,7 +226,8 @@ export const UC_ADMIN_FEE = {
   // 2026-12-21: 全104店舗ページで運営管理費480円・施設利用料 税込2,200円・料金表 税込8,580/10,780/12,980円を再確認（一致）
   // 2026-12-28: 全105店舗ページ（12/28 に一覧へ加わった清水を含む）で運営管理費480円・施設利用料 税込2,200円・料金表 税込8,580/10,780/12,980円を再確認（一致。
   //   注記の文言は「4か月目以降は月会費とは別に運営管理費月480円（税込）がかかります」）
-  checkedAt: "2026年12月28日",
+  // 2026-12-29: 全105店舗ページで同じ項目を再確認（一致）
+  checkedAt: "2026年12月29日",
   /** checkedAt に確認した店舗ページの件数 */
   checkedStores: 105,
   source: "https://urbanclassic.jp/pilates-studio/",
@@ -236,8 +242,8 @@ export const UC_CAMPAIGN_TERMS = {
   earlyCancelYen: 25960,
   // 2026-12-18: 全104店舗ページで「25,960円」を含む同じ注記を再確認
   // 2026-12-21: 全104店舗ページで同じ注記（25,960円）を再確認
-  // 2026-12-28: 全105店舗ページで同じ注記（25,960円）を再確認
-  checkedAt: "2026年12月28日",
+  // 2026-12-28・12-29: 全105店舗ページで同じ注記（25,960円）を再確認
+  checkedAt: "2026年12月29日",
   checkedStores: 105,
 };
 /** 「入会から12か月の継続が条件で、途中解約の場合は25,960円（2か月分の値引き額）がかかります」 */
@@ -663,7 +669,7 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     monthly: "グループ 月4回16,280円／月6回23,100円／月8回29,260円、プライベート 月1回11,000円／月2回20,900円（税込・全店共通。一部店舗は月3回12,375円もあり・2026年12月28日確認）",
     joinFee: "入会金11,000円・事務手数料2,200円（税込・2026年12月28日確認）",
     monthlyExtra: "施設維持費 770円／月（税込・2026年12月28日確認）",
-    trial: `グループレッスンの体験は${BDC_TRIAL.groupMinutes}分 通常${BDC_TRIAL.groupFee}（公式トップ・各スタジオページの記載）。${isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン期間中は${BDC_TRIAL_CAMPAIGN.fee}（${BDC_TRIAL_CAMPAIGN.conditionText}）。` : ""}プライベートレッスンの体験は${BDC_TRIAL.privateMinutes}分 ${BDC_TRIAL.privateFee}（公式「プライベートレッスン」ページ・恵比寿・二子玉川スタジオのページの記載。大宮スタジオのページは${BDC_TRIAL.privateFeeOmiya}）（${BDC_TRIAL.checkedAt}確認）`,
+    trial: `グループレッスンの体験は${BDC_TRIAL.groupMinutes}分 通常${BDC_TRIAL.groupFee}（公式トップ・各スタジオページの記載）。${isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン期間中は${BDC_TRIAL_CAMPAIGN.fee}（${BDC_TRIAL_CAMPAIGN.conditionText}）。` : ""}プライベートレッスンの体験は${BDC_TRIAL.privateMinutes}分 ${BDC_TRIAL.privateFee}（公式トップの料金表・「プライベートレッスン」ページの記載。全8スタジオ共通）（${BDC_TRIAL.checkedAt}確認）`,
     source: "https://bdcpilates.com/#pilates_plan",
     // 公式料金プラン欄 2026年10月28日確認
     monthlyShort: "グループ月4回 16,280円・プライベート月1回 11,000円（税込）",
@@ -751,8 +757,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     // 2026-12-08: 同じ項目を再照合（一致）。料金表の見出しは「永久割引価格」、料金画像は取り消し線の通常価格（税込9,680円ほか）と併記
     // 2026-12-12: 川崎・四条河原町・西院の店舗ページで料金表 alt 8,580/10,780/12,980円・施設利用料2,200円・4ヶ月目から運営管理費480円を再照合（一致）
     // 2026-12-21: 公式店舗一覧の全104店舗ページで料金表 税込8,580/10,780/12,980円・施設利用料 税込2,200円・4ヶ月目から運営管理費480円・途中解約25,960円を再照合（全店一致）
-    // 2026-12-28: 全105店舗ページで同じ項目を再照合（全店一致）
-    checkedAt: "2026年12月28日",
+    // 2026-12-28・12-29: 全105店舗ページで同じ項目を再照合（全店一致）
+    checkedAt: "2026年12月29日",
     source: "https://urbanclassic.jp/pilates-studio/kawasaki/",
   },
 };
@@ -895,7 +901,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 2026-11-28 訂正：公式トップ・全8スタジオページのキャンペーン画像 alt「体験レッスン料 通常3,700円（税込4,070円）が今だけ1,000円（税込1,100円）」
   //   （11/30まで・グループコース・各スタジオ限定20名）。通常料金の税込4,070円を minYen に入れ、キャンペーン価格は campaign に分けて書く。
   // 2026-12-09: 通常4,070円・キャンペーン1,100円を再照合（一致）。キャンペーンは 12/28まで・限定15名に更新（BDC_TRIAL_CAMPAIGN）
-  { slug: "bdc", name: "BDC PILATES", minYen: BDC_TRIAL.groupFeeYen, text: `グループ${BDC_TRIAL.groupMinutes}分${fmtYen(BDC_TRIAL.groupFeeYen)}`, campaign: isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン時1,100円・${BDC_TRIAL_CAMPAIGN.conditionText}` : undefined, checkedAt: BDC_TRIAL.checkedAt, source: BDC_TRIAL.groupFeeSource },
+  { slug: "bdc", name: "BDC PILATES", minYen: BDC_TRIAL.groupFeeYen, text: `グループ${BDC_TRIAL.groupMinutes}分${fmtYen(BDC_TRIAL.groupFeeYen)}`, campaign: isCampaignActive(BDC_TRIAL_CAMPAIGN) ? `キャンペーン時0円・${BDC_TRIAL_CAMPAIGN.conditionText}` : undefined, checkedAt: BDC_TRIAL.checkedAt, source: BDC_TRIAL.groupFeeSource },
 ];
 
 /** 体験料の範囲（目安）と母数。金額を確認できたブランドだけで計算する。 */
