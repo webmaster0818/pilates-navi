@@ -227,7 +227,8 @@ export const UC_ADMIN_FEE = {
   // 2026-12-28: 全105店舗ページ（12/28 に一覧へ加わった清水を含む）で運営管理費480円・施設利用料 税込2,200円・料金表 税込8,580/10,780/12,980円を再確認（一致。
   //   注記の文言は「4か月目以降は月会費とは別に運営管理費月480円（税込）がかかります」）
   // 2026-12-29: 全105店舗ページで同じ項目を再確認（一致）
-  checkedAt: "2026年12月29日",
+  // 2026-12-30: 全105店舗ページで同じ項目（運営管理費480円・施設利用料 税込2,200円・料金表 alt 税込8,580/10,780/12,980円）を再確認（一致）
+  checkedAt: "2026年12月30日",
   /** checkedAt に確認した店舗ページの件数 */
   checkedStores: 105,
   source: "https://urbanclassic.jp/pilates-studio/",
@@ -243,7 +244,8 @@ export const UC_CAMPAIGN_TERMS = {
   // 2026-12-18: 全104店舗ページで「25,960円」を含む同じ注記を再確認
   // 2026-12-21: 全104店舗ページで同じ注記（25,960円）を再確認
   // 2026-12-28・12-29: 全105店舗ページで同じ注記（25,960円）を再確認
-  checkedAt: "2026年12月29日",
+  // 2026-12-30: 全105店舗ページで同じ注記（12ヶ月の継続・25,960円）を再確認
+  checkedAt: "2026年12月30日",
   checkedStores: 105,
 };
 /** 「入会から12か月の継続が条件で、途中解約の場合は25,960円（2か月分の値引き額）がかかります」 */
@@ -736,7 +738,8 @@ export const MONTHLY_SHORT_EXTRA: Record<string, { monthlyShort: string; perVisi
     // 2026-12-12: 同じ項目（17,300/33,000/47,100/22,800円・回数券9,050/11,800円・体験5,500円→当日入会0円・33,000円・550円）を再照合（一致）
     // 2026-12-21: 同じ項目と75分の44,000/63,600円を再照合（一致）
     // 2026-12-28: 50分/75分の全6金額・回数券・体験5,500円・入会金等33,000円・指名料550円を再照合（一致）
-    checkedAt: "2026年12月28日",
+    // 2026-12-30: 同じ項目を再照合（一致）
+    checkedAt: "2026年12月30日",
     source: "https://mermake.co.jp/menu-pilates/",
   },
   "brest": {
@@ -829,7 +832,7 @@ export const MONTHLY4_LOWEST: Monthly4[] = [
   { slug: "celestia", name: "Celestia", yen: CEL.m4, plan: "月4回", style: "セミパーソナル", kind: "personal",
     checkedAt: CEL.checkedAt, source: CEL.source },
   { slug: "melmake", name: "メルメイク", yen: 33000, plan: "プライベート4", style: "50分のプライベート", kind: "personal",
-    checkedAt: "2026年12月28日", source: "https://mermake.co.jp/menu-pilates/" },
+    checkedAt: "2026年12月30日", source: "https://mermake.co.jp/menu-pilates/" },
 ];
 
 /**
@@ -895,7 +898,7 @@ export const TRIAL_FEES: TrialFee[] = [
   // 「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-11-27: 公式で再照合（一致）。「50分の体験レッスン 5,500 円（税込） 当日入会で5,500円→0円」（ホームページ限定）
   // 2026-12-12: 公式「50分の体験レッスン 5,500円（税込） 当日入会で5,500円→0円」（一致）
-  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年12月28日", source: "https://mermake.co.jp/menu-pilates/" },
+  { slug: "melmake", name: "メルメイク", minYen: 5500, text: "50分5,500円", campaign: "当日入会で0円", checkedAt: "2026年12月30日", source: "https://mermake.co.jp/menu-pilates/" },
   // グループの体験料金：トップ・FAQ・初めての方へ・グループレッスン・全8スタジオのページに記載なし（2026年10月30日確認）。
   // プライベート体験：/private_lessons「プライベート体験レッスン(60分)：10,000円(税込 11,000円)」、
   //   恵比寿・二子玉川「プライベートレッスンは10,000円 (税込11,000円)で体験いただけます」、大宮「9,000円 (税込9,900円)」。
