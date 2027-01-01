@@ -410,8 +410,9 @@ export const clubPilatesPlanText = (p: { m4: number; m8: number; unlimited: numb
 // 2026-12-16: 料金ページの全項目（上と同じ）と、当サイト収録55店舗の店舗ページの月会費（いずれも料金ページの範囲内）を照合し一致。キャンペーン欄（12月末まで・2,980円・8,940円）は51店舗に掲載、
 //   天神・武蔵浦和・さいたま新都心・イオンタウン千種の4店舗は掲載なし（この4店舗のキャンペーンは当サイトに記載していない）
 // 2026-12-30: 料金ページの3プラン・運営管理費・施設使用料・入会金/登録金・1回券・レンタル・オプションを再照合（一致）
+// 2027-01-01: 料金ページで同じ項目を再照合（一致）。キャンペーンは「2月末まで」・月1,980円・3ヶ月目5,940円に変わった
 export const RINTOSULL_PRICES = {
-  checkedAt: "2026年12月30日",
+  checkedAt: "2027年1月1日",
   source: "https://rintosull.jp/price/",
   /** マンスリー4・フルタイム（店舗により異なる） */
   m4: { min: 8800, max: 10800 },
@@ -428,7 +429,7 @@ export const RINTOSULL_PRICES = {
    * months＝特別価格の月数（利用開始月を含む）、commitMonths＝特別価格終了後の継続条件の月数、
    * trialExcludeMonths＝「過去○ヶ月以内にRintosullの体験会を受講」した方は対象外、periodOfficial＝公式の期間表記
    */
-  campaign: { monthly: 2980, total: 8940, months: 3, commitMonths: 12, trialExcludeMonths: 5, periodOfficial: "12月末まで" },
+  campaign: { monthly: 1980, total: 5940, months: 3, commitMonths: 12, trialExcludeMonths: 5, periodOfficial: "2月末まで" },
   /** 無料体験会（料金ページ・店舗ページ「無料体験会 0円」・所要時間 約45分） */
   trial: 0,
   trialMinutes: 45,
@@ -514,10 +515,12 @@ export const rintosullStoreText = (p: { m4: number; light: number }) =>
 // 2026-12-23: 料金ページ・公式トップの「12月末まで」と金額を再確認（一致・前倒し終了なし）
 // 2026-12-25: 料金ページ・金沢増泉・名古屋駅前の店舗ページで「12月末まで」と金額を再確認（一致・前倒し終了なし）
 // 2026-12-30: 料金ページ・公式トップ・キャンペーン掲載店9店舗のページで「12月末まで」と金額を再確認（一致・1月分の案内はまだ無し）
+// 2027-01-01: 料金ページ・公式トップ・京都四条烏丸・京都駅前・金沢増泉の店舗ページで「新春スタートキャンペーン」「キャンペーン期間：2月末まで」・
+//   ［16,800円/月］→［1,980円/月］・3ヶ月目にまとめて5,940円を確認（12月分の 2,980円／8,940円から変更。12ヶ月継続・過去5ヶ月の条件は同じ）
 export const RINTOSULL_START_CAMPAIGN = {
-  checkedAt: "2026年12月30日",
-  periodText: "2026年12月31日まで",
-  endsAt: "2026-12-31T23:59:59+09:00",
+  checkedAt: "2027年1月1日",
+  periodText: "2027年2月28日まで",
+  endsAt: "2027-02-28T23:59:59+09:00",
   detail:
     `体験当日に店舗で登録した場合、利用開始月を含む3か月間、対象ブランド全店通い放題コース（通常 月${fmtYen(RINTOSULL_PRICES.premium)}）が月${fmtYen(RINTOSULL_PRICES.campaign.monthly)}（税込）になります（特別価格期間の月額は3か月目にまとめて${fmtYen(RINTOSULL_PRICES.campaign.total)}の請求）。過去5か月以内に Rintosull の体験会を受けた方や、系列ブランドでマンスリー登録をしている方などは対象外です。特別価格の終了後12か月間の継続が適用の条件で、別途 運営管理費 月${fmtYen(RINTOSULL_PRICES.adminFee)}がかかります`,
 };
