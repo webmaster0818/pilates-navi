@@ -181,7 +181,7 @@ export default function PilatesMirrorReview() {
                 <tr className="border-t border-gray-100 align-top">
                   <td className="px-3 py-2 font-medium">体験レッスン</td>
                   <td className="px-3 py-2 font-bold text-[#7C3AED]">無料</td>
-                  <td className="px-3 py-2">お一人様1回まで({CHECKED}確認。10月30日時点は1回2,200円)</td>
+                  <td className="px-3 py-2">お一人様1回まで({CHECKED}確認。2026年10月30日時点は1回2,200円)</td>
                 </tr>
               </tbody>
             </table>

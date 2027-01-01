@@ -693,7 +693,7 @@ export const BRAND_FACTS: Record<string, BrandFacts> = {
     monthly: "12,100円（税込・月6回まで、7回目以降は1回1,100円）。2026年11月度に11,000円から改定。月6回のうち2回までは他店舗でも利用可（公式・2026年12月27日確認）",
     joinFee: "11,000円",
     monthlyExtra: "公式に記載なし",
-    trial: "無料（お一人様1回限り。2026年12月27日に公式サイトで確認。10月30日時点は1回2,200円）",
+    trial: "無料（お一人様1回限り。2026年12月27日に公式サイトで確認。2026年10月30日時点は1回2,200円）",
     source: "https://www.konami.com/sportsclub/pilatesmirror/",
     // 2026-11-13: 公式トップで月会費12,100円・7回目以降1,100円・体験1回限り無料・18歳以上の女性を再確認（一致）。11-27・12-04 にも同じ項目と入会金11,000円を再照合（一致）
     // 2026-12-19: 公式トップで同じ項目（月会費12,100円・7回目以降1,100円・入会金11,000円・体験1回限り無料・18歳以上の女性・クレジットカード決済）を再照合（一致）
@@ -987,7 +987,6 @@ const jpDateNum = (s: string) => {
   const m = s.match(/(\d+)年(\d+)月(\d+)日/);
   return m ? Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) : 0;
 };
-const jpDateShort = (s: string) => s.replace(/^\d+年/, "");
 
 /** 月額料金の相場（掲載ブランドの公式料金から算出）。月4回はブランドごとの最も安い月4回プランで数える。 */
 export function monthlyFeeSummary() {
@@ -1014,5 +1013,5 @@ export function monthlyFeeSummary() {
 export function monthlyFeeText(): string {
   const s = monthlyFeeSummary();
   const per = (n: number) => fmtYen(Math.round(n / 4));
-  return `当サイトが掲載する${s.total}ブランドの公式料金（税込・${jpDateShort(s.from)}〜${jpDateShort(s.to)}確認）から、各ブランドで最も安いプランの月会費を集計すると、グループレッスンの月4回は${s.g4.n}ブランドで${fmtYen(s.g4.min)}〜${fmtYen(s.g4.max)}です（ピラティスミラーは月6回のコースのため含みません）。グループレッスンの通い放題（1日1〜2回までの制限を含み、平日昼だけのプランを除く）は${s.un.n}ブランドで${fmtYen(s.un.min)}〜${fmtYen(s.un.max)}です。パーソナル・セミパーソナルの月4回は${s.p4.n}ブランドで${fmtYen(s.p4.min)}〜${fmtYen(s.p4.max)}（1回あたり${per(s.p4.min)}〜${per(s.p4.max)}）です。同じブランドでも店舗やエリアで月会費が上がる場合があり、月会費のほかに管理費・入会金がかかるブランドもあります。`;
+  return `当サイトが掲載する${s.total}ブランドの公式料金（税込・${s.from}〜${s.to}確認）から、各ブランドで最も安いプランの月会費を集計すると、グループレッスンの月4回は${s.g4.n}ブランドで${fmtYen(s.g4.min)}〜${fmtYen(s.g4.max)}です（ピラティスミラーは月6回のコースのため含みません）。グループレッスンの通い放題（1日1〜2回までの制限を含み、平日昼だけのプランを除く）は${s.un.n}ブランドで${fmtYen(s.un.min)}〜${fmtYen(s.un.max)}です。パーソナル・セミパーソナルの月4回は${s.p4.n}ブランドで${fmtYen(s.p4.min)}〜${fmtYen(s.p4.max)}（1回あたり${per(s.p4.min)}〜${per(s.p4.max)}）です。同じブランドでも店舗やエリアで月会費が上がる場合があり、月会費のほかに管理費・入会金がかかるブランドもあります。`;
 }
